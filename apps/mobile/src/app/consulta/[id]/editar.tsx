@@ -10,9 +10,10 @@ import { diaEHora } from '@/lib/datas';
 import { recado } from '@/lib/recado';
 
 /**
- * Corrige ou remarca a consulta (PATCH). A correção mantém a identidade e a
- * data de registro; se o titular não mexer no aviso, a API o mantém, e numa
- * remarcação com a mesma antecedência (nova versão do agendamento, ADR 03).
+ * Corrige ou remarca a consulta (UpdateHealthRecordUseCase). A correção
+ * mantém a identidade e a data de registro; se o titular não mexer no aviso,
+ * a API o mantém, e numa remarcação com a mesma antecedência (versão nova do
+ * lembrete).
  */
 export default function EditarConsultaScreen() {
   const router = useRouter();
@@ -59,12 +60,9 @@ export default function EditarConsultaScreen() {
           dataHora: valores.dataHora,
           profissional: valores.profissional,
           local: valores.local,
-          motivo: valores.motivo,
           anotacoes: valores.anotacoes,
           retornoEm: valores.retornoEm,
-          ...(valores.avisoAlterado
-            ? { lembrete: valores.aviso === null ? null : { antecedenciaMinutos: valores.aviso } }
-            : {}),
+          ...(valores.avisoAlterado ? { avisoMinutosAntes: valores.aviso } : {}),
         });
         recado.mostrar(
           'Alterações salvas',

@@ -8,8 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "pnpm with-env node dist/main.js",
     "typecheck": "tsc -p tsconfig.check.json --noEmit",
-    "test": "tsx --test test/unidade/*.spec.ts",
-    "test:e2e": "pnpm with-env tsx --test test/e2e/*.spec.ts"
+    "test": "tsx --test test/unidade/*.spec.ts"
   },
   "dependencies": {
     "@personal-health/contracts": "workspace:*",

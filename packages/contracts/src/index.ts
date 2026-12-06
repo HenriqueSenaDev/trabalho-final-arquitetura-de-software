@@ -1,1 +1,1 @@
-export * from './treatment-events';
+export * from './reminder-changed-event';

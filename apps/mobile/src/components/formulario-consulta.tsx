@@ -32,7 +32,6 @@ export interface ValoresDaConsulta {
   dataHora: string;
   profissional: string | null;
   local: string | null;
-  motivo: string | null;
   anotacoes: string | null;
   retornoEm: string | null;
   /** Antecedência do aviso em minutos; null é sem aviso. */
@@ -71,7 +70,6 @@ export function FormularioConsulta({
   const [temRetorno, setTemRetorno] = useState(!!inicial?.retornoEm);
   const [retornoData, setRetornoData] = useState(retornoInicial.data);
   const [retornoHora, setRetornoHora] = useState(retornoInicial.hora);
-  const [motivo, setMotivo] = useState(inicial?.motivo ?? '');
   const [anotacoes, setAnotacoes] = useState(inicial?.anotacoes ?? '');
   const [aviso, setAviso] = useState<number | null>(inicial ? antecedenciaAtual : 24 * 60);
   const [avisoAlterado, setAvisoAlterado] = useState(false);
@@ -117,7 +115,6 @@ export function FormularioConsulta({
         dataHora,
         profissional: profissional.trim() || null,
         local: local.trim() || null,
-        motivo: motivo.trim() || null,
         anotacoes: anotacoes.trim() || null,
         retornoEm,
         aviso: avisoEfetivo(dataHora, aviso),
@@ -295,12 +292,6 @@ export function FormularioConsulta({
         />
 
         <Secao>
-          <Campo
-            rotulo="Motivo (opcional)"
-            value={motivo}
-            onChangeText={setMotivo}
-            placeholder="Ex.: check-up anual"
-          />
           <Campo
             rotulo="Anotações (opcional)"
             value={anotacoes}

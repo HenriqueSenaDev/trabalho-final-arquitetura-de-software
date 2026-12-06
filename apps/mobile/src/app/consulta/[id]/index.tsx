@@ -58,7 +58,7 @@ export default function ConsultaScreen() {
     setOcupado('aviso');
     setErro('');
     try {
-      await alterarConsulta(id, { lembrete: null });
+      await alterarConsulta(id, { avisoMinutosAntes: null });
       recado.mostrar('Aviso cancelado', 'A consulta continua no histórico.');
       await carregar();
     } catch (falha) {
@@ -106,7 +106,6 @@ export default function ConsultaScreen() {
   const todas: { icone: NomeDoIcone; rotulo: string; valor: string }[] = [
     { icone: 'person-outline', rotulo: 'Profissional', valor: detalhe.profissional ?? '' },
     { icone: 'location-outline', rotulo: 'Local', valor: detalhe.local ?? '' },
-    { icone: 'chatbubble-ellipses-outline', rotulo: 'Motivo', valor: detalhe.motivo ?? '' },
     {
       icone: 'return-down-forward-outline',
       rotulo: 'Retorno',
@@ -209,8 +208,8 @@ export default function ConsultaScreen() {
 }
 
 /**
- * Situação do aviso no celular. A versão mostra o reagendamento do ADR 03:
- * cada mudança no aviso gera uma versão nova, e só ela é entregue.
+ * Situação do aviso no celular. A versão é a do lembrete: cada mudança gera
+ * uma versão nova, e o worker só entrega a vigente.
  */
 function CartaoDoAviso({
   aviso,
@@ -262,7 +261,7 @@ function descreverAviso(
   aviso: AvisoDaConsulta | null,
   futura: boolean,
 ): { titulo: string; texto: string; icone: NomeDoIcone } {
-  const versao = aviso ? `Versão ${aviso.versao} do agendamento.` : '';
+  const versao = aviso ? `Versão ${aviso.versao} do lembrete.` : '';
   switch (aviso?.estado) {
     case 'PENDENTE':
       return {
@@ -270,19 +269,17 @@ function descreverAviso(
         texto: `Chega neste aparelho no horário. ${versao}`,
         icone: 'notifications',
       };
-    case 'ENVIADO':
-      return { titulo: 'Aviso enviado', texto: versao, icone: 'checkmark-done' };
+    case 'VENCIDO':
+      return {
+        titulo: 'O horário do aviso já passou',
+        texto: futura ? `Edite a consulta para avisar de novo. ${versao}` : versao,
+        icone: 'checkmark-done',
+      };
     case 'CANCELADO':
       return {
         titulo: 'Aviso cancelado',
         texto: futura ? `Ative de novo se quiser ser lembrado. ${versao}` : versao,
         icone: 'notifications-off-outline',
-      };
-    case 'FALHOU':
-      return {
-        titulo: 'Aviso não entregue',
-        texto: `O provedor de notificações recusou o envio. ${versao}`,
-        icone: 'alert-circle-outline',
       };
     default:
       return {

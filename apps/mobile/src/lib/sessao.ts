@@ -2,8 +2,8 @@ import { useSyncExternalStore } from 'react';
 
 export interface SessaoDoAplicativo {
   token: string;
-  /** Identificador da sessão no servidor, para encerrá-la ao sair. */
-  sessaoId: string;
+  /** Aparelho da sessão: é por ele que se sai, e é o destino dos avisos. */
+  deviceId: string;
   titular: { id: string; nome: string };
 }
 

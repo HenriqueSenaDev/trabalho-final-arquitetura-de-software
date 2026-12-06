@@ -1,17 +1,23 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
+import { TipoDeRegistro } from '@/constants/tema';
+
 import { ApiError, Opcoes, request } from './http-client';
 import { sessao, SessaoDoAplicativo } from './sessao';
 
-export type TipoDeItem = 'CONSULTA' | 'RETORNO';
+/**
+ * Único ponto do app que conhece as rotas e os nomes da Core API (em
+ * inglês, como nos diagramas). As telas usam os tipos em português daqui.
+ */
 
 export interface ItemDaLinhaDoTempo {
-  tipo: TipoDeItem;
+  tipo: TipoDeRegistro;
+  /** Registro de origem: o retorno aponta para a consulta. */
   id: string;
   data: string;
   titulo: string;
-  /** Local, na consulta; profissional, no retorno. */
+  /** Local da consulta ou do exame; profissional do retorno; dose; valor da medição. */
   detalhe: string | null;
 }
 
@@ -21,40 +27,37 @@ export interface PaginaLinhaDoTempo {
   cursor: string | null;
 }
 
-export type Lembrete = { antecedenciaMinutos: number };
-
 export interface NovaConsulta {
-  /** Gerado no aparelho: repetir o envio não duplica a consulta. */
-  id: string;
   dataHora: string;
   especialidade: string;
   profissional?: string;
   local?: string;
-  motivo?: string;
   anotacoes?: string;
   retornoEm?: string;
-  lembrete?: Lembrete;
+  /** Minutos antes da consulta; ausente = sem aviso. */
+  avisoMinutosAntes?: number;
 }
 
 /**
  * Correção parcial: campo ausente fica como está, `null` apaga um campo
- * opcional. Em `lembrete`, ausente mantém o aviso (numa remarcação, com a
- * mesma antecedência), `null` cancela e um objeto reagenda.
+ * opcional. Em `avisoMinutosAntes`, ausente mantém o aviso (numa remarcação,
+ * com a mesma antecedência), `null` cancela e um número reagenda.
  */
 export interface AlteracaoDeConsulta {
   dataHora?: string;
   especialidade?: string;
   profissional?: string | null;
   local?: string | null;
-  motivo?: string | null;
   anotacoes?: string | null;
   retornoEm?: string | null;
-  lembrete?: Lembrete | null;
+  avisoMinutosAntes?: number | null;
 }
 
 export interface AvisoDaConsulta {
+  id: string;
   instante: string;
-  estado: 'PENDENTE' | 'ENVIADO' | 'CANCELADO' | 'FALHOU';
+  /** PENDENTE: ativo e por vir. VENCIDO: ativo, mas o horário já passou. */
+  estado: 'PENDENTE' | 'VENCIDO' | 'CANCELADO';
   versao: number;
 }
 
@@ -64,7 +67,6 @@ export interface DetalheDaConsulta {
   especialidade: string;
   profissional: string | null;
   local: string | null;
-  motivo: string | null;
   anotacoes: string | null;
   retornoEm: string | null;
   registradaEm: string;
@@ -76,12 +78,70 @@ export interface ResultadoDaConsulta {
   avisoAgendadoPara: string | null;
 }
 
+// ---------------------------------------------------------------------------
+// Formato da Core API
+// ---------------------------------------------------------------------------
+
+type TimelineKind = 'CONSULTATION' | 'RETURN' | 'EXAM' | 'TREATMENT_START' | 'TREATMENT_END' | 'MEASUREMENT';
+
+interface TimelineItem {
+  id: string;
+  originId: string;
+  kind: TimelineKind;
+  occurredAt: string;
+  title: string;
+  detail: string | null;
+}
+
+interface TimelinePage {
+  upcoming: TimelineItem[];
+  pastByMonth: { month: string; items: TimelineItem[] }[];
+  nextCursor: string | null;
+}
+
+interface HealthRecordView {
+  id: string;
+  occurredAt: string;
+  createdAt: string;
+  professional: string | null;
+  location: string | null;
+  notes: string | null;
+  consultation: { specialty: string; returnAt: string | null } | null;
+}
+
+interface ReminderView {
+  id: string;
+  startsAt: string;
+  status: 'ACTIVE' | 'CANCELLED';
+  version: number;
+}
+
+interface Session {
+  token: string;
+  holderId: string;
+  holderName: string;
+  deviceId: string;
+}
+
+const PARA_O_APP: Record<TimelineKind, TipoDeRegistro> = {
+  CONSULTATION: 'CONSULTA',
+  RETURN: 'RETORNO',
+  EXAM: 'EXAME',
+  TREATMENT_START: 'INICIO_TRATAMENTO',
+  TREATMENT_END: 'FIM_TRATAMENTO',
+  MEASUREMENT: 'MEDICAO',
+};
+
+const PARA_A_API = Object.fromEntries(
+  Object.entries(PARA_O_APP).map(([api, app]) => [app, api]),
+) as Record<TipoDeRegistro, TimelineKind>;
+
 /**
- * Na prova de conceito o token de entrega é o identificador desta execução
- * do app. Com expo-notifications ele passa a ser o push token do aparelho,
+ * O identificador do aparelho é o destino dos avisos. Na prova de conceito é
+ * o desta execução do app; com expo-notifications passa a ser o push token,
  * sem mudança na API.
  */
-const tokenDeEntrega = `dev-${Platform.OS}-${Constants.sessionId}`;
+const deviceId = `dev-${Platform.OS}-${Constants.sessionId}`;
 
 /**
  * Chamada em nome do titular. Um 401 encerra a sessão local, e as rotas
@@ -102,11 +162,21 @@ async function autenticado<T>(caminho: string, opcoes: Omit<Opcoes, 'token'> = {
   }
 }
 
-export function entrar(email: string, senha: string): Promise<SessaoDoAplicativo> {
-  return request('/sessoes', {
+// ---------------------------------------------------------------------------
+// Acesso à Conta: HoldersController
+// ---------------------------------------------------------------------------
+
+/** recover(proof, deviceId): a prova é e-mail e senha (RecoveryChannel da prova de conceito). */
+export async function entrar(email: string, senha: string): Promise<SessaoDoAplicativo> {
+  const resposta = await request<Session>('/holders/recover', {
     metodo: 'POST',
-    corpo: { email, senha, dispositivo: Platform.OS, tokenEntrega: tokenDeEntrega },
+    corpo: { proof: { email, secret: senha }, deviceId },
   });
+  return {
+    token: resposta.token,
+    deviceId: resposta.deviceId,
+    titular: { id: resposta.holderId, nome: resposta.holderName },
+  };
 }
 
 /**
@@ -117,44 +187,128 @@ export async function sair(): Promise<void> {
   const atual = sessao.atual();
   sessao.encerrar();
   if (atual) {
-    await request(`/sessoes/${atual.sessaoId}`, { metodo: 'DELETE', token: atual.token }).catch(
-      () => undefined,
-    );
+    await request(`/holders/me/devices/${encodeURIComponent(atual.deviceId)}`, {
+      metodo: 'DELETE',
+      token: atual.token,
+    }).catch(() => undefined);
   }
 }
 
-export function registrarConsulta(consulta: NovaConsulta): Promise<ResultadoDaConsulta> {
-  return autenticado('/consultas', { metodo: 'POST', corpo: consulta });
+// ---------------------------------------------------------------------------
+// Histórico: HealthRecordsController; aviso: RemindersController
+// ---------------------------------------------------------------------------
+
+export async function registrarConsulta(consulta: NovaConsulta): Promise<ResultadoDaConsulta> {
+  const { record, reminder } = await autenticado<{ record: HealthRecordView; reminder: ReminderView | null }>(
+    '/health-records',
+    {
+      metodo: 'POST',
+      corpo: {
+        specialty: consulta.especialidade,
+        occurredAt: consulta.dataHora,
+        professional: consulta.profissional,
+        location: consulta.local,
+        notes: consulta.anotacoes,
+        returnAt: consulta.retornoEm,
+        reminder:
+          consulta.avisoMinutosAntes === undefined ? undefined : { minutesBefore: consulta.avisoMinutosAntes },
+      },
+    },
+  );
+  return { id: record.id, avisoAgendadoPara: avisoAtivo(reminder) };
 }
 
-export function detalharConsulta(id: string): Promise<DetalheDaConsulta> {
-  return autenticado(`/consultas/${id}`);
+/** Detalhe da consulta e, à parte, o lembrete dela (GET /reminders?originId=). */
+export async function detalharConsulta(id: string): Promise<DetalheDaConsulta> {
+  const [registro, lembretes] = await Promise.all([
+    autenticado<HealthRecordView>(`/health-records/${id}`),
+    autenticado<ReminderView[]>(`/reminders?originId=${id}`),
+  ]);
+  const lembrete = lembretes[0] ?? null;
+  return {
+    id: registro.id,
+    dataHora: registro.occurredAt,
+    especialidade: registro.consultation?.specialty ?? '',
+    profissional: registro.professional,
+    local: registro.location,
+    anotacoes: registro.notes,
+    retornoEm: registro.consultation?.returnAt ?? null,
+    registradaEm: registro.createdAt,
+    aviso: lembrete && {
+      id: lembrete.id,
+      instante: lembrete.startsAt,
+      versao: lembrete.version,
+      estado:
+        lembrete.status === 'CANCELLED'
+          ? 'CANCELADO'
+          : new Date(lembrete.startsAt).getTime() > Date.now()
+            ? 'PENDENTE'
+            : 'VENCIDO',
+    },
+  };
 }
 
-export function alterarConsulta(
-  id: string,
-  alteracao: AlteracaoDeConsulta,
-): Promise<ResultadoDaConsulta> {
-  return autenticado(`/consultas/${id}`, { metodo: 'PATCH', corpo: alteracao });
+export async function alterarConsulta(id: string, alteracao: AlteracaoDeConsulta): Promise<ResultadoDaConsulta> {
+  const { avisoMinutosAntes, ...campos } = alteracao;
+  const { record, reminder } = await autenticado<{ record: HealthRecordView; reminder: ReminderView | null }>(
+    `/health-records/${id}`,
+    {
+      metodo: 'PATCH',
+      corpo: {
+        occurredAt: campos.dataHora,
+        specialty: campos.especialidade,
+        professional: campos.profissional,
+        location: campos.local,
+        notes: campos.anotacoes,
+        returnAt: campos.retornoEm,
+        reminder:
+          avisoMinutosAntes === undefined
+            ? undefined
+            : avisoMinutosAntes === null
+              ? null
+              : { minutesBefore: avisoMinutosAntes },
+      },
+    },
+  );
+  return { id: record.id, avisoAgendadoPara: avisoAtivo(reminder) };
 }
 
 export function excluirConsulta(id: string): Promise<void> {
-  return autenticado(`/consultas/${id}`, { metodo: 'DELETE' });
+  return autenticado(`/health-records/${id}`, { metodo: 'DELETE' });
 }
 
+function avisoAtivo(reminder: ReminderView | null): string | null {
+  return reminder?.status === 'ACTIVE' ? reminder.startsAt : null;
+}
+
+// ---------------------------------------------------------------------------
+// Linha do Tempo: TimelineController
+// ---------------------------------------------------------------------------
+
 /**
- * Linha do tempo do titular. "Próximos" vem só na primeira página; o
- * `cursor` continua o passado. `tipos` filtra (a tela Consultas pede só
- * `CONSULTA`).
+ * "Próximos" vem só na primeira página; o `cursor` continua o passado.
+ * `tipos` filtra no servidor (a tela Consultas pede só consultas).
  */
-export function carregarLinhaDoTempo(
-  filtro: { tipos?: TipoDeItem[]; cursor?: string | null } = {},
+export async function carregarLinhaDoTempo(
+  filtro: { tipos?: TipoDeRegistro[]; cursor?: string | null } = {},
 ): Promise<PaginaLinhaDoTempo> {
-  const fuso = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const parametros = new URLSearchParams({ fuso });
-  if (filtro.tipos?.length) parametros.set('tipos', filtro.tipos.join(','));
+  const parametros = new URLSearchParams({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+  if (filtro.tipos?.length) parametros.set('kinds', filtro.tipos.map((tipo) => PARA_A_API[tipo]).join(','));
   if (filtro.cursor) parametros.set('cursor', filtro.cursor);
-  return autenticado(`/linha-do-tempo?${parametros.toString()}`);
+
+  const pagina = await autenticado<TimelinePage>(`/timeline?${parametros.toString()}`);
+  const item = (origem: TimelineItem): ItemDaLinhaDoTempo => ({
+    tipo: PARA_O_APP[origem.kind],
+    id: origem.originId,
+    data: origem.occurredAt,
+    titulo: origem.title,
+    detalhe: origem.detail,
+  });
+  return {
+    proximos: pagina.upcoming.map(item),
+    passados: pagina.pastByMonth.map((grupo) => ({ mes: grupo.month, itens: grupo.items.map(item) })),
+    cursor: pagina.nextCursor,
+  };
 }
 
 /** Mensagem para mostrar ao titular, qualquer que seja a falha. */

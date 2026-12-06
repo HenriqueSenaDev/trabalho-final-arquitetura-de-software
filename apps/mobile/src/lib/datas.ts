@@ -158,20 +158,6 @@ export function descreverAntecedencia(minutos: number): string {
   return `${plural(minutos, 'minuto', 'minutos')} antes`;
 }
 
-/**
- * UUID v4 gerado no aparelho para o registro da consulta: repetir o envio
- * (por exemplo, depois de perder a resposta) não duplica. Não é segredo, então
- * o fallback com Math.random basta onde não há crypto.randomUUID.
- */
-export function novoIdentificador(): string {
-  const nativo = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto?.randomUUID;
-  if (nativo) return nativo.call((globalThis as { crypto?: object }).crypto);
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (caractere) => {
-    const aleatorio = (Math.random() * 16) | 0;
-    return (caractere === 'x' ? aleatorio : (aleatorio & 0x3) | 0x8).toString(16);
-  });
-}
-
 function doisDigitos(numero: number): string {
   return String(numero).padStart(2, '0');
 }

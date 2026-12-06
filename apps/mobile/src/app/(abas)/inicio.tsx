@@ -14,15 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ItemDaTrilha, MarcoDeHoje, TrechoDaTrilha } from '@/components/trilha';
 import { Botao, Carregando, Chip, FaixaDeErro, Folha, Vazio } from '@/components/ui';
-import {
-  cores,
-  espaco,
-  raio,
-  tipo,
-  TipoDeRegistro,
-  tiposDeRegistro,
-  translucida,
-} from '@/constants/tema';
+import { cores, espaco, filtrosDaLinha, raio, tipo, translucida } from '@/constants/tema';
 import {
   carregarLinhaDoTempo,
   DetalheDaConsulta,
@@ -40,20 +32,15 @@ import {
   nomeDoMes,
   quando,
 } from '@/lib/datas';
-import {
-  juntarPaginas,
-  montarLinha,
-  RegistroDaLinha,
-  registrosDeExemplo,
-} from '@/lib/linha-do-tempo';
+import { juntarPaginas, montarLinha, RegistroDaLinha } from '@/lib/linha-do-tempo';
 import { useSessao } from '@/lib/sessao';
 
-const FILTROS = Object.keys(tiposDeRegistro) as TipoDeRegistro[];
+type Filtro = (typeof filtrosDaLinha)[number];
 
 /**
- * Início: a próxima consulta em destaque e a linha do tempo do titular.
- * Consultas e retornos vêm da API (relida toda vez que a aba ganha foco, ADR
- * 02); exames, vacinas e medições são exemplos montados no aparelho.
+ * Início: a próxima consulta em destaque e a linha do tempo do titular
+ * (consultas, retornos, exames, tratamentos e medições), relida da Core API
+ * toda vez que a aba ganha foco.
  */
 export default function InicioScreen() {
   const router = useRouter();
@@ -62,7 +49,7 @@ export default function InicioScreen() {
   const [pagina, setPagina] = useState<PaginaLinhaDoTempo | null>(null);
   const [proxima, setProxima] = useState<DetalheDaConsulta | null>(null);
   const [agora, setAgora] = useState(() => new Date());
-  const [filtro, setFiltro] = useState<TipoDeRegistro | null>(null);
+  const [filtro, setFiltro] = useState<Filtro | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [puxando, setPuxando] = useState(false);
   const [erro, setErro] = useState('');
@@ -98,9 +85,7 @@ export default function InicioScreen() {
   const abrirConsulta = (id: string) =>
     router.push({ pathname: '/consulta/[id]', params: { id } });
 
-  const linha = pagina
-    ? montarLinha(pagina, registrosDeExemplo(agora), filtro ? [filtro] : null, agora)
-    : null;
+  const linha = pagina ? montarLinha(pagina, filtro?.tipos ?? null, agora) : null;
   const vazia = linha && linha.proximos.length === 0 && linha.meses.length === 0;
   const proximoItem = pagina?.proximos[0] ?? null;
 
@@ -163,14 +148,14 @@ export default function InicioScreen() {
               style={estilos.faixaDeFiltros}
             >
               <Chip rotulo="Tudo" escolhido={filtro === null} onPress={() => setFiltro(null)} />
-              {FILTROS.map((qual) => (
+              {filtrosDaLinha.map((opcao) => (
                 <Chip
-                  key={qual}
-                  rotulo={tiposDeRegistro[qual].plural}
-                  cor={tiposDeRegistro[qual].cor}
+                  key={opcao.rotulo}
+                  rotulo={opcao.rotulo}
+                  cor={opcao.cor}
                   ponto
-                  escolhido={filtro === qual}
-                  onPress={() => setFiltro(filtro === qual ? null : qual)}
+                  escolhido={filtro === opcao}
+                  onPress={() => setFiltro(filtro === opcao ? null : opcao)}
                 />
               ))}
             </ScrollView>
@@ -180,8 +165,8 @@ export default function InicioScreen() {
         {vazia ? (
           <Vazio
             icone="git-commit-outline"
-            titulo={filtro ? `Nenhum registro de ${tiposDeRegistro[filtro].plural.toLowerCase()}` : 'Linha do tempo vazia'}
-            texto="Cada consulta registrada entra aqui, com o retorno, no dia em que acontece."
+            titulo={filtro ? `Nada em ${filtro.rotulo.toLowerCase()}` : 'Linha do tempo vazia'}
+            texto="Consultas, retornos, exames, tratamentos e medições entram aqui no dia em que acontecem."
             acao={
               <Botao
                 titulo="Registrar consulta"
