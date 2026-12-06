@@ -104,7 +104,7 @@ sequenceDiagram
 
 | Contêiner | Pacote | Papel no fluxo |
 | --- | --- | --- |
-| Aplicativo cliente | `apps/mobile` (Expo) | Telas Entrar, Linha do tempo, Nova consulta e Consulta (detalhe, remarcar, aviso, excluir). Só confirma depois da resposta do servidor |
+| Aplicativo cliente | `apps/mobile` (Expo) | Entrar e duas abas: Início (próxima consulta e linha do tempo) e Consultas (lista, busca, registro, edição e exclusão). Só confirma depois da resposta do servidor |
 | API de Saúde | `apps/api` (NestJS) | Monólito modular com portas e adaptadores |
 | Processador de lembretes | `apps/worker` (Node.js) | Entrega dos avisos, fora da API por causa do perfil de espera e de falhas |
 | Banco relacional | `packages/database` (PostgreSQL 17 + Prisma) | Cópia de referência; cada módulo é dono das suas tabelas |
@@ -208,6 +208,20 @@ O processador segue a mesma organização: o caso de uso `EntregarAvisosDevidos`
 - **Falhas:** uma falha transitória gera nova tentativa com espera que dobra a cada vez. Uma recusa do provedor (4xx) ou o fim das tentativas deixa o agendamento em `FALHOU`, com o motivo, para diagnóstico.
 - **Destinos:** o processador lê a view `destinos_notificacao`, que o módulo Acesso à Conta publica no banco. Uma sessão revogada (`DELETE /sessoes/:id`) sai da view, e o aparelho perdido para de receber avisos.
 - **Até o celular:** o adaptador `console` termina no log do processador. Para o aviso chegar ao aparelho, falta um adaptador para o Expo Push e o app obter o token com `expo-notifications`; desde o SDK 53, o Expo Go no Android não recebe push, então isso exige uma development build.
+
+### Aplicativo cliente
+
+```text
+Entrar ──► abas  Início     próxima consulta em destaque + linha do tempo
+                 Consultas  marcadas e realizadas, busca, "Nova"
+                     │
+                     └──► Consulta (detalhe, aviso, excluir) ──► Editar consulta
+```
+
+- **Rotas protegidas:** `src/app/_layout.tsx` usa `Stack.Protected`. Sem sessão só existe a tela Entrar; sair, ou um 401 da API, leva de volta a ela sem código de redirecionamento em cada tela.
+- **Linha do tempo:** consultas e retornos vêm de `GET /linha-do-tempo`. Exames, vacinas e medições são **exemplos** montados no aparelho (`src/lib/linha-do-tempo.ts`), com borda tracejada e a marca "Exemplo", até esses módulos existirem na API.
+- **Gerência de consultas:** a lista usa a mesma leitura com `tipos=CONSULTA`; criar, editar e excluir usam `POST`, `PATCH` e `DELETE /consultas`. Na edição, se o titular não mexe no aviso, o `PATCH` não manda `lembrete` e a API mantém a antecedência numa remarcação (ADR 03).
+- **Visual:** tokens em `src/constants/tema.ts`. A fonte é a Atkinson Hyperlegible Next (OFL, em `assets/fonts`), desenhada para leitura com baixa visão e que distingue bem dígitos parecidos.
 
 ### Banco
 

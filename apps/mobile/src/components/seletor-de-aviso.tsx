@@ -1,12 +1,16 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/constants/colors';
+import { Chip } from '@/components/ui';
+import { cores, tipo } from '@/constants/tema';
+import { descreverAntecedencia, jaPassou } from '@/lib/datas';
 
-export const OPCOES_DE_AVISO = [
+export const OPCOES_DE_AVISO: { rotulo: string; minutos: number | null }[] = [
   { rotulo: 'Sem aviso', minutos: null },
   { rotulo: '1 hora antes', minutos: 60 },
   { rotulo: '1 dia antes', minutos: 24 * 60 },
-] as const;
+  { rotulo: '1 semana antes', minutos: 7 * 24 * 60 },
+];
 
 /** Uma antecedência só vale se o aviso ainda cair no futuro (a API recusa o resto). */
 export function avisoValido(dataHora: string | null, minutos: number | null): boolean {
@@ -21,66 +25,63 @@ export function avisoEfetivo(dataHora: string | null, minutos: number | null): n
 }
 
 /**
- * Escolha do aviso. Consulta passada fica sem aviso, e opções que cairiam no
- * passado aparecem desabilitadas, em vez de o titular só descobrir pelo erro.
+ * Escolha do aviso no celular. Consulta passada fica sem aviso, e opções que
+ * cairiam no passado aparecem desabilitadas, em vez de o titular só
+ * descobrir pelo erro. A antecedência que a consulta já tem, se não estiver
+ * entre as opções, aparece como opção própria, para não sumir ao editar.
  */
 export function SeletorDeAviso({
   dataHora,
   valor,
   aoMudar,
+  antecedenciaAtual = null,
 }: {
   dataHora: string | null;
   valor: number | null;
   aoMudar: (minutos: number | null) => void;
+  antecedenciaAtual?: number | null;
 }) {
   const efetivo = avisoEfetivo(dataHora, valor);
-  const passada = dataHora !== null && new Date(dataHora).getTime() <= Date.now();
+  const passada = dataHora !== null && jaPassou(dataHora);
+  const opcoes =
+    antecedenciaAtual !== null &&
+    !OPCOES_DE_AVISO.some((opcao) => opcao.minutos === antecedenciaAtual)
+      ? [
+          ...OPCOES_DE_AVISO,
+          { rotulo: descreverAntecedencia(antecedenciaAtual), minutos: antecedenciaAtual },
+        ]
+      : OPCOES_DE_AVISO;
 
   return (
     <View style={estilos.grupo}>
-      <Text style={estilos.rotulo}>Aviso</Text>
-      <View style={estilos.linha}>
-        {OPCOES_DE_AVISO.map((opcao) => {
-          const disponivel = avisoValido(dataHora, opcao.minutos);
-          const escolhida = efetivo === opcao.minutos;
-          return (
-            <Pressable
-              key={opcao.rotulo}
-              disabled={!disponivel}
-              accessibilityState={{ disabled: !disponivel, selected: escolhida }}
-              onPress={() => aoMudar(opcao.minutos)}
-              style={[
-                estilos.opcao,
-                escolhida && estilos.opcaoEscolhida,
-                !disponivel && estilos.opcaoIndisponivel,
-              ]}
-            >
-              <Text style={[estilos.textoDaOpcao, escolhida && { color: '#FFFFFF' }]}>
-                {opcao.rotulo}
-              </Text>
-            </Pressable>
-          );
-        })}
+      <View style={estilos.cabecalho}>
+        <Ionicons name="notifications-outline" size={18} color={cores.tinta} />
+        <Text style={[tipo.rotulo, { color: cores.tinta }]}>Aviso no celular</Text>
       </View>
-      {passada && <Text style={estilos.dica}>Consulta passada: fica registrada sem aviso.</Text>}
+      <View style={estilos.opcoes}>
+        {opcoes.map((opcao) => (
+          <Chip
+            key={opcao.rotulo}
+            rotulo={opcao.rotulo}
+            escolhido={efetivo === opcao.minutos}
+            desabilitado={!avisoValido(dataHora, opcao.minutos)}
+            onPress={() => aoMudar(opcao.minutos)}
+          />
+        ))}
+      </View>
+      <Text style={[tipo.apoio, { color: cores.suave }]}>
+        {passada
+          ? 'Consulta no passado: fica registrada no histórico, sem aviso.'
+          : dataHora
+            ? 'O aviso chega neste aparelho no horário escolhido.'
+            : 'Preencha data e hora para escolher o aviso.'}
+      </Text>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  grupo: { gap: 6 },
-  rotulo: { fontSize: 14, fontWeight: '600', color: colors.text },
-  linha: { flexDirection: 'row', gap: 10 },
-  opcao: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: colors.brand,
-    borderRadius: 10,
-    paddingVertical: 10,
-    alignItems: 'center',
-  },
-  opcaoEscolhida: { backgroundColor: colors.brand },
-  opcaoIndisponivel: { opacity: 0.35 },
-  textoDaOpcao: { color: colors.brand, fontWeight: '600', fontSize: 13 },
-  dica: { fontSize: 13, color: colors.muted },
+  grupo: { gap: 10 },
+  cabecalho: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  opcoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

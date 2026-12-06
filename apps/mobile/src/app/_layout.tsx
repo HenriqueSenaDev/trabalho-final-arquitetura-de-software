@@ -1,29 +1,65 @@
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { SplashScreen, Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { colors } from '@/constants/colors';
+import { MostradorDeRecados } from '@/components/recado';
+import { arquivosDeFonte, cores, fontes } from '@/constants/tema';
+import { useSessao } from '@/lib/sessao';
+
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 /**
- * Fluxo principal: Entrar → Linha do tempo → Nova consulta → Linha do tempo.
- * Cada item da linha do tempo abre o detalhe, onde se remarca, reagenda ou
- * cancela o aviso e exclui a consulta.
+ * Navegação do aplicativo:
+ *
+ *   Entrar ──► abas: Início (linha do tempo) | Consultas (gerência)
+ *                      │                         │
+ *                      └──── Consulta (detalhe) ◄┘──► Editar consulta
+ *                                                └──► Nova consulta
+ *
+ * As rotas protegidas só existem com sessão: entrar leva às abas, e sair
+ * (ou um 401 da API) leva de volta à tela Entrar.
  */
 export default function RootLayout() {
+  const [fontesProntas, falhaNasFontes] = useFonts(arquivosDeFonte);
+  const logado = useSessao() !== null;
+  const pronto = fontesProntas || !!falhaNasFontes;
+
+  useEffect(() => {
+    if (pronto) SplashScreen.hideAsync().catch(() => undefined);
+  }, [pronto]);
+
+  if (!pronto) return null;
+
   return (
-    <>
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.brandDeep },
-          headerTintColor: '#FFFFFF',
-          contentStyle: { backgroundColor: colors.surface },
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: 'PersonalHealth' }} />
-        <Stack.Screen name="linha-do-tempo" options={{ title: 'Linha do tempo' }} />
-        <Stack.Screen name="nova-consulta" options={{ title: 'Nova consulta' }} />
-        <Stack.Screen name="consulta/[id]" options={{ title: 'Consulta' }} />
-      </Stack>
-      <StatusBar style="light" />
-    </>
+    <SafeAreaProvider>
+      <View style={{ flex: 1, backgroundColor: cores.fundo }}>
+        <Stack
+          screenOptions={{
+            headerStyle: { backgroundColor: cores.fundo },
+            headerShadowVisible: false,
+            headerTintColor: cores.tinta,
+            headerTitleStyle: { fontFamily: fontes.negrito, fontSize: 17 },
+            headerBackButtonDisplayMode: 'minimal',
+            contentStyle: { backgroundColor: cores.fundo },
+          }}
+        >
+          <Stack.Protected guard={!logado}>
+            <Stack.Screen name="index" options={{ headerShown: false }} />
+          </Stack.Protected>
+          <Stack.Protected guard={logado}>
+            <Stack.Screen name="(abas)" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="consulta/nova"
+              options={{ title: 'Nova consulta', presentation: 'modal' }}
+            />
+            <Stack.Screen name="consulta/[id]/index" options={{ title: '' }} />
+            <Stack.Screen name="consulta/[id]/editar" options={{ title: 'Editar consulta' }} />
+          </Stack.Protected>
+        </Stack>
+        <MostradorDeRecados />
+      </View>
+    </SafeAreaProvider>
   );
 }

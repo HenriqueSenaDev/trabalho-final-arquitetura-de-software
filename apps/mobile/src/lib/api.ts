@@ -1,8 +1,8 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-import { request } from './http-client';
-import { SessaoDoAplicativo } from './sessao';
+import { ApiError, Opcoes, request } from './http-client';
+import { sessao, SessaoDoAplicativo } from './sessao';
 
 export type TipoDeItem = 'CONSULTA' | 'RETORNO';
 
@@ -11,6 +11,7 @@ export interface ItemDaLinhaDoTempo {
   id: string;
   data: string;
   titulo: string;
+  /** Local, na consulta; profissional, no retorno. */
   detalhe: string | null;
 }
 
@@ -29,13 +30,25 @@ export interface NovaConsulta {
   especialidade: string;
   profissional?: string;
   local?: string;
+  motivo?: string;
+  anotacoes?: string;
   retornoEm?: string;
   lembrete?: Lembrete;
 }
 
-/** Campo ausente fica como está; `lembrete: null` cancela o aviso. */
+/**
+ * Correção parcial: campo ausente fica como está, `null` apaga um campo
+ * opcional. Em `lembrete`, ausente mantém o aviso (numa remarcação, com a
+ * mesma antecedência), `null` cancela e um objeto reagenda.
+ */
 export interface AlteracaoDeConsulta {
   dataHora?: string;
+  especialidade?: string;
+  profissional?: string | null;
+  local?: string | null;
+  motivo?: string | null;
+  anotacoes?: string | null;
+  retornoEm?: string | null;
   lembrete?: Lembrete | null;
 }
 
@@ -70,6 +83,25 @@ export interface ResultadoDaConsulta {
  */
 const tokenDeEntrega = `dev-${Platform.OS}-${Constants.sessionId}`;
 
+/**
+ * Chamada em nome do titular. Um 401 encerra a sessão local, e as rotas
+ * protegidas levam de volta à tela Entrar.
+ */
+async function autenticado<T>(caminho: string, opcoes: Omit<Opcoes, 'token'> = {}): Promise<T> {
+  const atual = sessao.atual();
+  if (!atual) {
+    throw new ApiError('Sua sessão terminou. Entre de novo.', 401);
+  }
+  try {
+    return await request<T>(caminho, { ...opcoes, token: atual.token });
+  } catch (falha) {
+    if (falha instanceof ApiError && falha.status === 401 && sessao.atual() === atual) {
+      sessao.encerrar();
+    }
+    throw falha;
+  }
+}
+
 export function entrar(email: string, senha: string): Promise<SessaoDoAplicativo> {
   return request('/sessoes', {
     metodo: 'POST',
@@ -77,34 +109,55 @@ export function entrar(email: string, senha: string): Promise<SessaoDoAplicativo
   });
 }
 
-/** Revoga a sessão no servidor: o token deixa de valer e o aparelho para de receber avisos. */
-export function sair(atual: SessaoDoAplicativo): Promise<void> {
-  return request(`/sessoes/${atual.sessaoId}`, { metodo: 'DELETE', token: atual.token });
+/**
+ * Sai deste aparelho: encerra a sessão local na hora e revoga a do servidor,
+ * para o token deixar de valer e o aparelho parar de receber avisos.
+ */
+export async function sair(): Promise<void> {
+  const atual = sessao.atual();
+  sessao.encerrar();
+  if (atual) {
+    await request(`/sessoes/${atual.sessaoId}`, { metodo: 'DELETE', token: atual.token }).catch(
+      () => undefined,
+    );
+  }
 }
 
-export function registrarConsulta(token: string, consulta: NovaConsulta): Promise<ResultadoDaConsulta> {
-  return request('/consultas', { metodo: 'POST', corpo: consulta, token });
+export function registrarConsulta(consulta: NovaConsulta): Promise<ResultadoDaConsulta> {
+  return autenticado('/consultas', { metodo: 'POST', corpo: consulta });
 }
 
-export function detalharConsulta(token: string, id: string): Promise<DetalheDaConsulta> {
-  return request(`/consultas/${id}`, { token });
+export function detalharConsulta(id: string): Promise<DetalheDaConsulta> {
+  return autenticado(`/consultas/${id}`);
 }
 
 export function alterarConsulta(
-  token: string,
   id: string,
   alteracao: AlteracaoDeConsulta,
 ): Promise<ResultadoDaConsulta> {
-  return request(`/consultas/${id}`, { metodo: 'PATCH', corpo: alteracao, token });
+  return autenticado(`/consultas/${id}`, { metodo: 'PATCH', corpo: alteracao });
 }
 
-export function excluirConsulta(token: string, id: string): Promise<void> {
-  return request(`/consultas/${id}`, { metodo: 'DELETE', token });
+export function excluirConsulta(id: string): Promise<void> {
+  return autenticado(`/consultas/${id}`, { metodo: 'DELETE' });
 }
 
-export function carregarLinhaDoTempo(token: string, cursor?: string): Promise<PaginaLinhaDoTempo> {
+/**
+ * Linha do tempo do titular. "Próximos" vem só na primeira página; o
+ * `cursor` continua o passado. `tipos` filtra (a tela Consultas pede só
+ * `CONSULTA`).
+ */
+export function carregarLinhaDoTempo(
+  filtro: { tipos?: TipoDeItem[]; cursor?: string | null } = {},
+): Promise<PaginaLinhaDoTempo> {
   const fuso = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const parametros = new URLSearchParams({ fuso });
-  if (cursor) parametros.set('cursor', cursor);
-  return request(`/linha-do-tempo?${parametros.toString()}`, { token });
+  if (filtro.tipos?.length) parametros.set('tipos', filtro.tipos.join(','));
+  if (filtro.cursor) parametros.set('cursor', filtro.cursor);
+  return autenticado(`/linha-do-tempo?${parametros.toString()}`);
+}
+
+/** Mensagem para mostrar ao titular, qualquer que seja a falha. */
+export function mensagemDaFalha(falha: unknown): string {
+  return falha instanceof ApiError ? falha.message : 'Algo deu errado. Tente de novo.';
 }

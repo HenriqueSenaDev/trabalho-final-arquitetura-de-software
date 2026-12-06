@@ -11,7 +11,7 @@ export class ApiError extends Error {
   }
 }
 
-interface Opcoes {
+export interface Opcoes {
   metodo?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   corpo?: unknown;
   token?: string;

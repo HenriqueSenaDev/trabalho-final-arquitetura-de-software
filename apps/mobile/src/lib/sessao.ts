@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react';
+
 export interface SessaoDoAplicativo {
   token: string;
   /** Identificador da sessão no servidor, para encerrá-la ao sair. */
@@ -7,16 +9,36 @@ export interface SessaoDoAplicativo {
 
 /**
  * Sessão em memória. O servidor é a cópia de referência (seção 2 do
- * documento): o aplicativo não guarda dados de saúde localmente.
+ * documento): o aplicativo não guarda dados de saúde localmente. As telas
+ * acompanham a sessão por `useSessao`; quando ela termina (sair ou 401), as
+ * rotas protegidas voltam sozinhas para a tela Entrar.
  */
 let atual: SessaoDoAplicativo | null = null;
+const ouvintes = new Set<() => void>();
+
+function notificar() {
+  ouvintes.forEach((ouvinte) => ouvinte());
+}
 
 export const sessao = {
   atual: () => atual,
-  iniciar: (nova: SessaoDoAplicativo) => {
+  iniciar(nova: SessaoDoAplicativo) {
     atual = nova;
+    notificar();
   },
-  encerrar: () => {
+  encerrar() {
+    if (!atual) return;
     atual = null;
+    notificar();
+  },
+  inscrever(ouvinte: () => void) {
+    ouvintes.add(ouvinte);
+    return () => {
+      ouvintes.delete(ouvinte);
+    };
   },
 };
+
+export function useSessao(): SessaoDoAplicativo | null {
+  return useSyncExternalStore(sessao.inscrever, sessao.atual, sessao.atual);
+}
