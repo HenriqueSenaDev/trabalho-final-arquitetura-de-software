@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { cores, raio, tipo, tiposDeRegistro, translucida } from '@/constants/tema';
 import { diaDoMes, formatarHora, mesCurto } from '@/lib/datas';
-import { abreConsulta, RegistroDaLinha } from '@/lib/linha-do-tempo';
+import { RegistroDaLinha } from '@/lib/linha-do-tempo';
 
 const COLUNA_DA_DATA = 44;
 const COLUNA_DO_TRILHO = 28;
@@ -54,7 +54,7 @@ export function ItemDaTrilha({
   aoAbrir?: (registro: RegistroDaLinha) => void;
 }) {
   const { nome, cor } = tiposDeRegistro[registro.tipo];
-  const abrivel = abreConsulta(registro.tipo) && !!aoAbrir;
+  const abrivel = !!aoAbrir;
   const descricao = `${nome}, ${registro.titulo}, ${diaDoMes(registro.data)} de ${mesCurto(registro.data)} às ${formatarHora(registro.data)}`;
 
   return (

@@ -87,6 +87,8 @@ apps/backup/src/
 4. O `NotificationDispatcher` roda a cada ciclo. `DispatchDueNoticeUseCase` reserva os vencidos (`FOR UPDATE SKIP LOCKED`), revalida estado, versão e aparelho ativo pelo `EligibilityReader` e envia um aviso genérico, sem conteúdo clínico, com chave de idempotência por agendamento.
 5. Remarcar, mudar o aviso, cancelar ou excluir gera uma versão nova do lembrete. O worker cancela a agenda da versão anterior, e o disparador não entrega aviso de versão substituída.
 
+**Aviso no aparelho:** ao entrar, o app pede permissão de notificação e usa o push token do aparelho (`expo-notifications`) como `deviceId` da sessão. Com `NOTIFICATION_PROVIDER=http`, o `HttpNotificationProvider` envia o aviso genérico ao serviço de push da Expo para cada aparelho com sessão ativa, com a chave de idempotência do agendamento. Sair do aparelho revoga a sessão e, com ela, o destino. No navegador, sem permissão ou no Expo Go para Android (que não recebe push remoto desde o SDK 53; use um development build), o app entra com um identificador local e não recebe avisos.
+
 **Comunicação direta:** o lembrete é gravado antes de o evento sair. Se o worker estiver fora do ar, a operação do titular segue e a Core API registra um aviso no log; ao iniciar, o worker reconcilia todos os lembretes ativos e refaz a agenda que faltar.
 
 ## O que o código tem além dos diagramas
@@ -154,10 +156,17 @@ Erros: 400 formato (uma mensagem por campo), 401 sem sessão válida (a tentativ
 
 ## Aplicativo cliente
 
-Duas abas: **Início** (próxima consulta e linha do tempo com todos os tipos) e **Consultas** (lista, busca, registro, edição e exclusão). Todas as chamadas à Core API ficam em `apps/mobile/src/lib/api.ts`, que traduz os nomes da API (inglês, como nos diagramas) para os tipos das telas.
+Três abas: **Início** (próxima consulta e linha do tempo com todos os tipos), **Consultas** (lista, busca, registro, edição e exclusão) e **Registros**:
+
+- **Exame:** registra o exame com até 10 arquivos (PDF, JPEG ou PNG, 20 MB cada). Cada arquivo vai direto ao armazenamento de anexos pela URL temporária de `POST /health-records/uploads`, e `POST /health-records/exams` confere e grava. No detalhe, cada anexo abre por uma URL temporária de leitura.
+- **Tratamento:** registra, revisa (`PUT`, o tratamento inteiro) e encerra; os avisos de dose saem pelo worker.
+- **Medições:** registra e mostra a evolução por tipo e período (`GET /indicators?from=`).
+- **Lembretes:** lista todos os avisos; os avulsos se criam, reagendam e cancelam ali.
+- **Recuperar dados:** pede a restauração de um ponto de recuperação (`POST /recovery/bundles/:id/restore`).
+
+Na linha do tempo, consulta e retorno abrem a consulta, exame abre o exame, tratamento abre as ações de revisar e encerrar, e medição abre a evolução. Todas as chamadas à Core API ficam em `apps/mobile/src/lib/api.ts`, que traduz os nomes da API (inglês, como nos diagramas) para os tipos das telas.
 
 ## O que ainda falta
 
-- **Listar pontos de recuperação:** o diagrama não tem como o titular descobrir os `bundleId` disponíveis; hoje é preciso saber o id (o log do cron mostra). Também não há retenção: os bundles antigos ficam no repositório.
-- **Push até o celular:** o `deviceId` é o destino dos avisos. Para chegar ao aparelho, o app precisa obter o push token com `expo-notifications` e usá-lo como `deviceId`, e o worker precisa de um adaptador para o provedor de push.
+- **Serviço de backup e restauração:** só o lado da Core API existe (`RecoveryController` → `HttpBackupGateway`). O contêiner de backup do C2/C3 não foi feito.
 - **Agenda periódica sem término:** o worker calcula até 60 dias à frente. Ela é recalculada a cada alteração e a cada vez que o worker inicia.
