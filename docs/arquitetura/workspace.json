@@ -1,0 +1,2751 @@
+{
+  "configuration" : { },
+  "description" : "Histórico e Monitoramento de Saúde — Arquitetura de Software 2026.2 — Equipe 7. Modelo único C4 (C1–C4), Clean Architecture e comunicação direta entre API e processador de lembretes.",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr/diagrams/af5314a7-46b5-4796-9bce-bfb59e1775bb",
+  "lastModifiedDate" : "2026-12-06T14:04:14Z",
+  "lastModifiedUser" : "312403155",
+  "model" : {
+    "customElements" : [ {
+      "description" : "authorize(token): HolderContext",
+      "group" : "Entrada HTTP · Core API",
+      "id" : "29",
+      "metadata" : "Adaptador HTTP",
+      "name" : "SessionGuard",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sessionGuard"
+      },
+      "relationships" : [ {
+        "description" : "valida sessão",
+        "destinationId" : "35",
+        "id" : "106",
+        "sourceId" : "29",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "autoriza acesso",
+        "destinationId" : "30",
+        "id" : "107",
+        "sourceId" : "29",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "recover(proof, deviceId): Session · revoke(context, deviceId)",
+      "group" : "Entrada HTTP · Core API",
+      "id" : "30",
+      "metadata" : "Controlador",
+      "name" : "HoldersController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "holdersController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "36",
+        "id" : "108",
+        "sourceId" : "30",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "aciona",
+        "destinationId" : "37",
+        "id" : "109",
+        "sourceId" : "30",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador"
+    }, {
+      "description" : "Recebe comandos autenticados para criar registros de saúde e encaminha os dados ao caso de uso de Histórico.",
+      "group" : "Entrada HTTP · Core API",
+      "id" : "31",
+      "metadata" : "Controlador",
+      "name" : "HealthRecordsController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "healthRecordsController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "43",
+        "id" : "117",
+        "sourceId" : "31",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "aciona",
+        "destinationId" : "47",
+        "id" : "122",
+        "sourceId" : "31",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "aciona",
+        "destinationId" : "48",
+        "id" : "123",
+        "sourceId" : "31",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "aciona",
+        "destinationId" : "49",
+        "id" : "124",
+        "sourceId" : "31",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador,Corrigido"
+    }, {
+      "description" : "list(context, filter, cursor)",
+      "group" : "Entrada HTTP · Core API",
+      "id" : "32",
+      "metadata" : "Controlador",
+      "name" : "TimelineController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "timelineController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "59",
+        "id" : "141",
+        "sourceId" : "32",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador"
+    }, {
+      "description" : "record(context, dto) · list(context, filter)",
+      "group" : "Entrada HTTP · Core API",
+      "id" : "33",
+      "metadata" : "Controlador",
+      "name" : "IndicatorsController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "indicatorsController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "64",
+        "id" : "146",
+        "sourceId" : "33",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "consulta",
+        "destinationId" : "65",
+        "id" : "147",
+        "sourceId" : "33",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador"
+    }, {
+      "description" : "Recebe solicitações autenticadas para criar, reagendar e cancelar lembretes genéricos.",
+      "group" : "Entrada HTTP · Core API",
+      "id" : "34",
+      "metadata" : "Controlador",
+      "name" : "RemindersController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "remindersController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "68",
+        "id" : "152",
+        "sourceId" : "34",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "reagenda",
+        "destinationId" : "69",
+        "id" : "153",
+        "sourceId" : "34",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "cancela",
+        "destinationId" : "70",
+        "id" : "154",
+        "sourceId" : "34",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador,Corrigido"
+    }, {
+      "description" : "execute(token): HolderContext",
+      "group" : "Acesso à Conta · Core API",
+      "id" : "35",
+      "metadata" : "Caso de uso",
+      "name" : "ResolveSessionUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "resolveSessionUseCase"
+      },
+      "relationships" : [ {
+        "description" : "consulta",
+        "destinationId" : "38",
+        "id" : "110",
+        "sourceId" : "35",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "registra falha",
+        "destinationId" : "40",
+        "id" : "111",
+        "sourceId" : "35",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso,Corrigido"
+    }, {
+      "description" : "execute(proof, deviceId): Session",
+      "group" : "Acesso à Conta · Core API",
+      "id" : "36",
+      "metadata" : "Caso de uso",
+      "name" : "RecoverAccessUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "recoverAccessUseCase"
+      },
+      "relationships" : [ {
+        "description" : "verifica",
+        "destinationId" : "39",
+        "id" : "112",
+        "sourceId" : "36",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "cria sessão",
+        "destinationId" : "38",
+        "id" : "113",
+        "sourceId" : "36",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "execute(holderId, deviceId)",
+      "group" : "Acesso à Conta · Core API",
+      "id" : "37",
+      "metadata" : "Caso de uso",
+      "name" : "RevokeDeviceUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "revokeDeviceUseCase"
+      },
+      "relationships" : [ {
+        "description" : "revoga sessão e destino",
+        "destinationId" : "38",
+        "id" : "114",
+        "sourceId" : "37",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso,Corrigido"
+    }, {
+      "description" : "active(token): HolderContext? · revokeDevice(holderId, deviceId) · open(holderId, deviceId): Session",
+      "group" : "Acesso à Conta · Core API",
+      "id" : "38",
+      "metadata" : "Porta",
+      "name" : "SessionRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sessionRepository"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "verify(proof): HolderId · Lacuna: adaptador depende do canal verificado (e-mail/SMS), não definido no documento",
+      "group" : "Acesso à Conta · Core API",
+      "id" : "39",
+      "metadata" : "Porta",
+      "name" : "RecoveryChannel",
+      "properties" : {
+        "structurizr.dsl.identifier" : "recoveryChannel"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "recordDenied(route, at) · auditoria sem conteúdo clínico",
+      "group" : "Acesso à Conta · Core API",
+      "id" : "40",
+      "metadata" : "Porta",
+      "name" : "AuditTrail",
+      "properties" : {
+        "structurizr.dsl.identifier" : "auditTrail"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "active(token): HolderContext? · revokeDevice(holderId, deviceId) · open(holderId, deviceId): Session",
+      "group" : "Persistência de sessões · Core API",
+      "id" : "41",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaSessionRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaSessionRepository"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "38",
+        "id" : "115",
+        "sourceId" : "41",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "recordDenied(route, at)",
+      "group" : "Persistência de sessões · Core API",
+      "id" : "42",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaAuditTrail",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaAuditTrail"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "40",
+        "id" : "116",
+        "sourceId" : "42",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "Valida e persiste um registro de saúde; quando há aviso, solicita ao módulo Lembretes o agendamento correspondente.",
+      "group" : "Histórico · Core API",
+      "id" : "43",
+      "metadata" : "Caso de uso",
+      "name" : "CreateHealthRecordUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "createHealthRecordUseCase"
+      },
+      "relationships" : [ {
+        "description" : "cria",
+        "destinationId" : "44",
+        "id" : "118",
+        "sourceId" : "43",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "persiste registro",
+        "destinationId" : "46",
+        "id" : "120",
+        "sourceId" : "43",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Solicita agendamento do aviso",
+        "destinationId" : "68",
+        "id" : "163",
+        "sourceId" : "43",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "id, holderId, occurredAt, createdAt, version, attachments[] · create(command): HealthRecord · attach(verifiedAttachment)",
+      "group" : "Histórico · Core API",
+      "id" : "44",
+      "metadata" : "Agregado",
+      "name" : "HealthRecord",
+      "properties" : {
+        "structurizr.dsl.identifier" : "healthRecord"
+      },
+      "relationships" : [ {
+        "description" : "contém",
+        "destinationId" : "45",
+        "id" : "119",
+        "sourceId" : "44",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Entidade,Corrigido"
+    }, {
+      "description" : "specialty, returnAt? · validateReturn(occurredAt)",
+      "group" : "Histórico · Core API",
+      "id" : "45",
+      "metadata" : "Objeto de valor",
+      "name" : "ConsultationDetails",
+      "properties" : {
+        "structurizr.dsl.identifier" : "consultationDetails"
+      },
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "create(record): Promise<void> · findByHolderAndId(holderId, id): HealthRecord?",
+      "group" : "Histórico · Core API",
+      "id" : "46",
+      "metadata" : "Porta",
+      "name" : "HealthRecordRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "healthRecordRepository"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "execute(holderId, metadata): UploadUrl",
+      "group" : "Histórico · Core API",
+      "id" : "47",
+      "metadata" : "Caso de uso",
+      "name" : "RequestAttachmentUploadUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "requestAttachmentUploadUseCase"
+      },
+      "relationships" : [ {
+        "description" : "solicita URL",
+        "destinationId" : "50",
+        "id" : "125",
+        "sourceId" : "47",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "execute(holderId, exam, keys): HealthRecord",
+      "group" : "Histórico · Core API",
+      "id" : "48",
+      "metadata" : "Caso de uso",
+      "name" : "FinalizeExamUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "finalizeExamUseCase"
+      },
+      "relationships" : [ {
+        "description" : "confere objeto (posse, tamanho, conteúdo)",
+        "destinationId" : "50",
+        "id" : "126",
+        "sourceId" : "48",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "anexa",
+        "destinationId" : "44",
+        "id" : "127",
+        "sourceId" : "48",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "persiste",
+        "destinationId" : "46",
+        "id" : "128",
+        "sourceId" : "48",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "execute(holderId, attachmentId): DownloadUrl",
+      "group" : "Histórico · Core API",
+      "id" : "49",
+      "metadata" : "Caso de uso",
+      "name" : "OpenAttachmentUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "openAttachmentUseCase"
+      },
+      "relationships" : [ {
+        "description" : "verifica titularidade",
+        "destinationId" : "46",
+        "id" : "129",
+        "sourceId" : "49",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "gera URL de leitura",
+        "destinationId" : "50",
+        "id" : "130",
+        "sourceId" : "49",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso,Corrigido"
+    }, {
+      "description" : "createUploadUrl(key, mimeType) · inspect(key): VerifiedObject · createDownloadUrl(key) · remove(keys)",
+      "group" : "Histórico · Core API",
+      "id" : "50",
+      "metadata" : "Porta",
+      "name" : "AttachmentStorage",
+      "properties" : {
+        "structurizr.dsl.identifier" : "attachmentStorage"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "Cria ou altera um tratamento e solicita a Lembretes a revisão dos avisos associados.",
+      "group" : "Histórico · Core API",
+      "id" : "51",
+      "metadata" : "Caso de uso",
+      "name" : "SaveTreatmentUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "saveTreatmentUseCase"
+      },
+      "relationships" : [ {
+        "description" : "altera",
+        "destinationId" : "52",
+        "id" : "132",
+        "sourceId" : "51",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "grava",
+        "destinationId" : "53",
+        "id" : "133",
+        "sourceId" : "51",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Solicita revisão dos lembretes",
+        "destinationId" : "68",
+        "id" : "162",
+        "sourceId" : "51",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "id, holderId, startsAt, endsAt?, version · revise(command), close(at)",
+      "group" : "Histórico · Core API",
+      "id" : "52",
+      "metadata" : "Agregado",
+      "name" : "Treatment",
+      "properties" : {
+        "structurizr.dsl.identifier" : "treatment"
+      },
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "save(treatment)",
+      "group" : "Histórico · Core API",
+      "id" : "53",
+      "metadata" : "Porta",
+      "name" : "TreatmentRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "treatmentRepository"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Define avisos únicos ou periódicos por instante inicial, intervalo e término opcional; calcula os horários de agendamento.",
+      "group" : "Agendamento genérico de avisos · Worker",
+      "id" : "54",
+      "metadata" : "Objeto de valor",
+      "name" : "ReminderSchedule",
+      "properties" : {
+        "structurizr.dsl.identifier" : "doseSchedule"
+      },
+      "tags" : "Element,Codigo,Entidade,Corrigido"
+    }, {
+      "description" : "create(record): Promise<void> · findByHolderAndId(holderId, id)",
+      "group" : "Adaptador de persistência · Core API",
+      "id" : "55",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaHealthRecordRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaHealthRecordRepository"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "46",
+        "id" : "121",
+        "sourceId" : "55",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "save(treatment)",
+      "group" : "Adaptador de persistência · Core API",
+      "id" : "56",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaTreatmentRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaTreatmentRepository"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "53",
+        "id" : "134",
+        "sourceId" : "56",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "create(indicator) · listByHolder(holderId, type, period)",
+      "group" : "Adaptador de persistência · Core API",
+      "id" : "57",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaIndicatorRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaIndicatorRepository"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "67",
+        "id" : "151",
+        "sourceId" : "57",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "createUploadUrl(key, mimeType) · inspect(key): VerifiedObject · createDownloadUrl(key) · remove(keys)",
+      "group" : "Adaptador de anexos · Core API",
+      "id" : "58",
+      "metadata" : "Adaptador de objetos",
+      "name" : "S3AttachmentStorage",
+      "properties" : {
+        "structurizr.dsl.identifier" : "s3AttachmentStorage"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "50",
+        "id" : "131",
+        "sourceId" : "58",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "execute(holderId, filter, cursor): TimelinePage",
+      "group" : "Linha do Tempo · Core API",
+      "id" : "59",
+      "metadata" : "Caso de uso",
+      "name" : "ListTimelineUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "listTimelineUseCase"
+      },
+      "relationships" : [ {
+        "description" : "retorna",
+        "destinationId" : "60",
+        "id" : "142",
+        "sourceId" : "59",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "consulta",
+        "destinationId" : "62",
+        "id" : "144",
+        "sourceId" : "59",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "upcoming[], pastByMonth[] · nextCursor?, limite de 50 itens",
+      "group" : "Linha do Tempo · Core API",
+      "id" : "60",
+      "metadata" : "Tipo de saída",
+      "name" : "TimelinePage",
+      "properties" : {
+        "structurizr.dsl.identifier" : "timelinePage"
+      },
+      "relationships" : [ {
+        "description" : "agrupa",
+        "destinationId" : "61",
+        "id" : "143",
+        "sourceId" : "60",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "id, originId, kind, occurredAt",
+      "group" : "Linha do Tempo · Core API",
+      "id" : "61",
+      "metadata" : "Tipo de saída",
+      "name" : "TimelineItem",
+      "properties" : {
+        "structurizr.dsl.identifier" : "timelineItem"
+      },
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "page(holderId, filter, cursor)",
+      "group" : "Linha do Tempo · Core API",
+      "id" : "62",
+      "metadata" : "Porta de leitura",
+      "name" : "TimelineQuery",
+      "properties" : {
+        "structurizr.dsl.identifier" : "timelineQuery"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "page(holderId, filter, cursor)",
+      "group" : "Leitura do histórico · Core API",
+      "id" : "63",
+      "metadata" : "Adaptador de leitura",
+      "name" : "PrismaTimelineQuery",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaTimelineQuery"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "62",
+        "id" : "145",
+        "sourceId" : "63",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "execute(input): IndicatorProps",
+      "group" : "Indicadores · Core API",
+      "id" : "64",
+      "metadata" : "Caso de uso",
+      "name" : "RecordIndicatorUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "recordIndicatorUseCase"
+      },
+      "relationships" : [ {
+        "description" : "cria",
+        "destinationId" : "66",
+        "id" : "148",
+        "sourceId" : "64",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "grava",
+        "destinationId" : "67",
+        "id" : "149",
+        "sourceId" : "64",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "execute(holderId, type, period)",
+      "group" : "Indicadores · Core API",
+      "id" : "65",
+      "metadata" : "Caso de uso",
+      "name" : "ListIndicatorsUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "listIndicatorsUseCase"
+      },
+      "relationships" : [ {
+        "description" : "lê",
+        "destinationId" : "67",
+        "id" : "150",
+        "sourceId" : "65",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "type, reading, measuredAt, createdAt · record(input): Indicator",
+      "group" : "Indicadores · Core API",
+      "id" : "66",
+      "metadata" : "Agregado",
+      "name" : "Indicator",
+      "properties" : {
+        "structurizr.dsl.identifier" : "indicator"
+      },
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "create(indicator) · listByHolder(holderId, type, period)",
+      "group" : "Indicadores · Core API",
+      "id" : "67",
+      "metadata" : "Porta",
+      "name" : "IndicatorRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "indicatorRepository"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Valida a solicitação, grava a versão do lembrete e comunica a alteração ao worker pela porta de integração.",
+      "group" : "Lembretes · Core API",
+      "id" : "68",
+      "metadata" : "Caso de uso",
+      "name" : "ScheduleReminderUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "scheduleReminderUseCase"
+      },
+      "relationships" : [ {
+        "description" : "altera",
+        "destinationId" : "71",
+        "id" : "155",
+        "sourceId" : "68",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "persiste",
+        "destinationId" : "72",
+        "id" : "158",
+        "sourceId" : "68",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Cria evento de alteração",
+        "destinationId" : "75",
+        "id" : "164",
+        "sourceId" : "68",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Comunica alteração de lembrete",
+        "destinationId" : "76",
+        "id" : "169",
+        "sourceId" : "68",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso,Corrigido"
+    }, {
+      "description" : "Altera o instante do lembrete, incrementa sua versão e comunica a atualização ao worker.",
+      "group" : "Lembretes · Core API",
+      "id" : "69",
+      "metadata" : "Caso de uso",
+      "name" : "RescheduleReminderUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "rescheduleReminderUseCase"
+      },
+      "relationships" : [ {
+        "description" : "altera",
+        "destinationId" : "71",
+        "id" : "156",
+        "sourceId" : "69",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "persiste",
+        "destinationId" : "72",
+        "id" : "159",
+        "sourceId" : "69",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Cria evento de reagendamento",
+        "destinationId" : "75",
+        "id" : "165",
+        "sourceId" : "69",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Comunica alteração de lembrete",
+        "destinationId" : "76",
+        "id" : "170",
+        "sourceId" : "69",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "Cancela o lembrete, invalida a versão anterior e informa o cancelamento ao worker.",
+      "group" : "Lembretes · Core API",
+      "id" : "70",
+      "metadata" : "Caso de uso",
+      "name" : "CancelReminderUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "cancelReminderUseCase"
+      },
+      "relationships" : [ {
+        "description" : "altera",
+        "destinationId" : "71",
+        "id" : "157",
+        "sourceId" : "70",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "persiste",
+        "destinationId" : "72",
+        "id" : "160",
+        "sourceId" : "70",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Cria evento de cancelamento",
+        "destinationId" : "75",
+        "id" : "166",
+        "sourceId" : "70",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Solicita cancelamento",
+        "destinationId" : "76",
+        "id" : "171",
+        "sourceId" : "70",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "Mantém titular, origem, tipo, frequência única ou periódica, instante, estado e versão; valida alterações e cancelamentos.",
+      "group" : "Lembretes · Core API",
+      "id" : "71",
+      "metadata" : "Agregado",
+      "name" : "Reminder",
+      "properties" : {
+        "structurizr.dsl.identifier" : "reminder"
+      },
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "Contrato para salvar o lembrete e buscar a versão pertencente ao titular.",
+      "group" : "Lembretes · Core API",
+      "id" : "72",
+      "metadata" : "Porta",
+      "name" : "ReminderRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "reminderRepository"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "Implementa a persistência e a consulta dos lembretes no banco relacional com Prisma.",
+      "group" : "Persistência de lembretes · Core API",
+      "id" : "73",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaReminderRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaReminderRepository"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "72",
+        "id" : "161",
+        "sourceId" : "73",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "Recebe eventos de alteração pela API HTTP do worker e encaminha a solicitação ao processamento adequado.",
+      "group" : "Entrada HTTP · Worker",
+      "id" : "74",
+      "metadata" : "Controlador HTTP",
+      "name" : "ReminderWorkerController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "workerController"
+      },
+      "relationships" : [ {
+        "description" : "Recebe",
+        "destinationId" : "75",
+        "id" : "168",
+        "sourceId" : "74",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Encaminha alteração de agenda",
+        "destinationId" : "79",
+        "id" : "175",
+        "sourceId" : "74",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador"
+    }, {
+      "description" : "Evento genérico com aviso, titular, tipo, ação e versão; ao agendar ou reagendar inclui instante inicial, frequência única ou periódica, intervalo e término opcional.",
+      "group" : "Comunicação com o worker · Core API",
+      "id" : "75",
+      "metadata" : "Evento",
+      "name" : "ReminderChangedEvent",
+      "properties" : {
+        "structurizr.dsl.identifier" : "reminderChangedEvent"
+      },
+      "tags" : "Element,Codigo,Evento"
+    }, {
+      "description" : "Porta usada pelo módulo Lembretes para comunicar alterações ao worker sem depender da implementação HTTP.",
+      "group" : "Comunicação com o worker · Core API",
+      "id" : "76",
+      "metadata" : "Porta",
+      "name" : "ReminderWorkerGateway",
+      "properties" : {
+        "structurizr.dsl.identifier" : "workerGateway"
+      },
+      "relationships" : [ {
+        "description" : "Transmite",
+        "destinationId" : "75",
+        "id" : "167",
+        "sourceId" : "76",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Recebe eventos de alteração de lembretes por HTTP e gerencia os agendamentos de notificações.",
+      "group" : "Comunicação com o worker · Core API",
+      "id" : "77",
+      "metadata" : "Serviço externo ao módulo",
+      "name" : "Reminder Worker",
+      "properties" : {
+        "structurizr.dsl.identifier" : "workerExternal"
+      },
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Implementa a porta de comunicação: serializa o evento e envia uma requisição HTTP direta ao worker.",
+      "group" : "Comunicação com o worker · Core API",
+      "id" : "78",
+      "metadata" : "Adaptador HTTP",
+      "name" : "HttpReminderWorkerGateway",
+      "properties" : {
+        "structurizr.dsl.identifier" : "httpWorkerGateway"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "76",
+        "id" : "172",
+        "sourceId" : "78",
+        "tags" : "Relationship,Realizacao"
+      }, {
+        "description" : "Envia evento por HTTP",
+        "destinationId" : "74",
+        "id" : "173",
+        "sourceId" : "78",
+        "tags" : "Relationship,Codigo",
+        "technology" : "HTTP / JSON"
+      }, {
+        "description" : "Envia evento por HTTP",
+        "destinationId" : "77",
+        "id" : "174",
+        "sourceId" : "78",
+        "tags" : "Relationship,Codigo",
+        "technology" : "HTTP / JSON"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Recebe eventos genéricos de criação, alteração ou cancelamento e aciona a revisão da agenda de avisos.",
+      "group" : "Calculador de intervalos e agendamentos · Worker",
+      "id" : "79",
+      "metadata" : "Handler",
+      "name" : "ReminderScheduleHandler",
+      "properties" : {
+        "structurizr.dsl.identifier" : "reviseOccurrencesHandler"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "80",
+        "id" : "135",
+        "sourceId" : "79",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "Valida a versão do aviso e cria, atualiza ou cancela agendamentos futuros únicos ou periódicos.",
+      "group" : "Calculador de intervalos e agendamentos · Worker",
+      "id" : "80",
+      "metadata" : "Caso de uso",
+      "name" : "ReviseReminderScheduleUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "reviseOccurrencesUseCase"
+      },
+      "relationships" : [ {
+        "description" : "confere versão vigente",
+        "destinationId" : "81",
+        "id" : "136",
+        "sourceId" : "80",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "calcula",
+        "destinationId" : "54",
+        "id" : "137",
+        "sourceId" : "80",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Cria, atualiza ou cancela agendamentos",
+        "destinationId" : "85",
+        "id" : "138",
+        "sourceId" : "80",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Define os agendamentos futuros",
+        "destinationId" : "84",
+        "id" : "139",
+        "sourceId" : "80",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso,Corrigido"
+    }, {
+      "description" : "Porta que consulta a configuração genérica de frequência e a versão vigente do aviso.",
+      "group" : "Calculador de intervalos e agendamentos · Worker",
+      "id" : "81",
+      "metadata" : "Porta",
+      "name" : "ReminderScheduleReader",
+      "properties" : {
+        "structurizr.dsl.identifier" : "scheduleSourceReader"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "Executa periodicamente o processamento dos agendamentos cujo horário chegou.",
+      "group" : "Disparador de avisos · Worker",
+      "id" : "82",
+      "metadata" : "Processador agendado",
+      "name" : "NotificationDispatcher",
+      "properties" : {
+        "structurizr.dsl.identifier" : "notificationDispatcher"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "83",
+        "id" : "191",
+        "sourceId" : "82",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Reserva agendamentos vencidos, revalida estado e versão, envia avisos e registra o resultado.",
+      "group" : "Disparador de avisos · Worker",
+      "id" : "83",
+      "metadata" : "Caso de uso",
+      "name" : "DispatchDueNoticeUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "dispatchDueNoticeUseCase"
+      },
+      "relationships" : [ {
+        "description" : "busca vencidas e atualiza",
+        "destinationId" : "85",
+        "id" : "192",
+        "sourceId" : "83",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "revalida",
+        "destinationId" : "84",
+        "id" : "193",
+        "sourceId" : "83",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "revalida origem, versão, estado e destino ativo",
+        "destinationId" : "86",
+        "id" : "194",
+        "sourceId" : "83",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "envia aviso genérico",
+        "destinationId" : "87",
+        "id" : "195",
+        "sourceId" : "83",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso,Corrigido"
+    }, {
+      "description" : "Registro de um envio agendado: aviso, titular, tipo, instante, versão, estado, destino e tentativas.",
+      "group" : "Disparador de avisos · Worker",
+      "id" : "84",
+      "metadata" : "Entidade · reserva persistente",
+      "name" : "ScheduledNotification",
+      "properties" : {
+        "structurizr.dsl.identifier" : "notificationDelivery"
+      },
+      "tags" : "Element,Codigo,Entidade"
+    }, {
+      "description" : "Porta para criar, atualizar e cancelar agendamentos, buscar vencimentos e registrar tentativas.",
+      "group" : "Disparador de avisos · Worker",
+      "id" : "85",
+      "metadata" : "Porta",
+      "name" : "ScheduledNotificationRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "deliveryRepository"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "Porta para verificar se origem, versão, estado e destino ainda permitem o envio.",
+      "group" : "Disparador de avisos · Worker",
+      "id" : "86",
+      "metadata" : "Porta",
+      "name" : "EligibilityReader",
+      "properties" : {
+        "structurizr.dsl.identifier" : "eligibilityReader"
+      },
+      "tags" : "Element,Codigo,Porta,Corrigido"
+    }, {
+      "description" : "Porta para solicitar a entrega de uma notificação genérica ao provedor externo.",
+      "group" : "Disparador de avisos · Worker",
+      "id" : "87",
+      "metadata" : "Porta",
+      "name" : "NotificationProvider",
+      "properties" : {
+        "structurizr.dsl.identifier" : "notificationProvider"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Consulta a configuração e versão do aviso genérico no banco para validar e recalcular sua agenda.",
+      "group" : "Persistência do worker · Worker",
+      "id" : "88",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaReminderScheduleReader",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaScheduleSourceReader"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "81",
+        "id" : "140",
+        "sourceId" : "88",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "Persiste os agendamentos, reserva os vencidos para processamento e registra os resultados.",
+      "group" : "Persistência do worker · Worker",
+      "id" : "89",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaScheduledNotificationRepository",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaDeliveryRepository"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "85",
+        "id" : "196",
+        "sourceId" : "89",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "Consulta estado, versão e destino necessários para confirmar a elegibilidade do agendamento.",
+      "group" : "Persistência do worker · Worker",
+      "id" : "90",
+      "metadata" : "Adaptador relacional",
+      "name" : "PrismaEligibilityReader",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prismaEligibilityReader"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "86",
+        "id" : "197",
+        "sourceId" : "90",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador,Corrigido"
+    }, {
+      "description" : "restore(context, bundleId)",
+      "group" : "Recuperação de dados · Core API",
+      "id" : "91",
+      "metadata" : "Controlador HTTP",
+      "name" : "RecoveryController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "recoveryController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "92",
+        "id" : "176",
+        "sourceId" : "91",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador"
+    }, {
+      "description" : "execute(holderId, bundleId)",
+      "group" : "Recuperação de dados · Core API",
+      "id" : "92",
+      "metadata" : "Caso de uso",
+      "name" : "RestoreBundleUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "restoreBundleUseCase"
+      },
+      "relationships" : [ {
+        "description" : "Solicita recuperação",
+        "destinationId" : "93",
+        "id" : "177",
+        "sourceId" : "92",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "restore(holderId, bundleId)",
+      "group" : "Recuperação de dados · Core API",
+      "id" : "93",
+      "metadata" : "Porta",
+      "name" : "BackupGateway",
+      "properties" : {
+        "structurizr.dsl.identifier" : "backupGateway"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "restore(holderId, bundleId)",
+      "group" : "Recuperação de dados · Core API",
+      "id" : "94",
+      "metadata" : "Adaptador HTTP",
+      "name" : "HttpBackupGateway",
+      "properties" : {
+        "structurizr.dsl.identifier" : "httpBackupGateway"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "93",
+        "id" : "178",
+        "sourceId" : "94",
+        "tags" : "Relationship,Realizacao"
+      }, {
+        "description" : "Envia solicitação HTTP",
+        "destinationId" : "95",
+        "id" : "179",
+        "sourceId" : "94",
+        "tags" : "Relationship,Codigo",
+        "technology" : "HTTPS / JSON"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Recebe da Core API a solicitação de restaurar um bundle identificado para um titular.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "95",
+      "metadata" : "Controlador HTTP",
+      "name" : "BackupRecoveryController",
+      "properties" : {
+        "structurizr.dsl.identifier" : "backupController"
+      },
+      "relationships" : [ {
+        "description" : "aciona",
+        "destinationId" : "98",
+        "id" : "180",
+        "sourceId" : "95",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,Controlador"
+    }, {
+      "description" : "Aciona periodicamente a criação dos bundles de backup para os usuários.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "96",
+      "metadata" : "Agendador",
+      "name" : "BackupCron",
+      "properties" : {
+        "structurizr.dsl.identifier" : "backupCron"
+      },
+      "relationships" : [ {
+        "description" : "aciona periodicamente",
+        "destinationId" : "97",
+        "id" : "181",
+        "sourceId" : "96",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "Lê registros e anexos do titular, reúne uma cópia coerente e salva o bundle cifrado no repositório de backup.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "97",
+      "metadata" : "Caso de uso",
+      "name" : "CreateBundleUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "createBundleUseCase"
+      },
+      "relationships" : [ {
+        "description" : "Lê registros",
+        "destinationId" : "99",
+        "id" : "182",
+        "sourceId" : "97",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Lê anexos",
+        "destinationId" : "100",
+        "id" : "183",
+        "sourceId" : "97",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Grava bundle",
+        "destinationId" : "101",
+        "id" : "184",
+        "sourceId" : "97",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "Recupera o bundle do titular e coordena a restauração dos registros e anexos correspondentes.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "98",
+      "metadata" : "Caso de uso",
+      "name" : "RecoverBundleUseCase",
+      "properties" : {
+        "structurizr.dsl.identifier" : "recoverBundleUseCase"
+      },
+      "relationships" : [ {
+        "description" : "Recupera bundle",
+        "destinationId" : "101",
+        "id" : "185",
+        "sourceId" : "98",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Restaura registros",
+        "destinationId" : "99",
+        "id" : "186",
+        "sourceId" : "98",
+        "tags" : "Relationship,Codigo"
+      }, {
+        "description" : "Restaura anexos",
+        "destinationId" : "100",
+        "id" : "187",
+        "sourceId" : "98",
+        "tags" : "Relationship,Codigo"
+      } ],
+      "tags" : "Element,Codigo,CasoDeUso"
+    }, {
+      "description" : "Porta de leitura e restauração dos registros estruturados de um titular.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "99",
+      "metadata" : "Porta",
+      "name" : "BackupRecordsStore",
+      "properties" : {
+        "structurizr.dsl.identifier" : "recordsStore"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Porta de leitura e restauração dos anexos de um titular no armazenamento operacional.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "100",
+      "metadata" : "Porta",
+      "name" : "BackupAttachmentStore",
+      "properties" : {
+        "structurizr.dsl.identifier" : "attachmentStore"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Porta para gravar e recuperar bundles de backup associados a um titular.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "101",
+      "metadata" : "Porta",
+      "name" : "BackupBundleStore",
+      "properties" : {
+        "structurizr.dsl.identifier" : "bundleStore"
+      },
+      "tags" : "Element,Codigo,Porta"
+    }, {
+      "description" : "Implementa a leitura e a restauração dos registros no banco relacional.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "102",
+      "metadata" : "Adaptador relacional",
+      "name" : "SqlBackupRecordsStore",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sqlBackupRecords"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "99",
+        "id" : "188",
+        "sourceId" : "102",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Implementa a leitura e a restauração dos anexos no bucket operacional compatível com S3.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "103",
+      "metadata" : "Adaptador de objetos",
+      "name" : "S3BackupAttachmentStore",
+      "properties" : {
+        "structurizr.dsl.identifier" : "s3BackupAttachments"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "100",
+        "id" : "189",
+        "sourceId" : "103",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Implementa a gravação e a recuperação dos bundles no bucket separado de armazenamento de arquivo compatível com S3.",
+      "group" : "Serviço de backup e restauração",
+      "id" : "104",
+      "metadata" : "Adaptador de objetos",
+      "name" : "S3BundleStore",
+      "properties" : {
+        "structurizr.dsl.identifier" : "s3BundleStore"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "101",
+        "id" : "190",
+        "sourceId" : "104",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    }, {
+      "description" : "Envia a notificação ao provedor por HTTP, usando uma chave de idempotência estável por agendamento.",
+      "group" : "Adaptador de notificações · Worker",
+      "id" : "105",
+      "metadata" : "Adaptador HTTP",
+      "name" : "HttpNotificationProvider",
+      "properties" : {
+        "structurizr.dsl.identifier" : "httpNotificationProvider"
+      },
+      "relationships" : [ {
+        "description" : "implementa",
+        "destinationId" : "87",
+        "id" : "198",
+        "sourceId" : "105",
+        "tags" : "Relationship,Realizacao"
+      } ],
+      "tags" : "Element,Codigo,Adaptador"
+    } ],
+    "people" : [ {
+      "description" : "Pessoa que mantém e consulta o próprio histórico de saúde.",
+      "id" : "1",
+      "name" : "Titular",
+      "properties" : {
+        "structurizr.dsl.identifier" : "titular"
+      },
+      "relationships" : [ {
+        "description" : "Registra e consulta seu histórico pessoal",
+        "destinationId" : "7",
+        "id" : "199",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Registra e consulta seu histórico pessoal",
+        "destinationId" : "8",
+        "id" : "204",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Serviço externo que entrega avisos ao dispositivo do titular.",
+      "documentation" : { },
+      "id" : "2",
+      "name" : "Provedor de notificações",
+      "properties" : {
+        "structurizr.dsl.identifier" : "provedor"
+      },
+      "relationships" : [ {
+        "description" : "Entrega o aviso no dispositivo",
+        "destinationId" : "1",
+        "id" : "203",
+        "properties" : {
+          "structurizr.dsl.identifier" : "entregaTitular"
+        },
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Entrega o aviso genérico no dispositivo",
+        "destinationId" : "8",
+        "id" : "212",
+        "sourceId" : "2",
+        "tags" : "Relationship,Inferido",
+        "technology" : "Push"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Guarda os arquivos privados dos exames.",
+        "documentation" : { },
+        "id" : "4",
+        "name" : "Armazenamento de anexos",
+        "properties" : {
+          "structurizr.dsl.identifier" : "armazenamentoExterno.objetos"
+        },
+        "tags" : "Element,Container,Storage,External",
+        "technology" : "Bucket compatível com S3"
+      } ],
+      "description" : "Armazena os anexos privados dos exames.",
+      "documentation" : { },
+      "id" : "3",
+      "name" : "Serviço de armazenamento de anexos",
+      "properties" : {
+        "structurizr.dsl.identifier" : "armazenamentoExterno"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Guarda bundles cifrados e isolados por usuário em armazenamento de baixo custo e acesso pouco frequente.",
+        "documentation" : { },
+        "id" : "6",
+        "name" : "Repositório de backup",
+        "properties" : {
+          "structurizr.dsl.identifier" : "armazenamentoBackup.repoBackup"
+        },
+        "tags" : "Element,Container,Storage,External",
+        "technology" : "Bucket compatível com S3 · armazenamento de arquivo"
+      } ],
+      "description" : "Armazena cópias de segurança isoladas e cifradas.",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Serviço de armazenamento de backup",
+      "properties" : {
+        "structurizr.dsl.identifier" : "armazenamentoBackup"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Permite ao titular registrar e consultar o histórico, recuperar a conta e receber avisos.",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Aplicativo cliente",
+        "properties" : {
+          "structurizr.dsl.identifier" : "sis.app"
+        },
+        "relationships" : [ {
+          "description" : "Envia comandos e consultas autenticados",
+          "destinationId" : "9",
+          "id" : "205",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        }, {
+          "description" : "Envia e baixa anexos por URL temporária",
+          "destinationId" : "4",
+          "id" : "206",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Envia comandos e consultas com a sessão",
+          "destinationId" : "10",
+          "id" : "217",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        } ],
+        "tags" : "Element,Container,Mobile",
+        "technology" : "Aplicativo móvel"
+      }, {
+        "components" : [ {
+          "description" : "Valida a sessão e encaminha o comando com a identidade do titular.",
+          "documentation" : { },
+          "id" : "10",
+          "name" : "Entrada HTTP",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.entrada"
+          },
+          "relationships" : [ {
+            "description" : "Valida sessões nas rotas protegidas; encaminha recuperação e revogação",
+            "destinationId" : "11",
+            "id" : "218",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Encaminha solicitação de recuperação autenticada",
+            "destinationId" : "12",
+            "id" : "219",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Encaminha comando e titular autenticado",
+            "destinationId" : "13",
+            "id" : "221",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Gerencia lembretes genéricos",
+            "destinationId" : "14",
+            "id" : "222",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Registra e lista medições",
+            "destinationId" : "15",
+            "id" : "223",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Consulta a linha do tempo",
+            "destinationId" : "16",
+            "id" : "224",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Controladores HTTP",
+          "url" : "{workspace}/diagrams#C3-Core-Visao-Geral"
+        }, {
+          "description" : "Resolve a sessão ativa, recupera a conta individual e gerencia sessões e destinos por dispositivo.",
+          "documentation" : { },
+          "id" : "11",
+          "name" : "Acesso à Conta",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.conta"
+          },
+          "relationships" : [ {
+            "description" : "Lê e grava sessões e auditoria",
+            "destinationId" : "24",
+            "id" : "226",
+            "sourceId" : "11",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Casos de uso"
+        }, {
+          "description" : "Solicita ao serviço de backup a recuperação do bundle do titular.",
+          "documentation" : { },
+          "id" : "12",
+          "name" : "Recuperação de dados",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.recuperacao"
+          },
+          "relationships" : [ {
+            "description" : "Solicita recuperação do bundle do titular",
+            "destinationId" : "25",
+            "id" : "220",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "HTTPS / JSON"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Domínio e casos de uso"
+        }, {
+          "description" : "Registra consultas, exames e tratamentos. Valida retorno, anexos e frequência de doses.",
+          "documentation" : { },
+          "id" : "13",
+          "name" : "Histórico",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.historico"
+          },
+          "relationships" : [ {
+            "description" : "Solicita agendamento, atualização ou cancelamento de lembretes",
+            "destinationId" : "14",
+            "id" : "225",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Lê e grava registros",
+            "destinationId" : "24",
+            "id" : "227",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Solicita acesso temporário e verificação do anexo",
+            "destinationId" : "18",
+            "id" : "234",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Domínio e casos de uso"
+        }, {
+          "description" : "Gerencia lembretes genéricos, suas frequências e versões, e comunica alterações ao worker.",
+          "documentation" : { },
+          "id" : "14",
+          "name" : "Lembretes",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.lembretes"
+          },
+          "relationships" : [ {
+            "description" : "Lê e grava lembretes genéricos",
+            "destinationId" : "24",
+            "id" : "230",
+            "sourceId" : "14",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Solicita atualização de lembretes",
+            "destinationId" : "17",
+            "id" : "231",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Domínio e casos de uso",
+          "url" : "{workspace}/diagrams#C4-Lembrete-Dose"
+        }, {
+          "description" : "Registra medições manuais e consulta sua evolução por período.",
+          "documentation" : { },
+          "id" : "15",
+          "name" : "Indicadores",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.indicadores"
+          },
+          "relationships" : [ {
+            "description" : "Lê e grava medições",
+            "destinationId" : "24",
+            "id" : "228",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Domínio e casos de uso"
+        }, {
+          "description" : "Filtra e pagina os acontecimentos confirmados do titular.",
+          "documentation" : { },
+          "id" : "16",
+          "name" : "Linha do Tempo",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.linhaTempo"
+          },
+          "relationships" : [ {
+            "description" : "Consulta dados confirmados",
+            "destinationId" : "24",
+            "id" : "229",
+            "sourceId" : "16",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Consulta de aplicação"
+        }, {
+          "description" : "Envia eventos genéricos com tipo, frequência e versão diretamente ao worker.",
+          "documentation" : { },
+          "id" : "17",
+          "name" : "Comunicação com o worker",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.comunicacaoWorker"
+          },
+          "relationships" : [ {
+            "description" : "Envia solicitações de atualização",
+            "destinationId" : "19",
+            "id" : "232",
+            "sourceId" : "17",
+            "tags" : "Relationship",
+            "technology" : "HTTP / JSON"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Adaptador HTTP"
+        }, {
+          "description" : "Implementa a porta de arquivos privados. Emite URLs temporárias e verifica o objeto enviado.",
+          "documentation" : { },
+          "id" : "18",
+          "name" : "Adaptador de anexos",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.core.anexosAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Emite URLs temporárias e inspeciona arquivos privados",
+            "destinationId" : "4",
+            "id" : "235",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "HTTPS / S3"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Adaptador de objetos (API compatível com S3)"
+        } ],
+        "description" : "Núcleo do servidor backend · monólito modular em Clean Architecture · conta, histórico, linha do tempo, indicadores, lembretes e recuperação · comunica alterações diretamente ao processador.",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Core API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "sis.core"
+        },
+        "relationships" : [ {
+          "description" : "Lê e grava registros, sessões e lembretes",
+          "destinationId" : "24",
+          "id" : "207",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        }, {
+          "description" : "Comunica alterações e solicita atualização dos lembretes",
+          "destinationId" : "19",
+          "id" : "208",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "HTTP / JSON"
+        }, {
+          "description" : "Emite URLs temporárias e inspeciona anexos",
+          "destinationId" : "4",
+          "id" : "209",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / S3"
+        }, {
+          "description" : "Solicita a recuperação do bundle do titular",
+          "destinationId" : "25",
+          "id" : "213",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        }, {
+          "description" : "Envia solicitações de atualização",
+          "destinationId" : "20",
+          "id" : "233",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "HTTP / JSON"
+        }, {
+          "description" : "Solicita recuperação do bundle do titular",
+          "destinationId" : "26",
+          "id" : "241",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "NestJS / TypeScript"
+      }, {
+        "components" : [ {
+          "description" : "Recebe solicitações da Core API e as encaminha ao agendador.",
+          "documentation" : { },
+          "id" : "20",
+          "name" : "Entrada HTTP do worker",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.worker.entrada"
+          },
+          "relationships" : [ {
+            "description" : "Encaminha solicitações de atualização",
+            "destinationId" : "21",
+            "id" : "236",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Controladores HTTP"
+        }, {
+          "description" : "Calcula e atualiza agendamentos de notificações únicas ou periódicas por versão.",
+          "documentation" : { },
+          "id" : "21",
+          "name" : "Calculador de intervalos e agendamentos",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.worker.agendador"
+          },
+          "relationships" : [ {
+            "description" : "Lê e grava agendamentos",
+            "destinationId" : "24",
+            "id" : "237",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Regras de agendamento",
+          "url" : "{workspace}/diagrams#C4-Eventos-Aviso"
+        }, {
+          "description" : "Busca agendamentos vencidos e revalida versão, estado e destino antes de cada tentativa.",
+          "documentation" : { },
+          "id" : "22",
+          "name" : "Disparador de avisos",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.worker.disparador"
+          },
+          "relationships" : [ {
+            "description" : "Consulta agendamentos e registra tentativas",
+            "destinationId" : "24",
+            "id" : "238",
+            "sourceId" : "22",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Solicita entrega elegível",
+            "destinationId" : "23",
+            "id" : "239",
+            "sourceId" : "22",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Processador agendado (NotificationDispatcher)",
+          "url" : "{workspace}/diagrams#C4-Eventos-Aviso"
+        }, {
+          "description" : "Envia aviso genérico com chave estável por agendamento.",
+          "documentation" : { },
+          "id" : "23",
+          "name" : "Adaptador de notificações",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.worker.adaptNotif"
+          },
+          "relationships" : [ {
+            "description" : "Envia aviso genérico com chave de idempotência",
+            "destinationId" : "2",
+            "id" : "240",
+            "sourceId" : "23",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Adaptador externo (HttpNotificationProvider)",
+          "url" : "{workspace}/diagrams#C4-Eventos-Aviso"
+        } ],
+        "description" : "Recebe eventos genéricos · cria agendamentos únicos ou periódicos · envia notificações.",
+        "documentation" : { },
+        "id" : "19",
+        "name" : "Processador de eventos e lembretes",
+        "properties" : {
+          "structurizr.dsl.identifier" : "sis.worker"
+        },
+        "relationships" : [ {
+          "description" : "Lê e grava agendamentos e tentativas",
+          "destinationId" : "24",
+          "id" : "210",
+          "sourceId" : "19",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        }, {
+          "description" : "Solicita a entrega de aviso genérico",
+          "destinationId" : "2",
+          "id" : "211",
+          "sourceId" : "19",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Worker TypeScript"
+      }, {
+        "description" : "Guarda registros, sessões, agendamentos e referências de anexos.",
+        "documentation" : { },
+        "id" : "24",
+        "name" : "Banco relacional",
+        "properties" : {
+          "structurizr.dsl.identifier" : "sis.db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "PostgreSQL"
+      }, {
+        "components" : [ {
+          "description" : "Recebe solicitações de recuperação da Core API.",
+          "documentation" : { },
+          "id" : "26",
+          "name" : "Entrada HTTP de recuperação",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.backup.entrada"
+          },
+          "relationships" : [ {
+            "description" : "Solicita restauração de bundle",
+            "destinationId" : "28",
+            "id" : "242",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Controladores HTTP"
+        }, {
+          "description" : "Inicia periodicamente a geração de bundles por usuário.",
+          "documentation" : { },
+          "id" : "27",
+          "name" : "Agendador de backups",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.backup.agendador"
+          },
+          "relationships" : [ {
+            "description" : "Inicia geração periódica de bundles",
+            "destinationId" : "28",
+            "id" : "243",
+            "sourceId" : "27",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Cron"
+        }, {
+          "description" : "Coordena a geração e restauração de bundles de dados e anexos por usuário.",
+          "documentation" : { },
+          "id" : "28",
+          "name" : "Gerenciador de bundles",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sis.backup.gerenciador"
+          },
+          "relationships" : [ {
+            "description" : "Lê e restaura registros",
+            "destinationId" : "24",
+            "id" : "244",
+            "sourceId" : "28",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Lê e restaura anexos",
+            "destinationId" : "4",
+            "id" : "245",
+            "sourceId" : "28",
+            "tags" : "Relationship",
+            "technology" : "HTTPS / S3"
+          }, {
+            "description" : "Grava e recupera bundles cifrados",
+            "destinationId" : "6",
+            "id" : "246",
+            "sourceId" : "28",
+            "tags" : "Relationship",
+            "technology" : "HTTPS / S3"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Casos de uso"
+        } ],
+        "description" : "Gera periodicamente bundles por usuário e recupera bundles mediante solicitação da API.",
+        "documentation" : { },
+        "id" : "25",
+        "name" : "Serviço de backup e restauração",
+        "properties" : {
+          "structurizr.dsl.identifier" : "sis.backup"
+        },
+        "relationships" : [ {
+          "description" : "Copia e restaura registros por usuário",
+          "destinationId" : "24",
+          "id" : "214",
+          "sourceId" : "25",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        }, {
+          "description" : "Copia e restaura versões dos anexos",
+          "destinationId" : "4",
+          "id" : "215",
+          "sourceId" : "25",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / S3"
+        }, {
+          "description" : "Grava e recupera bundles cifrados por usuário",
+          "destinationId" : "6",
+          "id" : "216",
+          "sourceId" : "25",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / S3"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Cron + API"
+      } ],
+      "description" : "Organiza consultas, exames, tratamentos e medições. Oferece linha do tempo e lembretes pessoais.",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "PersonalHealth",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sis"
+      },
+      "relationships" : [ {
+        "description" : "Solicita a entrega de aviso genérico",
+        "destinationId" : "2",
+        "id" : "200",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Armazena e recupera anexos",
+        "destinationId" : "3",
+        "id" : "201",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Armazena e recupera cópias de segurança",
+        "destinationId" : "5",
+        "id" : "202",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "PersonalHealth",
+  "properties" : {
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "158",
+    "structurizr.inspection.warning" : "0",
+    "structurizr.dsl" : "d29ya3NwYWNlICJQZXJzb25hbEhlYWx0aCIgIkhpc3TDs3JpY28gZSBNb25pdG9yYW1lbnRvIGRlIFNhw7pkZSDigJQgQXJxdWl0ZXR1cmEgZGUgU29mdHdhcmUgMjAyNi4yIOKAlCBFcXVpcGUgNy4gTW9kZWxvIMO6bmljbyBDNCAoQzHigJNDNCksIENsZWFuIEFyY2hpdGVjdHVyZSBlIGNvbXVuaWNhw6fDo28gZGlyZXRhIGVudHJlIEFQSSBlIHByb2Nlc3NhZG9yIGRlIGxlbWJyZXRlcy4iIHsKCiAgICAhaWRlbnRpZmllcnMgaGllcmFyY2hpY2FsCiAgICAhaW1wbGllZFJlbGF0aW9uc2hpcHMgZmFsc2UKCiAgICBtb2RlbCB7CgogICAgICAgIHRpdHVsYXIgPSBwZXJzb24gIlRpdHVsYXIiICJQZXNzb2EgcXVlIG1hbnTDqW0gZSBjb25zdWx0YSBvIHByw7NwcmlvIGhpc3TDs3JpY28gZGUgc2HDumRlLiIKCiAgICAgICAgcHJvdmVkb3IgPSBzb2Z0d2FyZVN5c3RlbSAiUHJvdmVkb3IgZGUgbm90aWZpY2HDp8O1ZXMiICJTZXJ2acOnbyBleHRlcm5vIHF1ZSBlbnRyZWdhIGF2aXNvcyBhbyBkaXNwb3NpdGl2byBkbyB0aXR1bGFyLiIgIkV4dGVybmFsIgoKCiAgICAgICAgYXJtYXplbmFtZW50b0V4dGVybm8gPSBzb2Z0d2FyZVN5c3RlbSAiU2VydmnDp28gZGUgYXJtYXplbmFtZW50byBkZSBhbmV4b3MiICJBcm1hemVuYSBvcyBhbmV4b3MgcHJpdmFkb3MgZG9zIGV4YW1lcy4iICJFeHRlcm5hbCIgewogICAgICAgICAgICBvYmpldG9zID0gY29udGFpbmVyICJBcm1hemVuYW1lbnRvIGRlIGFuZXhvcyIgIkd1YXJkYSBvcyBhcnF1aXZvcyBwcml2YWRvcyBkb3MgZXhhbWVzLiIgIkJ1Y2tldCBjb21wYXTDrXZlbCBjb20gUzMiICJTdG9yYWdlLEV4dGVybmFsIgogICAgICAgIH0KICAgICAgICBhcm1hemVuYW1lbnRvQmFja3VwID0gc29mdHdhcmVTeXN0ZW0gIlNlcnZpw6dvIGRlIGFybWF6ZW5hbWVudG8gZGUgYmFja3VwIiAiQXJtYXplbmEgY8OzcGlhcyBkZSBzZWd1cmFuw6dhIGlzb2xhZGFzIGUgY2lmcmFkYXMuIiAiRXh0ZXJuYWwiIHsKICAgICAgICAgICAgcmVwb0JhY2t1cCA9IGNvbnRhaW5lciAiUmVwb3NpdMOzcmlvIGRlIGJhY2t1cCIgIkd1YXJkYSBidW5kbGVzIGNpZnJhZG9zIGUgaXNvbGFkb3MgcG9yIHVzdcOhcmlvIGVtIGFybWF6ZW5hbWVudG8gZGUgYmFpeG8gY3VzdG8gZSBhY2Vzc28gcG91Y28gZnJlcXVlbnRlLiIgIkJ1Y2tldCBjb21wYXTDrXZlbCBjb20gUzMgwrcgYXJtYXplbmFtZW50byBkZSBhcnF1aXZvIiAiU3RvcmFnZSxFeHRlcm5hbCIKICAgICAgICB9CgogICAgICAgIHNpcyA9IHNvZnR3YXJlU3lzdGVtICJQZXJzb25hbEhlYWx0aCIgIk9yZ2FuaXphIGNvbnN1bHRhcywgZXhhbWVzLCB0cmF0YW1lbnRvcyBlIG1lZGnDp8O1ZXMuIE9mZXJlY2UgbGluaGEgZG8gdGVtcG8gZSBsZW1icmV0ZXMgcGVzc29haXMuIiB7CgogICAgICAgICAgICBhcHAgPSBjb250YWluZXIgIkFwbGljYXRpdm8gY2xpZW50ZSIgIlBlcm1pdGUgYW8gdGl0dWxhciByZWdpc3RyYXIgZSBjb25zdWx0YXIgbyBoaXN0w7NyaWNvLCByZWN1cGVyYXIgYSBjb250YSBlIHJlY2ViZXIgYXZpc29zLiIgIkFwbGljYXRpdm8gbcOzdmVsIiAiTW9iaWxlIgoKICAgICAgICAgICAgY29yZSA9IGNvbnRhaW5lciAiQ29yZSBBUEkiICJOw7pjbGVvIGRvIHNlcnZpZG9yIGJhY2tlbmQgwrcgbW9uw7NsaXRvIG1vZHVsYXIgZW0gQ2xlYW4gQXJjaGl0ZWN0dXJlIMK3IGNvbnRhLCBoaXN0w7NyaWNvLCBsaW5oYSBkbyB0ZW1wbywgaW5kaWNhZG9yZXMsIGxlbWJyZXRlcyBlIHJlY3VwZXJhw6fDo28gwrcgY29tdW5pY2EgYWx0ZXJhw6fDtWVzIGRpcmV0YW1lbnRlIGFvIHByb2Nlc3NhZG9yLiIgIk5lc3RKUyAvIFR5cGVTY3JpcHQiIHsKCiAgICAgICAgICAgICAgICBlbnRyYWRhID0gY29tcG9uZW50ICJFbnRyYWRhIEhUVFAiICJWYWxpZGEgYSBzZXNzw6NvIGUgZW5jYW1pbmhhIG8gY29tYW5kbyBjb20gYSBpZGVudGlkYWRlIGRvIHRpdHVsYXIuIiAiQ29udHJvbGFkb3JlcyBIVFRQIiB7CgogICAgICAgICAgICAgICAgICAgIHVybCAie3dvcmtzcGFjZX0vZGlhZ3JhbXMjQzMtQ29yZS1WaXNhby1HZXJhbCIKCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBjb250YSA9IGNvbXBvbmVudCAiQWNlc3NvIMOgIENvbnRhIiAiUmVzb2x2ZSBhIHNlc3PDo28gYXRpdmEsIHJlY3VwZXJhIGEgY29udGEgaW5kaXZpZHVhbCBlIGdlcmVuY2lhIHNlc3PDtWVzIGUgZGVzdGlub3MgcG9yIGRpc3Bvc2l0aXZvLiIgIkNhc29zIGRlIHVzbyIgewoKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIHJlY3VwZXJhY2FvID0gY29tcG9uZW50ICJSZWN1cGVyYcOnw6NvIGRlIGRhZG9zIiAiU29saWNpdGEgYW8gc2VydmnDp28gZGUgYmFja3VwIGEgcmVjdXBlcmHDp8OjbyBkbyBidW5kbGUgZG8gdGl0dWxhci4iICJEb23DrW5pbyBlIGNhc29zIGRlIHVzbyIKICAgICAgICAgICAgICAgIGhpc3RvcmljbyA9IGNvbXBvbmVudCAiSGlzdMOzcmljbyIgIlJlZ2lzdHJhIGNvbnN1bHRhcywgZXhhbWVzIGUgdHJhdGFtZW50b3MuIFZhbGlkYSByZXRvcm5vLCBhbmV4b3MgZSBmcmVxdcOqbmNpYSBkZSBkb3Nlcy4iICJEb23DrW5pbyBlIGNhc29zIGRlIHVzbyIgewoKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGxlbWJyZXRlcyA9IGNvbXBvbmVudCAiTGVtYnJldGVzIiAiR2VyZW5jaWEgbGVtYnJldGVzIGdlbsOpcmljb3MsIHN1YXMgZnJlcXXDqm5jaWFzIGUgdmVyc8O1ZXMsIGUgY29tdW5pY2EgYWx0ZXJhw6fDtWVzIGFvIHdvcmtlci4iICJEb23DrW5pbyBlIGNhc29zIGRlIHVzbyIgewogICAgICAgICAgICAgICAgICAgIHVybCAie3dvcmtzcGFjZX0vZGlhZ3JhbXMjQzQtTGVtYnJldGUtRG9zZSIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGluZGljYWRvcmVzID0gY29tcG9uZW50ICJJbmRpY2Fkb3JlcyIgIlJlZ2lzdHJhIG1lZGnDp8O1ZXMgbWFudWFpcyBlIGNvbnN1bHRhIHN1YSBldm9sdcOnw6NvIHBvciBwZXLDrW9kby4iICJEb23DrW5pbyBlIGNhc29zIGRlIHVzbyIgewoKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGxpbmhhVGVtcG8gPSBjb21wb25lbnQgIkxpbmhhIGRvIFRlbXBvIiAiRmlsdHJhIGUgcGFnaW5hIG9zIGFjb250ZWNpbWVudG9zIGNvbmZpcm1hZG9zIGRvIHRpdHVsYXIuIiAiQ29uc3VsdGEgZGUgYXBsaWNhw6fDo28iIHsKCiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgY29tdW5pY2FjYW9Xb3JrZXIgPSBjb21wb25lbnQgIkNvbXVuaWNhw6fDo28gY29tIG8gd29ya2VyIiAiRW52aWEgZXZlbnRvcyBnZW7DqXJpY29zIGNvbSB0aXBvLCBmcmVxdcOqbmNpYSBlIHZlcnPDo28gZGlyZXRhbWVudGUgYW8gd29ya2VyLiIgIkFkYXB0YWRvciBIVFRQIgoKICAgICAgICAgICAgICAgIGFuZXhvc0FkYXB0ZXIgPSBjb21wb25lbnQgIkFkYXB0YWRvciBkZSBhbmV4b3MiICJJbXBsZW1lbnRhIGEgcG9ydGEgZGUgYXJxdWl2b3MgcHJpdmFkb3MuIEVtaXRlIFVSTHMgdGVtcG9yw6FyaWFzIGUgdmVyaWZpY2EgbyBvYmpldG8gZW52aWFkby4iICJBZGFwdGFkb3IgZGUgb2JqZXRvcyAoQVBJIGNvbXBhdMOtdmVsIGNvbSBTMykiIHsKCiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICB9CgogICAgICAgICAgICB3b3JrZXIgPSBjb250YWluZXIgIlByb2Nlc3NhZG9yIGRlIGV2ZW50b3MgZSBsZW1icmV0ZXMiICJSZWNlYmUgZXZlbnRvcyBnZW7DqXJpY29zIMK3IGNyaWEgYWdlbmRhbWVudG9zIMO6bmljb3Mgb3UgcGVyacOzZGljb3MgwrcgZW52aWEgbm90aWZpY2HDp8O1ZXMuIiAiV29ya2VyIFR5cGVTY3JpcHQiIHsKCiAgICAgICAgICAgICAgICBlbnRyYWRhID0gY29tcG9uZW50ICJFbnRyYWRhIEhUVFAgZG8gd29ya2VyIiAiUmVjZWJlIHNvbGljaXRhw6fDtWVzIGRhIENvcmUgQVBJIGUgYXMgZW5jYW1pbmhhIGFvIGFnZW5kYWRvci4iICJDb250cm9sYWRvcmVzIEhUVFAiCiAgICAgICAgICAgICAgICBhZ2VuZGFkb3IgPSBjb21wb25lbnQgIkNhbGN1bGFkb3IgZGUgaW50ZXJ2YWxvcyBlIGFnZW5kYW1lbnRvcyIgIkNhbGN1bGEgZSBhdHVhbGl6YSBhZ2VuZGFtZW50b3MgZGUgbm90aWZpY2HDp8O1ZXMgw7puaWNhcyBvdSBwZXJpw7NkaWNhcyBwb3IgdmVyc8Ojby4iICJSZWdyYXMgZGUgYWdlbmRhbWVudG8iIHsKICAgICAgICAgICAgICAgICAgICB1cmwgInt3b3Jrc3BhY2V9L2RpYWdyYW1zI0M0LUV2ZW50b3MtQXZpc28iCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBkaXNwYXJhZG9yID0gY29tcG9uZW50ICJEaXNwYXJhZG9yIGRlIGF2aXNvcyIgIkJ1c2NhIGFnZW5kYW1lbnRvcyB2ZW5jaWRvcyBlIHJldmFsaWRhIHZlcnPDo28sIGVzdGFkbyBlIGRlc3Rpbm8gYW50ZXMgZGUgY2FkYSB0ZW50YXRpdmEuIiAiUHJvY2Vzc2Fkb3IgYWdlbmRhZG8gKE5vdGlmaWNhdGlvbkRpc3BhdGNoZXIpIiB7CiAgICAgICAgICAgICAgICAgICAgdXJsICJ7d29ya3NwYWNlfS9kaWFncmFtcyNDNC1FdmVudG9zLUF2aXNvIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgYWRhcHROb3RpZiA9IGNvbXBvbmVudCAiQWRhcHRhZG9yIGRlIG5vdGlmaWNhw6fDtWVzIiAiRW52aWEgYXZpc28gZ2Vuw6lyaWNvIGNvbSBjaGF2ZSBlc3TDoXZlbCBwb3IgYWdlbmRhbWVudG8uIiAiQWRhcHRhZG9yIGV4dGVybm8gKEh0dHBOb3RpZmljYXRpb25Qcm92aWRlcikiIHsKICAgICAgICAgICAgICAgICAgICB1cmwgInt3b3Jrc3BhY2V9L2RpYWdyYW1zI0M0LUV2ZW50b3MtQXZpc28iCiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICB9CgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAiQmFuY28gcmVsYWNpb25hbCIgIkd1YXJkYSByZWdpc3Ryb3MsIHNlc3PDtWVzLCBhZ2VuZGFtZW50b3MgZSByZWZlcsOqbmNpYXMgZGUgYW5leG9zLiIgIlBvc3RncmVTUUwiICJEYXRhYmFzZSIKICAgICAgICAgICAgYmFja3VwID0gY29udGFpbmVyICJTZXJ2acOnbyBkZSBiYWNrdXAgZSByZXN0YXVyYcOnw6NvIiAiR2VyYSBwZXJpb2RpY2FtZW50ZSBidW5kbGVzIHBvciB1c3XDoXJpbyBlIHJlY3VwZXJhIGJ1bmRsZXMgbWVkaWFudGUgc29saWNpdGHDp8OjbyBkYSBBUEkuIiAiQ3JvbiArIEFQSSIgewogICAgICAgICAgICAgICAgZW50cmFkYSA9IGNvbXBvbmVudCAiRW50cmFkYSBIVFRQIGRlIHJlY3VwZXJhw6fDo28iICJSZWNlYmUgc29saWNpdGHDp8O1ZXMgZGUgcmVjdXBlcmHDp8OjbyBkYSBDb3JlIEFQSS4iICJDb250cm9sYWRvcmVzIEhUVFAiCiAgICAgICAgICAgICAgICBhZ2VuZGFkb3IgPSBjb21wb25lbnQgIkFnZW5kYWRvciBkZSBiYWNrdXBzIiAiSW5pY2lhIHBlcmlvZGljYW1lbnRlIGEgZ2VyYcOnw6NvIGRlIGJ1bmRsZXMgcG9yIHVzdcOhcmlvLiIgIkNyb24iCiAgICAgICAgICAgICAgICBnZXJlbmNpYWRvciA9IGNvbXBvbmVudCAiR2VyZW5jaWFkb3IgZGUgYnVuZGxlcyIgIkNvb3JkZW5hIGEgZ2VyYcOnw6NvIGUgcmVzdGF1cmHDp8OjbyBkZSBidW5kbGVzIGRlIGRhZG9zIGUgYW5leG9zIHBvciB1c3XDoXJpby4iICJDYXNvcyBkZSB1c28iCgogICAgICAgICAgICB9CiAgICAgICAgfQoKCgogICAgICAgICMgcmVhcHJvdmVpdGFkYSBuYXMgZmlndXJhcy4gR3J1cG9zID0gY29tcG9uZW50ZSBkbyBDMyBhIHF1ZSBhIGNsYXNzZQogICAgICAgICMgcGVydGVuY2UuIFRhZyAiQ29ycmlnaWRvIiA9IGNsYXNzZSBhZGljaW9uYWRhIG91IGFsdGVyYWRhIG5hIHJldmlzw6NvLgoKICAgICAgICBncm91cCAiRW50cmFkYSBIVFRQIMK3IENvcmUgQVBJIiB7CiAgICAgICAgICAgIHNlc3Npb25HdWFyZCA9IGVsZW1lbnQgIlNlc3Npb25HdWFyZCIgIkFkYXB0YWRvciBIVFRQIiAiYXV0aG9yaXplKHRva2VuKTogSG9sZGVyQ29udGV4dCIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgICAgIGhvbGRlcnNDb250cm9sbGVyID0gZWxlbWVudCAiSG9sZGVyc0NvbnRyb2xsZXIiICJDb250cm9sYWRvciIgInJlY292ZXIocHJvb2YsIGRldmljZUlkKTogU2Vzc2lvbiDCtyByZXZva2UoY29udGV4dCwgZGV2aWNlSWQpIiAiQ29kaWdvLENvbnRyb2xhZG9yIgogICAgICAgICAgICBoZWFsdGhSZWNvcmRzQ29udHJvbGxlciA9IGVsZW1lbnQgIkhlYWx0aFJlY29yZHNDb250cm9sbGVyIiAiQ29udHJvbGFkb3IiICJSZWNlYmUgY29tYW5kb3MgYXV0ZW50aWNhZG9zIHBhcmEgY3JpYXIgcmVnaXN0cm9zIGRlIHNhw7pkZSBlIGVuY2FtaW5oYSBvcyBkYWRvcyBhbyBjYXNvIGRlIHVzbyBkZSBIaXN0w7NyaWNvLiIgIkNvZGlnbyxDb250cm9sYWRvcixDb3JyaWdpZG8iCiAgICAgICAgICAgIHRpbWVsaW5lQ29udHJvbGxlciA9IGVsZW1lbnQgIlRpbWVsaW5lQ29udHJvbGxlciIgIkNvbnRyb2xhZG9yIiAibGlzdChjb250ZXh0LCBmaWx0ZXIsIGN1cnNvcikiICJDb2RpZ28sQ29udHJvbGFkb3IiCiAgICAgICAgICAgIGluZGljYXRvcnNDb250cm9sbGVyID0gZWxlbWVudCAiSW5kaWNhdG9yc0NvbnRyb2xsZXIiICJDb250cm9sYWRvciIgInJlY29yZChjb250ZXh0LCBkdG8pIMK3IGxpc3QoY29udGV4dCwgZmlsdGVyKSIgIkNvZGlnbyxDb250cm9sYWRvciIKICAgICAgICAgICAgcmVtaW5kZXJzQ29udHJvbGxlciA9IGVsZW1lbnQgIlJlbWluZGVyc0NvbnRyb2xsZXIiICJDb250cm9sYWRvciIgIlJlY2ViZSBzb2xpY2l0YcOnw7VlcyBhdXRlbnRpY2FkYXMgcGFyYSBjcmlhciwgcmVhZ2VuZGFyIGUgY2FuY2VsYXIgbGVtYnJldGVzIGdlbsOpcmljb3MuIiAiQ29kaWdvLENvbnRyb2xhZG9yLENvcnJpZ2lkbyIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJBY2Vzc28gw6AgQ29udGEgwrcgQ29yZSBBUEkiIHsKICAgICAgICAgICAgcmVzb2x2ZVNlc3Npb25Vc2VDYXNlID0gZWxlbWVudCAiUmVzb2x2ZVNlc3Npb25Vc2VDYXNlIiAiQ2FzbyBkZSB1c28iICJleGVjdXRlKHRva2VuKTogSG9sZGVyQ29udGV4dCIgIkNvZGlnbyxDYXNvRGVVc28sQ29ycmlnaWRvIgogICAgICAgICAgICByZWNvdmVyQWNjZXNzVXNlQ2FzZSA9IGVsZW1lbnQgIlJlY292ZXJBY2Nlc3NVc2VDYXNlIiAiQ2FzbyBkZSB1c28iICJleGVjdXRlKHByb29mLCBkZXZpY2VJZCk6IFNlc3Npb24iICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICByZXZva2VEZXZpY2VVc2VDYXNlID0gZWxlbWVudCAiUmV2b2tlRGV2aWNlVXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiZXhlY3V0ZShob2xkZXJJZCwgZGV2aWNlSWQpIiAiQ29kaWdvLENhc29EZVVzbyxDb3JyaWdpZG8iCiAgICAgICAgICAgIHNlc3Npb25SZXBvc2l0b3J5ID0gZWxlbWVudCAiU2Vzc2lvblJlcG9zaXRvcnkiICJQb3J0YSIgImFjdGl2ZSh0b2tlbik6IEhvbGRlckNvbnRleHQ/IMK3IHJldm9rZURldmljZShob2xkZXJJZCwgZGV2aWNlSWQpIMK3IG9wZW4oaG9sZGVySWQsIGRldmljZUlkKTogU2Vzc2lvbiIgIkNvZGlnbyxQb3J0YSIKICAgICAgICAgICAgcmVjb3ZlcnlDaGFubmVsID0gZWxlbWVudCAiUmVjb3ZlcnlDaGFubmVsIiAiUG9ydGEiICJ2ZXJpZnkocHJvb2YpOiBIb2xkZXJJZCDCtyBMYWN1bmE6IGFkYXB0YWRvciBkZXBlbmRlIGRvIGNhbmFsIHZlcmlmaWNhZG8gKGUtbWFpbC9TTVMpLCBuw6NvIGRlZmluaWRvIG5vIGRvY3VtZW50byIgIkNvZGlnbyxQb3J0YSIKICAgICAgICAgICAgYXVkaXRUcmFpbCA9IGVsZW1lbnQgIkF1ZGl0VHJhaWwiICJQb3J0YSIgInJlY29yZERlbmllZChyb3V0ZSwgYXQpIMK3IGF1ZGl0b3JpYSBzZW0gY29udGXDumRvIGNsw61uaWNvIiAiQ29kaWdvLFBvcnRhLENvcnJpZ2lkbyIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJQZXJzaXN0w6puY2lhIGRlIHNlc3PDtWVzIMK3IENvcmUgQVBJIiB7CiAgICAgICAgICAgIHByaXNtYVNlc3Npb25SZXBvc2l0b3J5ID0gZWxlbWVudCAiUHJpc21hU2Vzc2lvblJlcG9zaXRvcnkiICJBZGFwdGFkb3IgcmVsYWNpb25hbCIgImFjdGl2ZSh0b2tlbik6IEhvbGRlckNvbnRleHQ/IMK3IHJldm9rZURldmljZShob2xkZXJJZCwgZGV2aWNlSWQpIMK3IG9wZW4oaG9sZGVySWQsIGRldmljZUlkKTogU2Vzc2lvbiIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgICAgIHByaXNtYUF1ZGl0VHJhaWwgPSBlbGVtZW50ICJQcmlzbWFBdWRpdFRyYWlsIiAiQWRhcHRhZG9yIHJlbGFjaW9uYWwiICJyZWNvcmREZW5pZWQocm91dGUsIGF0KSIgIkNvZGlnbyxBZGFwdGFkb3IsQ29ycmlnaWRvIgogICAgICAgIH0KCiAgICAgICAgZ3JvdXAgIkhpc3TDs3JpY28gwrcgQ29yZSBBUEkiIHsKICAgICAgICAgICAgY3JlYXRlSGVhbHRoUmVjb3JkVXNlQ2FzZSA9IGVsZW1lbnQgIkNyZWF0ZUhlYWx0aFJlY29yZFVzZUNhc2UiICJDYXNvIGRlIHVzbyIgIlZhbGlkYSBlIHBlcnNpc3RlIHVtIHJlZ2lzdHJvIGRlIHNhw7pkZTsgcXVhbmRvIGjDoSBhdmlzbywgc29saWNpdGEgYW8gbcOzZHVsbyBMZW1icmV0ZXMgbyBhZ2VuZGFtZW50byBjb3JyZXNwb25kZW50ZS4iICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICBoZWFsdGhSZWNvcmQgPSBlbGVtZW50ICJIZWFsdGhSZWNvcmQiICJBZ3JlZ2FkbyIgImlkLCBob2xkZXJJZCwgb2NjdXJyZWRBdCwgY3JlYXRlZEF0LCB2ZXJzaW9uLCBhdHRhY2htZW50c1tdIMK3IGNyZWF0ZShjb21tYW5kKTogSGVhbHRoUmVjb3JkIMK3IGF0dGFjaCh2ZXJpZmllZEF0dGFjaG1lbnQpIiAiQ29kaWdvLEVudGlkYWRlLENvcnJpZ2lkbyIKICAgICAgICAgICAgY29uc3VsdGF0aW9uRGV0YWlscyA9IGVsZW1lbnQgIkNvbnN1bHRhdGlvbkRldGFpbHMiICJPYmpldG8gZGUgdmFsb3IiICJzcGVjaWFsdHksIHJldHVybkF0PyDCtyB2YWxpZGF0ZVJldHVybihvY2N1cnJlZEF0KSIgIkNvZGlnbyxFbnRpZGFkZSIKICAgICAgICAgICAgaGVhbHRoUmVjb3JkUmVwb3NpdG9yeSA9IGVsZW1lbnQgIkhlYWx0aFJlY29yZFJlcG9zaXRvcnkiICJQb3J0YSIgImNyZWF0ZShyZWNvcmQpOiBQcm9taXNlPHZvaWQ+IMK3IGZpbmRCeUhvbGRlckFuZElkKGhvbGRlcklkLCBpZCk6IEhlYWx0aFJlY29yZD8iICJDb2RpZ28sUG9ydGEsQ29ycmlnaWRvIgogICAgICAgICAgICByZXF1ZXN0QXR0YWNobWVudFVwbG9hZFVzZUNhc2UgPSBlbGVtZW50ICJSZXF1ZXN0QXR0YWNobWVudFVwbG9hZFVzZUNhc2UiICJDYXNvIGRlIHVzbyIgImV4ZWN1dGUoaG9sZGVySWQsIG1ldGFkYXRhKTogVXBsb2FkVXJsIiAiQ29kaWdvLENhc29EZVVzbyIKICAgICAgICAgICAgZmluYWxpemVFeGFtVXNlQ2FzZSA9IGVsZW1lbnQgIkZpbmFsaXplRXhhbVVzZUNhc2UiICJDYXNvIGRlIHVzbyIgImV4ZWN1dGUoaG9sZGVySWQsIGV4YW0sIGtleXMpOiBIZWFsdGhSZWNvcmQiICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICBvcGVuQXR0YWNobWVudFVzZUNhc2UgPSBlbGVtZW50ICJPcGVuQXR0YWNobWVudFVzZUNhc2UiICJDYXNvIGRlIHVzbyIgImV4ZWN1dGUoaG9sZGVySWQsIGF0dGFjaG1lbnRJZCk6IERvd25sb2FkVXJsIiAiQ29kaWdvLENhc29EZVVzbyxDb3JyaWdpZG8iCiAgICAgICAgICAgIGF0dGFjaG1lbnRTdG9yYWdlID0gZWxlbWVudCAiQXR0YWNobWVudFN0b3JhZ2UiICJQb3J0YSIgImNyZWF0ZVVwbG9hZFVybChrZXksIG1pbWVUeXBlKSDCtyBpbnNwZWN0KGtleSk6IFZlcmlmaWVkT2JqZWN0IMK3IGNyZWF0ZURvd25sb2FkVXJsKGtleSkgwrcgcmVtb3ZlKGtleXMpIiAiQ29kaWdvLFBvcnRhLENvcnJpZ2lkbyIKICAgICAgICAgICAgc2F2ZVRyZWF0bWVudFVzZUNhc2UgPSBlbGVtZW50ICJTYXZlVHJlYXRtZW50VXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiQ3JpYSBvdSBhbHRlcmEgdW0gdHJhdGFtZW50byBlIHNvbGljaXRhIGEgTGVtYnJldGVzIGEgcmV2aXPDo28gZG9zIGF2aXNvcyBhc3NvY2lhZG9zLiIgIkNvZGlnbyxDYXNvRGVVc28iCiAgICAgICAgICAgIHRyZWF0bWVudCA9IGVsZW1lbnQgIlRyZWF0bWVudCIgIkFncmVnYWRvIiAiaWQsIGhvbGRlcklkLCBzdGFydHNBdCwgZW5kc0F0PywgdmVyc2lvbiDCtyByZXZpc2UoY29tbWFuZCksIGNsb3NlKGF0KSIgIkNvZGlnbyxFbnRpZGFkZSIKICAgICAgICAgICAgdHJlYXRtZW50UmVwb3NpdG9yeSA9IGVsZW1lbnQgIlRyZWF0bWVudFJlcG9zaXRvcnkiICJQb3J0YSIgInNhdmUodHJlYXRtZW50KSIgIkNvZGlnbyxQb3J0YSIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJBZ2VuZGFtZW50byBnZW7DqXJpY28gZGUgYXZpc29zIMK3IFdvcmtlciIgewogICAgICAgICAgICBkb3NlU2NoZWR1bGUgPSBlbGVtZW50ICJSZW1pbmRlclNjaGVkdWxlIiAiT2JqZXRvIGRlIHZhbG9yIiAiRGVmaW5lIGF2aXNvcyDDum5pY29zIG91IHBlcmnDs2RpY29zIHBvciBpbnN0YW50ZSBpbmljaWFsLCBpbnRlcnZhbG8gZSB0w6lybWlubyBvcGNpb25hbDsgY2FsY3VsYSBvcyBob3LDoXJpb3MgZGUgYWdlbmRhbWVudG8uIiAiQ29kaWdvLEVudGlkYWRlLENvcnJpZ2lkbyIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJBZGFwdGFkb3IgZGUgcGVyc2lzdMOqbmNpYSDCtyBDb3JlIEFQSSIgewogICAgICAgICAgICBwcmlzbWFIZWFsdGhSZWNvcmRSZXBvc2l0b3J5ID0gZWxlbWVudCAiUHJpc21hSGVhbHRoUmVjb3JkUmVwb3NpdG9yeSIgIkFkYXB0YWRvciByZWxhY2lvbmFsIiAiY3JlYXRlKHJlY29yZCk6IFByb21pc2U8dm9pZD4gwrcgZmluZEJ5SG9sZGVyQW5kSWQoaG9sZGVySWQsIGlkKSIgIkNvZGlnbyxBZGFwdGFkb3IsQ29ycmlnaWRvIgogICAgICAgICAgICBwcmlzbWFUcmVhdG1lbnRSZXBvc2l0b3J5ID0gZWxlbWVudCAiUHJpc21hVHJlYXRtZW50UmVwb3NpdG9yeSIgIkFkYXB0YWRvciByZWxhY2lvbmFsIiAic2F2ZSh0cmVhdG1lbnQpIiAiQ29kaWdvLEFkYXB0YWRvciIKICAgICAgICAgICAgcHJpc21hSW5kaWNhdG9yUmVwb3NpdG9yeSA9IGVsZW1lbnQgIlByaXNtYUluZGljYXRvclJlcG9zaXRvcnkiICJBZGFwdGFkb3IgcmVsYWNpb25hbCIgImNyZWF0ZShpbmRpY2F0b3IpIMK3IGxpc3RCeUhvbGRlcihob2xkZXJJZCwgdHlwZSwgcGVyaW9kKSIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgfQoKICAgICAgICBncm91cCAiQWRhcHRhZG9yIGRlIGFuZXhvcyDCtyBDb3JlIEFQSSIgewogICAgICAgICAgICBzM0F0dGFjaG1lbnRTdG9yYWdlID0gZWxlbWVudCAiUzNBdHRhY2htZW50U3RvcmFnZSIgIkFkYXB0YWRvciBkZSBvYmpldG9zIiAiY3JlYXRlVXBsb2FkVXJsKGtleSwgbWltZVR5cGUpIMK3IGluc3BlY3Qoa2V5KTogVmVyaWZpZWRPYmplY3QgwrcgY3JlYXRlRG93bmxvYWRVcmwoa2V5KSDCtyByZW1vdmUoa2V5cykiICJDb2RpZ28sQWRhcHRhZG9yLENvcnJpZ2lkbyIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJMaW5oYSBkbyBUZW1wbyDCtyBDb3JlIEFQSSIgewogICAgICAgICAgICBsaXN0VGltZWxpbmVVc2VDYXNlID0gZWxlbWVudCAiTGlzdFRpbWVsaW5lVXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiZXhlY3V0ZShob2xkZXJJZCwgZmlsdGVyLCBjdXJzb3IpOiBUaW1lbGluZVBhZ2UiICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICB0aW1lbGluZVBhZ2UgPSBlbGVtZW50ICJUaW1lbGluZVBhZ2UiICJUaXBvIGRlIHNhw61kYSIgInVwY29taW5nW10sIHBhc3RCeU1vbnRoW10gwrcgbmV4dEN1cnNvcj8sIGxpbWl0ZSBkZSA1MCBpdGVucyIgIkNvZGlnbyxFbnRpZGFkZSIKICAgICAgICAgICAgdGltZWxpbmVJdGVtID0gZWxlbWVudCAiVGltZWxpbmVJdGVtIiAiVGlwbyBkZSBzYcOtZGEiICJpZCwgb3JpZ2luSWQsIGtpbmQsIG9jY3VycmVkQXQiICJDb2RpZ28sRW50aWRhZGUiCiAgICAgICAgICAgIHRpbWVsaW5lUXVlcnkgPSBlbGVtZW50ICJUaW1lbGluZVF1ZXJ5IiAiUG9ydGEgZGUgbGVpdHVyYSIgInBhZ2UoaG9sZGVySWQsIGZpbHRlciwgY3Vyc29yKSIgIkNvZGlnbyxQb3J0YSIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJMZWl0dXJhIGRvIGhpc3TDs3JpY28gwrcgQ29yZSBBUEkiIHsKICAgICAgICAgICAgcHJpc21hVGltZWxpbmVRdWVyeSA9IGVsZW1lbnQgIlByaXNtYVRpbWVsaW5lUXVlcnkiICJBZGFwdGFkb3IgZGUgbGVpdHVyYSIgInBhZ2UoaG9sZGVySWQsIGZpbHRlciwgY3Vyc29yKSIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgfQoKICAgICAgICBncm91cCAiSW5kaWNhZG9yZXMgwrcgQ29yZSBBUEkiIHsKICAgICAgICAgICAgcmVjb3JkSW5kaWNhdG9yVXNlQ2FzZSA9IGVsZW1lbnQgIlJlY29yZEluZGljYXRvclVzZUNhc2UiICJDYXNvIGRlIHVzbyIgImV4ZWN1dGUoaW5wdXQpOiBJbmRpY2F0b3JQcm9wcyIgIkNvZGlnbyxDYXNvRGVVc28iCiAgICAgICAgICAgIGxpc3RJbmRpY2F0b3JzVXNlQ2FzZSA9IGVsZW1lbnQgIkxpc3RJbmRpY2F0b3JzVXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiZXhlY3V0ZShob2xkZXJJZCwgdHlwZSwgcGVyaW9kKSIgIkNvZGlnbyxDYXNvRGVVc28iCiAgICAgICAgICAgIGluZGljYXRvciA9IGVsZW1lbnQgIkluZGljYXRvciIgIkFncmVnYWRvIiAidHlwZSwgcmVhZGluZywgbWVhc3VyZWRBdCwgY3JlYXRlZEF0IMK3IHJlY29yZChpbnB1dCk6IEluZGljYXRvciIgIkNvZGlnbyxFbnRpZGFkZSIKICAgICAgICAgICAgaW5kaWNhdG9yUmVwb3NpdG9yeSA9IGVsZW1lbnQgIkluZGljYXRvclJlcG9zaXRvcnkiICJQb3J0YSIgImNyZWF0ZShpbmRpY2F0b3IpIMK3IGxpc3RCeUhvbGRlcihob2xkZXJJZCwgdHlwZSwgcGVyaW9kKSIgIkNvZGlnbyxQb3J0YSIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJMZW1icmV0ZXMgwrcgQ29yZSBBUEkiIHsKICAgICAgICAgICAgc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgPSBlbGVtZW50ICJTY2hlZHVsZVJlbWluZGVyVXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiVmFsaWRhIGEgc29saWNpdGHDp8OjbywgZ3JhdmEgYSB2ZXJzw6NvIGRvIGxlbWJyZXRlIGUgY29tdW5pY2EgYSBhbHRlcmHDp8OjbyBhbyB3b3JrZXIgcGVsYSBwb3J0YSBkZSBpbnRlZ3Jhw6fDo28uIiAiQ29kaWdvLENhc29EZVVzbyxDb3JyaWdpZG8iCiAgICAgICAgICAgIHJlc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgPSBlbGVtZW50ICJSZXNjaGVkdWxlUmVtaW5kZXJVc2VDYXNlIiAiQ2FzbyBkZSB1c28iICJBbHRlcmEgbyBpbnN0YW50ZSBkbyBsZW1icmV0ZSwgaW5jcmVtZW50YSBzdWEgdmVyc8OjbyBlIGNvbXVuaWNhIGEgYXR1YWxpemHDp8OjbyBhbyB3b3JrZXIuIiAiQ29kaWdvLENhc29EZVVzbyIKICAgICAgICAgICAgY2FuY2VsUmVtaW5kZXJVc2VDYXNlID0gZWxlbWVudCAiQ2FuY2VsUmVtaW5kZXJVc2VDYXNlIiAiQ2FzbyBkZSB1c28iICJDYW5jZWxhIG8gbGVtYnJldGUsIGludmFsaWRhIGEgdmVyc8OjbyBhbnRlcmlvciBlIGluZm9ybWEgbyBjYW5jZWxhbWVudG8gYW8gd29ya2VyLiIgIkNvZGlnbyxDYXNvRGVVc28iCgogICAgICAgICAgICByZW1pbmRlciA9IGVsZW1lbnQgIlJlbWluZGVyIiAiQWdyZWdhZG8iICJNYW50w6ltIHRpdHVsYXIsIG9yaWdlbSwgdGlwbywgZnJlcXXDqm5jaWEgw7puaWNhIG91IHBlcmnDs2RpY2EsIGluc3RhbnRlLCBlc3RhZG8gZSB2ZXJzw6NvOyB2YWxpZGEgYWx0ZXJhw6fDtWVzIGUgY2FuY2VsYW1lbnRvcy4iICJDb2RpZ28sRW50aWRhZGUiCiAgICAgICAgICAgIHJlbWluZGVyUmVwb3NpdG9yeSA9IGVsZW1lbnQgIlJlbWluZGVyUmVwb3NpdG9yeSIgIlBvcnRhIiAiQ29udHJhdG8gcGFyYSBzYWx2YXIgbyBsZW1icmV0ZSBlIGJ1c2NhciBhIHZlcnPDo28gcGVydGVuY2VudGUgYW8gdGl0dWxhci4iICJDb2RpZ28sUG9ydGEsQ29ycmlnaWRvIgoKICAgICAgICB9CgogICAgICAgIGdyb3VwICJQZXJzaXN0w6puY2lhIGRlIGxlbWJyZXRlcyDCtyBDb3JlIEFQSSIgewogICAgICAgICAgICBwcmlzbWFSZW1pbmRlclJlcG9zaXRvcnkgPSBlbGVtZW50ICJQcmlzbWFSZW1pbmRlclJlcG9zaXRvcnkiICJBZGFwdGFkb3IgcmVsYWNpb25hbCIgIkltcGxlbWVudGEgYSBwZXJzaXN0w6puY2lhIGUgYSBjb25zdWx0YSBkb3MgbGVtYnJldGVzIG5vIGJhbmNvIHJlbGFjaW9uYWwgY29tIFByaXNtYS4iICJDb2RpZ28sQWRhcHRhZG9yLENvcnJpZ2lkbyIKCiAgICAgICAgfQoKICAgICAgICBncm91cCAiRW50cmFkYSBIVFRQIMK3IFdvcmtlciIgewogICAgICAgICAgICB3b3JrZXJDb250cm9sbGVyID0gZWxlbWVudCAiUmVtaW5kZXJXb3JrZXJDb250cm9sbGVyIiAiQ29udHJvbGFkb3IgSFRUUCIgIlJlY2ViZSBldmVudG9zIGRlIGFsdGVyYcOnw6NvIHBlbGEgQVBJIEhUVFAgZG8gd29ya2VyIGUgZW5jYW1pbmhhIGEgc29saWNpdGHDp8OjbyBhbyBwcm9jZXNzYW1lbnRvIGFkZXF1YWRvLiIgIkNvZGlnbyxDb250cm9sYWRvciIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJDb211bmljYcOnw6NvIGNvbSBvIHdvcmtlciDCtyBDb3JlIEFQSSIgewogICAgICAgICAgICByZW1pbmRlckNoYW5nZWRFdmVudCA9IGVsZW1lbnQgIlJlbWluZGVyQ2hhbmdlZEV2ZW50IiAiRXZlbnRvIiAiRXZlbnRvIGdlbsOpcmljbyBjb20gYXZpc28sIHRpdHVsYXIsIHRpcG8sIGHDp8OjbyBlIHZlcnPDo287IGFvIGFnZW5kYXIgb3UgcmVhZ2VuZGFyIGluY2x1aSBpbnN0YW50ZSBpbmljaWFsLCBmcmVxdcOqbmNpYSDDum5pY2Egb3UgcGVyacOzZGljYSwgaW50ZXJ2YWxvIGUgdMOpcm1pbm8gb3BjaW9uYWwuIiAiQ29kaWdvLEV2ZW50byIKICAgICAgICAgICAgd29ya2VyR2F0ZXdheSA9IGVsZW1lbnQgIlJlbWluZGVyV29ya2VyR2F0ZXdheSIgIlBvcnRhIiAiUG9ydGEgdXNhZGEgcGVsbyBtw7NkdWxvIExlbWJyZXRlcyBwYXJhIGNvbXVuaWNhciBhbHRlcmHDp8O1ZXMgYW8gd29ya2VyIHNlbSBkZXBlbmRlciBkYSBpbXBsZW1lbnRhw6fDo28gSFRUUC4iICJDb2RpZ28sUG9ydGEiCiAgICAgICAgICAgIHdvcmtlckV4dGVybmFsID0gZWxlbWVudCAiUmVtaW5kZXIgV29ya2VyIiAiU2VydmnDp28gZXh0ZXJubyBhbyBtw7NkdWxvIiAiUmVjZWJlIGV2ZW50b3MgZGUgYWx0ZXJhw6fDo28gZGUgbGVtYnJldGVzIHBvciBIVFRQIGUgZ2VyZW5jaWEgb3MgYWdlbmRhbWVudG9zIGRlIG5vdGlmaWNhw6fDtWVzLiIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgICAgIGh0dHBXb3JrZXJHYXRld2F5ID0gZWxlbWVudCAiSHR0cFJlbWluZGVyV29ya2VyR2F0ZXdheSIgIkFkYXB0YWRvciBIVFRQIiAiSW1wbGVtZW50YSBhIHBvcnRhIGRlIGNvbXVuaWNhw6fDo286IHNlcmlhbGl6YSBvIGV2ZW50byBlIGVudmlhIHVtYSByZXF1aXNpw6fDo28gSFRUUCBkaXJldGEgYW8gd29ya2VyLiIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgfQoKICAgICAgICBncm91cCAiQ2FsY3VsYWRvciBkZSBpbnRlcnZhbG9zIGUgYWdlbmRhbWVudG9zIMK3IFdvcmtlciIgewogICAgICAgICAgICByZXZpc2VPY2N1cnJlbmNlc0hhbmRsZXIgPSBlbGVtZW50ICJSZW1pbmRlclNjaGVkdWxlSGFuZGxlciIgIkhhbmRsZXIiICJSZWNlYmUgZXZlbnRvcyBnZW7DqXJpY29zIGRlIGNyaWHDp8OjbywgYWx0ZXJhw6fDo28gb3UgY2FuY2VsYW1lbnRvIGUgYWNpb25hIGEgcmV2aXPDo28gZGEgYWdlbmRhIGRlIGF2aXNvcy4iICJDb2RpZ28sQWRhcHRhZG9yLENvcnJpZ2lkbyIKICAgICAgICAgICAgcmV2aXNlT2NjdXJyZW5jZXNVc2VDYXNlID0gZWxlbWVudCAiUmV2aXNlUmVtaW5kZXJTY2hlZHVsZVVzZUNhc2UiICJDYXNvIGRlIHVzbyIgIlZhbGlkYSBhIHZlcnPDo28gZG8gYXZpc28gZSBjcmlhLCBhdHVhbGl6YSBvdSBjYW5jZWxhIGFnZW5kYW1lbnRvcyBmdXR1cm9zIMO6bmljb3Mgb3UgcGVyacOzZGljb3MuIiAiQ29kaWdvLENhc29EZVVzbyxDb3JyaWdpZG8iCiAgICAgICAgICAgIHNjaGVkdWxlU291cmNlUmVhZGVyID0gZWxlbWVudCAiUmVtaW5kZXJTY2hlZHVsZVJlYWRlciIgIlBvcnRhIiAiUG9ydGEgcXVlIGNvbnN1bHRhIGEgY29uZmlndXJhw6fDo28gZ2Vuw6lyaWNhIGRlIGZyZXF1w6puY2lhIGUgYSB2ZXJzw6NvIHZpZ2VudGUgZG8gYXZpc28uIiAiQ29kaWdvLFBvcnRhLENvcnJpZ2lkbyIKCiAgICAgICAgfQoKICAgICAgICBncm91cCAiRGlzcGFyYWRvciBkZSBhdmlzb3MgwrcgV29ya2VyIiB7CiAgICAgICAgICAgIG5vdGlmaWNhdGlvbkRpc3BhdGNoZXIgPSBlbGVtZW50ICJOb3RpZmljYXRpb25EaXNwYXRjaGVyIiAiUHJvY2Vzc2Fkb3IgYWdlbmRhZG8iICJFeGVjdXRhIHBlcmlvZGljYW1lbnRlIG8gcHJvY2Vzc2FtZW50byBkb3MgYWdlbmRhbWVudG9zIGN1am8gaG9yw6FyaW8gY2hlZ291LiIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgICAgIGRpc3BhdGNoRHVlTm90aWNlVXNlQ2FzZSA9IGVsZW1lbnQgIkRpc3BhdGNoRHVlTm90aWNlVXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiUmVzZXJ2YSBhZ2VuZGFtZW50b3MgdmVuY2lkb3MsIHJldmFsaWRhIGVzdGFkbyBlIHZlcnPDo28sIGVudmlhIGF2aXNvcyBlIHJlZ2lzdHJhIG8gcmVzdWx0YWRvLiIgIkNvZGlnbyxDYXNvRGVVc28sQ29ycmlnaWRvIgogICAgICAgICAgICBub3RpZmljYXRpb25EZWxpdmVyeSA9IGVsZW1lbnQgIlNjaGVkdWxlZE5vdGlmaWNhdGlvbiIgIkVudGlkYWRlIMK3IHJlc2VydmEgcGVyc2lzdGVudGUiICJSZWdpc3RybyBkZSB1bSBlbnZpbyBhZ2VuZGFkbzogYXZpc28sIHRpdHVsYXIsIHRpcG8sIGluc3RhbnRlLCB2ZXJzw6NvLCBlc3RhZG8sIGRlc3Rpbm8gZSB0ZW50YXRpdmFzLiIgIkNvZGlnbyxFbnRpZGFkZSIKICAgICAgICAgICAgZGVsaXZlcnlSZXBvc2l0b3J5ID0gZWxlbWVudCAiU2NoZWR1bGVkTm90aWZpY2F0aW9uUmVwb3NpdG9yeSIgIlBvcnRhIiAiUG9ydGEgcGFyYSBjcmlhciwgYXR1YWxpemFyIGUgY2FuY2VsYXIgYWdlbmRhbWVudG9zLCBidXNjYXIgdmVuY2ltZW50b3MgZSByZWdpc3RyYXIgdGVudGF0aXZhcy4iICJDb2RpZ28sUG9ydGEsQ29ycmlnaWRvIgogICAgICAgICAgICBlbGlnaWJpbGl0eVJlYWRlciA9IGVsZW1lbnQgIkVsaWdpYmlsaXR5UmVhZGVyIiAiUG9ydGEiICJQb3J0YSBwYXJhIHZlcmlmaWNhciBzZSBvcmlnZW0sIHZlcnPDo28sIGVzdGFkbyBlIGRlc3Rpbm8gYWluZGEgcGVybWl0ZW0gbyBlbnZpby4iICJDb2RpZ28sUG9ydGEsQ29ycmlnaWRvIgogICAgICAgICAgICBub3RpZmljYXRpb25Qcm92aWRlciA9IGVsZW1lbnQgIk5vdGlmaWNhdGlvblByb3ZpZGVyIiAiUG9ydGEiICJQb3J0YSBwYXJhIHNvbGljaXRhciBhIGVudHJlZ2EgZGUgdW1hIG5vdGlmaWNhw6fDo28gZ2Vuw6lyaWNhIGFvIHByb3ZlZG9yIGV4dGVybm8uIiAiQ29kaWdvLFBvcnRhIgogICAgICAgIH0KCiAgICAgICAgZ3JvdXAgIlBlcnNpc3TDqm5jaWEgZG8gd29ya2VyIMK3IFdvcmtlciIgewogICAgICAgICAgICBwcmlzbWFTY2hlZHVsZVNvdXJjZVJlYWRlciA9IGVsZW1lbnQgIlByaXNtYVJlbWluZGVyU2NoZWR1bGVSZWFkZXIiICJBZGFwdGFkb3IgcmVsYWNpb25hbCIgIkNvbnN1bHRhIGEgY29uZmlndXJhw6fDo28gZSB2ZXJzw6NvIGRvIGF2aXNvIGdlbsOpcmljbyBubyBiYW5jbyBwYXJhIHZhbGlkYXIgZSByZWNhbGN1bGFyIHN1YSBhZ2VuZGEuIiAiQ29kaWdvLEFkYXB0YWRvcixDb3JyaWdpZG8iCgogICAgICAgICAgICBwcmlzbWFEZWxpdmVyeVJlcG9zaXRvcnkgPSBlbGVtZW50ICJQcmlzbWFTY2hlZHVsZWROb3RpZmljYXRpb25SZXBvc2l0b3J5IiAiQWRhcHRhZG9yIHJlbGFjaW9uYWwiICJQZXJzaXN0ZSBvcyBhZ2VuZGFtZW50b3MsIHJlc2VydmEgb3MgdmVuY2lkb3MgcGFyYSBwcm9jZXNzYW1lbnRvIGUgcmVnaXN0cmEgb3MgcmVzdWx0YWRvcy4iICJDb2RpZ28sQWRhcHRhZG9yLENvcnJpZ2lkbyIKICAgICAgICAgICAgcHJpc21hRWxpZ2liaWxpdHlSZWFkZXIgPSBlbGVtZW50ICJQcmlzbWFFbGlnaWJpbGl0eVJlYWRlciIgIkFkYXB0YWRvciByZWxhY2lvbmFsIiAiQ29uc3VsdGEgZXN0YWRvLCB2ZXJzw6NvIGUgZGVzdGlubyBuZWNlc3PDoXJpb3MgcGFyYSBjb25maXJtYXIgYSBlbGVnaWJpbGlkYWRlIGRvIGFnZW5kYW1lbnRvLiIgIkNvZGlnbyxBZGFwdGFkb3IsQ29ycmlnaWRvIgogICAgICAgIH0KCiAgICAgICAgZ3JvdXAgIlJlY3VwZXJhw6fDo28gZGUgZGFkb3MgwrcgQ29yZSBBUEkiIHsKICAgICAgICAgICAgcmVjb3ZlcnlDb250cm9sbGVyID0gZWxlbWVudCAiUmVjb3ZlcnlDb250cm9sbGVyIiAiQ29udHJvbGFkb3IgSFRUUCIgInJlc3RvcmUoY29udGV4dCwgYnVuZGxlSWQpIiAiQ29kaWdvLENvbnRyb2xhZG9yIgogICAgICAgICAgICByZXN0b3JlQnVuZGxlVXNlQ2FzZSA9IGVsZW1lbnQgIlJlc3RvcmVCdW5kbGVVc2VDYXNlIiAiQ2FzbyBkZSB1c28iICJleGVjdXRlKGhvbGRlcklkLCBidW5kbGVJZCkiICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICBiYWNrdXBHYXRld2F5ID0gZWxlbWVudCAiQmFja3VwR2F0ZXdheSIgIlBvcnRhIiAicmVzdG9yZShob2xkZXJJZCwgYnVuZGxlSWQpIiAiQ29kaWdvLFBvcnRhIgogICAgICAgICAgICBodHRwQmFja3VwR2F0ZXdheSA9IGVsZW1lbnQgIkh0dHBCYWNrdXBHYXRld2F5IiAiQWRhcHRhZG9yIEhUVFAiICJyZXN0b3JlKGhvbGRlcklkLCBidW5kbGVJZCkiICJDb2RpZ28sQWRhcHRhZG9yIgogICAgICAgIH0KCiAgICAgICAgZ3JvdXAgIlNlcnZpw6dvIGRlIGJhY2t1cCBlIHJlc3RhdXJhw6fDo28iIHsKICAgICAgICAgICAgYmFja3VwQ29udHJvbGxlciA9IGVsZW1lbnQgIkJhY2t1cFJlY292ZXJ5Q29udHJvbGxlciIgIkNvbnRyb2xhZG9yIEhUVFAiICJSZWNlYmUgZGEgQ29yZSBBUEkgYSBzb2xpY2l0YcOnw6NvIGRlIHJlc3RhdXJhciB1bSBidW5kbGUgaWRlbnRpZmljYWRvIHBhcmEgdW0gdGl0dWxhci4iICJDb2RpZ28sQ29udHJvbGFkb3IiCiAgICAgICAgICAgIGJhY2t1cENyb24gPSBlbGVtZW50ICJCYWNrdXBDcm9uIiAiQWdlbmRhZG9yIiAiQWNpb25hIHBlcmlvZGljYW1lbnRlIGEgY3JpYcOnw6NvIGRvcyBidW5kbGVzIGRlIGJhY2t1cCBwYXJhIG9zIHVzdcOhcmlvcy4iICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICBjcmVhdGVCdW5kbGVVc2VDYXNlID0gZWxlbWVudCAiQ3JlYXRlQnVuZGxlVXNlQ2FzZSIgIkNhc28gZGUgdXNvIiAiTMOqIHJlZ2lzdHJvcyBlIGFuZXhvcyBkbyB0aXR1bGFyLCByZcO6bmUgdW1hIGPDs3BpYSBjb2VyZW50ZSBlIHNhbHZhIG8gYnVuZGxlIGNpZnJhZG8gbm8gcmVwb3NpdMOzcmlvIGRlIGJhY2t1cC4iICJDb2RpZ28sQ2Fzb0RlVXNvIgogICAgICAgICAgICByZWNvdmVyQnVuZGxlVXNlQ2FzZSA9IGVsZW1lbnQgIlJlY292ZXJCdW5kbGVVc2VDYXNlIiAiQ2FzbyBkZSB1c28iICJSZWN1cGVyYSBvIGJ1bmRsZSBkbyB0aXR1bGFyIGUgY29vcmRlbmEgYSByZXN0YXVyYcOnw6NvIGRvcyByZWdpc3Ryb3MgZSBhbmV4b3MgY29ycmVzcG9uZGVudGVzLiIgIkNvZGlnbyxDYXNvRGVVc28iCiAgICAgICAgICAgIHJlY29yZHNTdG9yZSA9IGVsZW1lbnQgIkJhY2t1cFJlY29yZHNTdG9yZSIgIlBvcnRhIiAiUG9ydGEgZGUgbGVpdHVyYSBlIHJlc3RhdXJhw6fDo28gZG9zIHJlZ2lzdHJvcyBlc3RydXR1cmFkb3MgZGUgdW0gdGl0dWxhci4iICJDb2RpZ28sUG9ydGEiCiAgICAgICAgICAgIGF0dGFjaG1lbnRTdG9yZSA9IGVsZW1lbnQgIkJhY2t1cEF0dGFjaG1lbnRTdG9yZSIgIlBvcnRhIiAiUG9ydGEgZGUgbGVpdHVyYSBlIHJlc3RhdXJhw6fDo28gZG9zIGFuZXhvcyBkZSB1bSB0aXR1bGFyIG5vIGFybWF6ZW5hbWVudG8gb3BlcmFjaW9uYWwuIiAiQ29kaWdvLFBvcnRhIgogICAgICAgICAgICBidW5kbGVTdG9yZSA9IGVsZW1lbnQgIkJhY2t1cEJ1bmRsZVN0b3JlIiAiUG9ydGEiICJQb3J0YSBwYXJhIGdyYXZhciBlIHJlY3VwZXJhciBidW5kbGVzIGRlIGJhY2t1cCBhc3NvY2lhZG9zIGEgdW0gdGl0dWxhci4iICJDb2RpZ28sUG9ydGEiCiAgICAgICAgICAgIHNxbEJhY2t1cFJlY29yZHMgPSBlbGVtZW50ICJTcWxCYWNrdXBSZWNvcmRzU3RvcmUiICJBZGFwdGFkb3IgcmVsYWNpb25hbCIgIkltcGxlbWVudGEgYSBsZWl0dXJhIGUgYSByZXN0YXVyYcOnw6NvIGRvcyByZWdpc3Ryb3Mgbm8gYmFuY28gcmVsYWNpb25hbC4iICJDb2RpZ28sQWRhcHRhZG9yIgogICAgICAgICAgICBzM0JhY2t1cEF0dGFjaG1lbnRzID0gZWxlbWVudCAiUzNCYWNrdXBBdHRhY2htZW50U3RvcmUiICJBZGFwdGFkb3IgZGUgb2JqZXRvcyIgIkltcGxlbWVudGEgYSBsZWl0dXJhIGUgYSByZXN0YXVyYcOnw6NvIGRvcyBhbmV4b3Mgbm8gYnVja2V0IG9wZXJhY2lvbmFsIGNvbXBhdMOtdmVsIGNvbSBTMy4iICJDb2RpZ28sQWRhcHRhZG9yIgogICAgICAgICAgICBzM0J1bmRsZVN0b3JlID0gZWxlbWVudCAiUzNCdW5kbGVTdG9yZSIgIkFkYXB0YWRvciBkZSBvYmpldG9zIiAiSW1wbGVtZW50YSBhIGdyYXZhw6fDo28gZSBhIHJlY3VwZXJhw6fDo28gZG9zIGJ1bmRsZXMgbm8gYnVja2V0IHNlcGFyYWRvIGRlIGFybWF6ZW5hbWVudG8gZGUgYXJxdWl2byBjb21wYXTDrXZlbCBjb20gUzMuIiAiQ29kaWdvLEFkYXB0YWRvciIKICAgICAgICB9CgogICAgICAgIGdyb3VwICJBZGFwdGFkb3IgZGUgbm90aWZpY2HDp8O1ZXMgwrcgV29ya2VyIiB7CiAgICAgICAgICAgIGh0dHBOb3RpZmljYXRpb25Qcm92aWRlciA9IGVsZW1lbnQgIkh0dHBOb3RpZmljYXRpb25Qcm92aWRlciIgIkFkYXB0YWRvciBIVFRQIiAiRW52aWEgYSBub3RpZmljYcOnw6NvIGFvIHByb3ZlZG9yIHBvciBIVFRQLCB1c2FuZG8gdW1hIGNoYXZlIGRlIGlkZW1wb3TDqm5jaWEgZXN0w6F2ZWwgcG9yIGFnZW5kYW1lbnRvLiIgIkNvZGlnbyxBZGFwdGFkb3IiCiAgICAgICAgfQoKICAgICAgICBzZXNzaW9uR3VhcmQgLT4gcmVzb2x2ZVNlc3Npb25Vc2VDYXNlICJ2YWxpZGEgc2Vzc8OjbyIgIiIgIkNvZGlnbyIKICAgICAgICBzZXNzaW9uR3VhcmQgLT4gaG9sZGVyc0NvbnRyb2xsZXIgImF1dG9yaXphIGFjZXNzbyIgIiIgIkNvZGlnbyIKICAgICAgICBob2xkZXJzQ29udHJvbGxlciAtPiByZWNvdmVyQWNjZXNzVXNlQ2FzZSAiYWNpb25hIiAiIiAiQ29kaWdvIgogICAgICAgIGhvbGRlcnNDb250cm9sbGVyIC0+IHJldm9rZURldmljZVVzZUNhc2UgImFjaW9uYSIgIiIgIkNvZGlnbyIKICAgICAgICByZXNvbHZlU2Vzc2lvblVzZUNhc2UgLT4gc2Vzc2lvblJlcG9zaXRvcnkgImNvbnN1bHRhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlc29sdmVTZXNzaW9uVXNlQ2FzZSAtPiBhdWRpdFRyYWlsICJyZWdpc3RyYSBmYWxoYSIgIiIgIkNvZGlnbyIKICAgICAgICByZWNvdmVyQWNjZXNzVXNlQ2FzZSAtPiByZWNvdmVyeUNoYW5uZWwgInZlcmlmaWNhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlY292ZXJBY2Nlc3NVc2VDYXNlIC0+IHNlc3Npb25SZXBvc2l0b3J5ICJjcmlhIHNlc3PDo28iICIiICJDb2RpZ28iCiAgICAgICAgcmV2b2tlRGV2aWNlVXNlQ2FzZSAtPiBzZXNzaW9uUmVwb3NpdG9yeSAicmV2b2dhIHNlc3PDo28gZSBkZXN0aW5vIiAiIiAiQ29kaWdvIgogICAgICAgIHByaXNtYVNlc3Npb25SZXBvc2l0b3J5IC0+IHNlc3Npb25SZXBvc2l0b3J5ICJpbXBsZW1lbnRhIiAiIiAiUmVhbGl6YWNhbyIKICAgICAgICBwcmlzbWFBdWRpdFRyYWlsIC0+IGF1ZGl0VHJhaWwgImltcGxlbWVudGEiICIiICJSZWFsaXphY2FvIgoKICAgICAgICBoZWFsdGhSZWNvcmRzQ29udHJvbGxlciAtPiBjcmVhdGVIZWFsdGhSZWNvcmRVc2VDYXNlICJhY2lvbmEiICIiICJDb2RpZ28iCiAgICAgICAgY3JlYXRlSGVhbHRoUmVjb3JkVXNlQ2FzZSAtPiBoZWFsdGhSZWNvcmQgImNyaWEiICIiICJDb2RpZ28iCiAgICAgICAgaGVhbHRoUmVjb3JkIC0+IGNvbnN1bHRhdGlvbkRldGFpbHMgImNvbnTDqW0iICIiICJDb2RpZ28iCgogICAgICAgIGNyZWF0ZUhlYWx0aFJlY29yZFVzZUNhc2UgLT4gaGVhbHRoUmVjb3JkUmVwb3NpdG9yeSAicGVyc2lzdGUgcmVnaXN0cm8iICIiICJDb2RpZ28iCiAgICAgICAgcHJpc21hSGVhbHRoUmVjb3JkUmVwb3NpdG9yeSAtPiBoZWFsdGhSZWNvcmRSZXBvc2l0b3J5ICJpbXBsZW1lbnRhIiAiIiAiUmVhbGl6YWNhbyIKCiAgICAgICAgaGVhbHRoUmVjb3Jkc0NvbnRyb2xsZXIgLT4gcmVxdWVzdEF0dGFjaG1lbnRVcGxvYWRVc2VDYXNlICJhY2lvbmEiICIiICJDb2RpZ28iCiAgICAgICAgaGVhbHRoUmVjb3Jkc0NvbnRyb2xsZXIgLT4gZmluYWxpemVFeGFtVXNlQ2FzZSAiYWNpb25hIiAiIiAiQ29kaWdvIgogICAgICAgIGhlYWx0aFJlY29yZHNDb250cm9sbGVyIC0+IG9wZW5BdHRhY2htZW50VXNlQ2FzZSAiYWNpb25hIiAiIiAiQ29kaWdvIgogICAgICAgIHJlcXVlc3RBdHRhY2htZW50VXBsb2FkVXNlQ2FzZSAtPiBhdHRhY2htZW50U3RvcmFnZSAic29saWNpdGEgVVJMIiAiIiAiQ29kaWdvIgogICAgICAgIGZpbmFsaXplRXhhbVVzZUNhc2UgLT4gYXR0YWNobWVudFN0b3JhZ2UgImNvbmZlcmUgb2JqZXRvIChwb3NzZSwgdGFtYW5obywgY29udGXDumRvKSIgIiIgIkNvZGlnbyIKICAgICAgICBmaW5hbGl6ZUV4YW1Vc2VDYXNlIC0+IGhlYWx0aFJlY29yZCAiYW5leGEiICIiICJDb2RpZ28iCiAgICAgICAgZmluYWxpemVFeGFtVXNlQ2FzZSAtPiBoZWFsdGhSZWNvcmRSZXBvc2l0b3J5ICJwZXJzaXN0ZSIgIiIgIkNvZGlnbyIKICAgICAgICBvcGVuQXR0YWNobWVudFVzZUNhc2UgLT4gaGVhbHRoUmVjb3JkUmVwb3NpdG9yeSAidmVyaWZpY2EgdGl0dWxhcmlkYWRlIiAiIiAiQ29kaWdvIgogICAgICAgIG9wZW5BdHRhY2htZW50VXNlQ2FzZSAtPiBhdHRhY2htZW50U3RvcmFnZSAiZ2VyYSBVUkwgZGUgbGVpdHVyYSIgIiIgIkNvZGlnbyIKICAgICAgICBzM0F0dGFjaG1lbnRTdG9yYWdlIC0+IGF0dGFjaG1lbnRTdG9yYWdlICJpbXBsZW1lbnRhIiAiIiAiUmVhbGl6YWNhbyIKCiAgICAgICAgc2F2ZVRyZWF0bWVudFVzZUNhc2UgLT4gdHJlYXRtZW50ICJhbHRlcmEiICIiICJDb2RpZ28iCiAgICAgICAgc2F2ZVRyZWF0bWVudFVzZUNhc2UgLT4gdHJlYXRtZW50UmVwb3NpdG9yeSAiZ3JhdmEiICIiICJDb2RpZ28iCgogICAgICAgIHByaXNtYVRyZWF0bWVudFJlcG9zaXRvcnkgLT4gdHJlYXRtZW50UmVwb3NpdG9yeSAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCgoKICAgICAgICByZXZpc2VPY2N1cnJlbmNlc0hhbmRsZXIgLT4gcmV2aXNlT2NjdXJyZW5jZXNVc2VDYXNlICJhY2lvbmEiICIiICJDb2RpZ28iCiAgICAgICAgcmV2aXNlT2NjdXJyZW5jZXNVc2VDYXNlIC0+IHNjaGVkdWxlU291cmNlUmVhZGVyICJjb25mZXJlIHZlcnPDo28gdmlnZW50ZSIgIiIgIkNvZGlnbyIKICAgICAgICByZXZpc2VPY2N1cnJlbmNlc1VzZUNhc2UgLT4gZG9zZVNjaGVkdWxlICJjYWxjdWxhIiAiIiAiQ29kaWdvIgogICAgICAgIHJldmlzZU9jY3VycmVuY2VzVXNlQ2FzZSAtPiBkZWxpdmVyeVJlcG9zaXRvcnkgIkNyaWEsIGF0dWFsaXphIG91IGNhbmNlbGEgYWdlbmRhbWVudG9zIiAiIiAiQ29kaWdvIgogICAgICAgIHJldmlzZU9jY3VycmVuY2VzVXNlQ2FzZSAtPiBub3RpZmljYXRpb25EZWxpdmVyeSAiRGVmaW5lIG9zIGFnZW5kYW1lbnRvcyBmdXR1cm9zIiAiIiAiQ29kaWdvIgoKICAgICAgICBwcmlzbWFTY2hlZHVsZVNvdXJjZVJlYWRlciAtPiBzY2hlZHVsZVNvdXJjZVJlYWRlciAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCgoKICAgICAgICB0aW1lbGluZUNvbnRyb2xsZXIgLT4gbGlzdFRpbWVsaW5lVXNlQ2FzZSAiYWNpb25hIiAiIiAiQ29kaWdvIgogICAgICAgIGxpc3RUaW1lbGluZVVzZUNhc2UgLT4gdGltZWxpbmVQYWdlICJyZXRvcm5hIiAiIiAiQ29kaWdvIgogICAgICAgIHRpbWVsaW5lUGFnZSAtPiB0aW1lbGluZUl0ZW0gImFncnVwYSIgIiIgIkNvZGlnbyIKICAgICAgICBsaXN0VGltZWxpbmVVc2VDYXNlIC0+IHRpbWVsaW5lUXVlcnkgImNvbnN1bHRhIiAiIiAiQ29kaWdvIgogICAgICAgIHByaXNtYVRpbWVsaW5lUXVlcnkgLT4gdGltZWxpbmVRdWVyeSAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCgogICAgICAgIGluZGljYXRvcnNDb250cm9sbGVyIC0+IHJlY29yZEluZGljYXRvclVzZUNhc2UgImFjaW9uYSIgIiIgIkNvZGlnbyIKICAgICAgICBpbmRpY2F0b3JzQ29udHJvbGxlciAtPiBsaXN0SW5kaWNhdG9yc1VzZUNhc2UgImNvbnN1bHRhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlY29yZEluZGljYXRvclVzZUNhc2UgLT4gaW5kaWNhdG9yICJjcmlhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlY29yZEluZGljYXRvclVzZUNhc2UgLT4gaW5kaWNhdG9yUmVwb3NpdG9yeSAiZ3JhdmEiICIiICJDb2RpZ28iCiAgICAgICAgbGlzdEluZGljYXRvcnNVc2VDYXNlIC0+IGluZGljYXRvclJlcG9zaXRvcnkgImzDqiIgIiIgIkNvZGlnbyIKICAgICAgICBwcmlzbWFJbmRpY2F0b3JSZXBvc2l0b3J5IC0+IGluZGljYXRvclJlcG9zaXRvcnkgImltcGxlbWVudGEiICIiICJSZWFsaXphY2FvIgoKICAgICAgIAogICAgICAgIHJlbWluZGVyc0NvbnRyb2xsZXIgLT4gc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgImFjaW9uYSIgIiIgIkNvZGlnbyIKICAgICAgICByZW1pbmRlcnNDb250cm9sbGVyIC0+IHJlc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgInJlYWdlbmRhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlbWluZGVyc0NvbnRyb2xsZXIgLT4gY2FuY2VsUmVtaW5kZXJVc2VDYXNlICJjYW5jZWxhIiAiIiAiQ29kaWdvIgoKICAgICAgICBzY2hlZHVsZVJlbWluZGVyVXNlQ2FzZSAtPiByZW1pbmRlciAiYWx0ZXJhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgLT4gcmVtaW5kZXIgImFsdGVyYSIgIiIgIkNvZGlnbyIKICAgICAgICBjYW5jZWxSZW1pbmRlclVzZUNhc2UgLT4gcmVtaW5kZXIgImFsdGVyYSIgIiIgIkNvZGlnbyIKICAgICAgICBzY2hlZHVsZVJlbWluZGVyVXNlQ2FzZSAtPiByZW1pbmRlclJlcG9zaXRvcnkgInBlcnNpc3RlIiAiIiAiQ29kaWdvIgogICAgICAgIHJlc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgLT4gcmVtaW5kZXJSZXBvc2l0b3J5ICJwZXJzaXN0ZSIgIiIgIkNvZGlnbyIKICAgICAgICBjYW5jZWxSZW1pbmRlclVzZUNhc2UgLT4gcmVtaW5kZXJSZXBvc2l0b3J5ICJwZXJzaXN0ZSIgIiIgIkNvZGlnbyIKCgogICAgICAgIHByaXNtYVJlbWluZGVyUmVwb3NpdG9yeSAtPiByZW1pbmRlclJlcG9zaXRvcnkgImltcGxlbWVudGEiICIiICJSZWFsaXphY2FvIgoKCiAgICAgICAgc2F2ZVRyZWF0bWVudFVzZUNhc2UgLT4gc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgIlNvbGljaXRhIHJldmlzw6NvIGRvcyBsZW1icmV0ZXMiICIiICJDb2RpZ28iCiAgICAgICAgY3JlYXRlSGVhbHRoUmVjb3JkVXNlQ2FzZSAtPiBzY2hlZHVsZVJlbWluZGVyVXNlQ2FzZSAiU29saWNpdGEgYWdlbmRhbWVudG8gZG8gYXZpc28iICIiICJDb2RpZ28iCiAgICAgICAgc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgLT4gcmVtaW5kZXJDaGFuZ2VkRXZlbnQgIkNyaWEgZXZlbnRvIGRlIGFsdGVyYcOnw6NvIiAiIiAiQ29kaWdvIgogICAgICAgIHJlc2NoZWR1bGVSZW1pbmRlclVzZUNhc2UgLT4gcmVtaW5kZXJDaGFuZ2VkRXZlbnQgIkNyaWEgZXZlbnRvIGRlIHJlYWdlbmRhbWVudG8iICIiICJDb2RpZ28iCiAgICAgICAgY2FuY2VsUmVtaW5kZXJVc2VDYXNlIC0+IHJlbWluZGVyQ2hhbmdlZEV2ZW50ICJDcmlhIGV2ZW50byBkZSBjYW5jZWxhbWVudG8iICIiICJDb2RpZ28iCiAgICAgICAgd29ya2VyR2F0ZXdheSAtPiByZW1pbmRlckNoYW5nZWRFdmVudCAiVHJhbnNtaXRlIiAiIiAiQ29kaWdvIgogICAgICAgIHdvcmtlckNvbnRyb2xsZXIgLT4gcmVtaW5kZXJDaGFuZ2VkRXZlbnQgIlJlY2ViZSIgIiIgIkNvZGlnbyIKICAgICAgICBzY2hlZHVsZVJlbWluZGVyVXNlQ2FzZSAtPiB3b3JrZXJHYXRld2F5ICJDb211bmljYSBhbHRlcmHDp8OjbyBkZSBsZW1icmV0ZSIgIiIgIkNvZGlnbyIKICAgICAgICByZXNjaGVkdWxlUmVtaW5kZXJVc2VDYXNlIC0+IHdvcmtlckdhdGV3YXkgIkNvbXVuaWNhIGFsdGVyYcOnw6NvIGRlIGxlbWJyZXRlIiAiIiAiQ29kaWdvIgogICAgICAgIGNhbmNlbFJlbWluZGVyVXNlQ2FzZSAtPiB3b3JrZXJHYXRld2F5ICJTb2xpY2l0YSBjYW5jZWxhbWVudG8iICIiICJDb2RpZ28iCiAgICAgICAgaHR0cFdvcmtlckdhdGV3YXkgLT4gd29ya2VyR2F0ZXdheSAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCiAgICAgICAgaHR0cFdvcmtlckdhdGV3YXkgLT4gd29ya2VyQ29udHJvbGxlciAiRW52aWEgZXZlbnRvIHBvciBIVFRQIiAiSFRUUCAvIEpTT04iICJDb2RpZ28iCiAgICAgICAgaHR0cFdvcmtlckdhdGV3YXkgLT4gd29ya2VyRXh0ZXJuYWwgIkVudmlhIGV2ZW50byBwb3IgSFRUUCIgIkhUVFAgLyBKU09OIiAiQ29kaWdvIgogICAgICAgIHdvcmtlckNvbnRyb2xsZXIgLT4gcmV2aXNlT2NjdXJyZW5jZXNIYW5kbGVyICJFbmNhbWluaGEgYWx0ZXJhw6fDo28gZGUgYWdlbmRhIiAiIiAiQ29kaWdvIgogICAgICAgIHJlY292ZXJ5Q29udHJvbGxlciAtPiByZXN0b3JlQnVuZGxlVXNlQ2FzZSAiYWNpb25hIiAiIiAiQ29kaWdvIgogICAgICAgIHJlc3RvcmVCdW5kbGVVc2VDYXNlIC0+IGJhY2t1cEdhdGV3YXkgIlNvbGljaXRhIHJlY3VwZXJhw6fDo28iICIiICJDb2RpZ28iCiAgICAgICAgaHR0cEJhY2t1cEdhdGV3YXkgLT4gYmFja3VwR2F0ZXdheSAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCiAgICAgICAgaHR0cEJhY2t1cEdhdGV3YXkgLT4gYmFja3VwQ29udHJvbGxlciAiRW52aWEgc29saWNpdGHDp8OjbyBIVFRQIiAiSFRUUFMgLyBKU09OIiAiQ29kaWdvIgogICAgICAgIGJhY2t1cENvbnRyb2xsZXIgLT4gcmVjb3ZlckJ1bmRsZVVzZUNhc2UgImFjaW9uYSIgIiIgIkNvZGlnbyIKICAgICAgICBiYWNrdXBDcm9uIC0+IGNyZWF0ZUJ1bmRsZVVzZUNhc2UgImFjaW9uYSBwZXJpb2RpY2FtZW50ZSIgIiIgIkNvZGlnbyIKICAgICAgICBjcmVhdGVCdW5kbGVVc2VDYXNlIC0+IHJlY29yZHNTdG9yZSAiTMOqIHJlZ2lzdHJvcyIgIiIgIkNvZGlnbyIKICAgICAgICBjcmVhdGVCdW5kbGVVc2VDYXNlIC0+IGF0dGFjaG1lbnRTdG9yZSAiTMOqIGFuZXhvcyIgIiIgIkNvZGlnbyIKICAgICAgICBjcmVhdGVCdW5kbGVVc2VDYXNlIC0+IGJ1bmRsZVN0b3JlICJHcmF2YSBidW5kbGUiICIiICJDb2RpZ28iCiAgICAgICAgcmVjb3ZlckJ1bmRsZVVzZUNhc2UgLT4gYnVuZGxlU3RvcmUgIlJlY3VwZXJhIGJ1bmRsZSIgIiIgIkNvZGlnbyIKICAgICAgICByZWNvdmVyQnVuZGxlVXNlQ2FzZSAtPiByZWNvcmRzU3RvcmUgIlJlc3RhdXJhIHJlZ2lzdHJvcyIgIiIgIkNvZGlnbyIKICAgICAgICByZWNvdmVyQnVuZGxlVXNlQ2FzZSAtPiBhdHRhY2htZW50U3RvcmUgIlJlc3RhdXJhIGFuZXhvcyIgIiIgIkNvZGlnbyIKICAgICAgICBzcWxCYWNrdXBSZWNvcmRzIC0+IHJlY29yZHNTdG9yZSAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCiAgICAgICAgczNCYWNrdXBBdHRhY2htZW50cyAtPiBhdHRhY2htZW50U3RvcmUgImltcGxlbWVudGEiICIiICJSZWFsaXphY2FvIgogICAgICAgIHMzQnVuZGxlU3RvcmUgLT4gYnVuZGxlU3RvcmUgImltcGxlbWVudGEiICIiICJSZWFsaXphY2FvIgogICAgICAgIG5vdGlmaWNhdGlvbkRpc3BhdGNoZXIgLT4gZGlzcGF0Y2hEdWVOb3RpY2VVc2VDYXNlICJhY2lvbmEiICIiICJDb2RpZ28iCiAgICAgICAgZGlzcGF0Y2hEdWVOb3RpY2VVc2VDYXNlIC0+IGRlbGl2ZXJ5UmVwb3NpdG9yeSAiYnVzY2EgdmVuY2lkYXMgZSBhdHVhbGl6YSIgIiIgIkNvZGlnbyIKICAgICAgICBkaXNwYXRjaER1ZU5vdGljZVVzZUNhc2UgLT4gbm90aWZpY2F0aW9uRGVsaXZlcnkgInJldmFsaWRhIiAiIiAiQ29kaWdvIgogICAgICAgIGRpc3BhdGNoRHVlTm90aWNlVXNlQ2FzZSAtPiBlbGlnaWJpbGl0eVJlYWRlciAicmV2YWxpZGEgb3JpZ2VtLCB2ZXJzw6NvLCBlc3RhZG8gZSBkZXN0aW5vIGF0aXZvIiAiIiAiQ29kaWdvIgogICAgICAgIGRpc3BhdGNoRHVlTm90aWNlVXNlQ2FzZSAtPiBub3RpZmljYXRpb25Qcm92aWRlciAiZW52aWEgYXZpc28gZ2Vuw6lyaWNvIiAiIiAiQ29kaWdvIgoKICAgICAgICBwcmlzbWFEZWxpdmVyeVJlcG9zaXRvcnkgLT4gZGVsaXZlcnlSZXBvc2l0b3J5ICJpbXBsZW1lbnRhIiAiIiAiUmVhbGl6YWNhbyIKICAgICAgICBwcmlzbWFFbGlnaWJpbGl0eVJlYWRlciAtPiBlbGlnaWJpbGl0eVJlYWRlciAiaW1wbGVtZW50YSIgIiIgIlJlYWxpemFjYW8iCiAgICAgICAgaHR0cE5vdGlmaWNhdGlvblByb3ZpZGVyIC0+IG5vdGlmaWNhdGlvblByb3ZpZGVyICJpbXBsZW1lbnRhIiAiIiAiUmVhbGl6YWNhbyIKCiAgICAgCiAgICAgICAgdGl0dWxhciAtPiBzaXMgIlJlZ2lzdHJhIGUgY29uc3VsdGEgc2V1IGhpc3TDs3JpY28gcGVzc29hbCIKICAgICAgICBzaXMgLT4gcHJvdmVkb3IgIlNvbGljaXRhIGEgZW50cmVnYSBkZSBhdmlzbyBnZW7DqXJpY28iCiAgICAgICAgc2lzIC0+IGFybWF6ZW5hbWVudG9FeHRlcm5vICJBcm1hemVuYSBlIHJlY3VwZXJhIGFuZXhvcyIKICAgICAgICBzaXMgLT4gYXJtYXplbmFtZW50b0JhY2t1cCAiQXJtYXplbmEgZSByZWN1cGVyYSBjw7NwaWFzIGRlIHNlZ3VyYW7Dp2EiCiAgICAgICAgZW50cmVnYVRpdHVsYXIgPSBwcm92ZWRvciAtPiB0aXR1bGFyICJFbnRyZWdhIG8gYXZpc28gbm8gZGlzcG9zaXRpdm8iCgoKICAgICAgICB0aXR1bGFyIC0+IHNpcy5hcHAgIlJlZ2lzdHJhIGUgY29uc3VsdGEgc2V1IGhpc3TDs3JpY28gcGVzc29hbCIKICAgICAgICBzaXMuYXBwIC0+IHNpcy5jb3JlICJFbnZpYSBjb21hbmRvcyBlIGNvbnN1bHRhcyBhdXRlbnRpY2Fkb3MiICJIVFRQUyAvIEpTT04iCiAgICAgICAgc2lzLmFwcCAtPiBhcm1hemVuYW1lbnRvRXh0ZXJuby5vYmpldG9zICJFbnZpYSBlIGJhaXhhIGFuZXhvcyBwb3IgVVJMIHRlbXBvcsOhcmlhIiAiSFRUUFMiCiAgICAgICAgc2lzLmNvcmUgLT4gc2lzLmRiICJMw6ogZSBncmF2YSByZWdpc3Ryb3MsIHNlc3PDtWVzIGUgbGVtYnJldGVzIiAiU1FMIgogICAgICAgIHNpcy5jb3JlIC0+IHNpcy53b3JrZXIgIkNvbXVuaWNhIGFsdGVyYcOnw7VlcyBlIHNvbGljaXRhIGF0dWFsaXphw6fDo28gZG9zIGxlbWJyZXRlcyIgIkhUVFAgLyBKU09OIgogICAgICAgIHNpcy5jb3JlIC0+IGFybWF6ZW5hbWVudG9FeHRlcm5vLm9iamV0b3MgIkVtaXRlIFVSTHMgdGVtcG9yw6FyaWFzIGUgaW5zcGVjaW9uYSBhbmV4b3MiICJIVFRQUyAvIFMzIgogICAgICAgIHNpcy53b3JrZXIgLT4gc2lzLmRiICJMw6ogZSBncmF2YSBhZ2VuZGFtZW50b3MgZSB0ZW50YXRpdmFzIiAiU1FMIgogICAgICAgIHNpcy53b3JrZXIgLT4gcHJvdmVkb3IgIlNvbGljaXRhIGEgZW50cmVnYSBkZSBhdmlzbyBnZW7DqXJpY28iICJIVFRQUyIKICAgICAgICBwcm92ZWRvciAtPiBzaXMuYXBwICJFbnRyZWdhIG8gYXZpc28gZ2Vuw6lyaWNvIG5vIGRpc3Bvc2l0aXZvIiAiUHVzaCIgIkluZmVyaWRvIgogICAgICAgIHNpcy5jb3JlIC0+IHNpcy5iYWNrdXAgIlNvbGljaXRhIGEgcmVjdXBlcmHDp8OjbyBkbyBidW5kbGUgZG8gdGl0dWxhciIgIkhUVFBTIC8gSlNPTiIKICAgICAgICBzaXMuYmFja3VwIC0+IHNpcy5kYiAiQ29waWEgZSByZXN0YXVyYSByZWdpc3Ryb3MgcG9yIHVzdcOhcmlvIiAiU1FMIgogICAgICAgIHNpcy5iYWNrdXAgLT4gYXJtYXplbmFtZW50b0V4dGVybm8ub2JqZXRvcyAiQ29waWEgZSByZXN0YXVyYSB2ZXJzw7VlcyBkb3MgYW5leG9zIiAiSFRUUFMgLyBTMyIKICAgICAgICBzaXMuYmFja3VwIC0+IGFybWF6ZW5hbWVudG9CYWNrdXAucmVwb0JhY2t1cCAiR3JhdmEgZSByZWN1cGVyYSBidW5kbGVzIGNpZnJhZG9zIHBvciB1c3XDoXJpbyIgIkhUVFBTIC8gUzMiCgoKICAgICAgICBzaXMuYXBwIC0+IHNpcy5jb3JlLmVudHJhZGEgIkVudmlhIGNvbWFuZG9zIGUgY29uc3VsdGFzIGNvbSBhIHNlc3PDo28iICJIVFRQUyAvIEpTT04iCgogICAgICAgIHNpcy5jb3JlLmVudHJhZGEgLT4gc2lzLmNvcmUuY29udGEgIlZhbGlkYSBzZXNzw7VlcyBuYXMgcm90YXMgcHJvdGVnaWRhczsgZW5jYW1pbmhhIHJlY3VwZXJhw6fDo28gZSByZXZvZ2HDp8OjbyIKICAgICAgICBzaXMuY29yZS5lbnRyYWRhIC0+IHNpcy5jb3JlLnJlY3VwZXJhY2FvICJFbmNhbWluaGEgc29saWNpdGHDp8OjbyBkZSByZWN1cGVyYcOnw6NvIGF1dGVudGljYWRhIgogICAgICAgIHNpcy5jb3JlLnJlY3VwZXJhY2FvIC0+IHNpcy5iYWNrdXAgIlNvbGljaXRhIHJlY3VwZXJhw6fDo28gZG8gYnVuZGxlIGRvIHRpdHVsYXIiICJIVFRQUyAvIEpTT04iCiAgICAgICAgc2lzLmNvcmUuZW50cmFkYSAtPiBzaXMuY29yZS5oaXN0b3JpY28gIkVuY2FtaW5oYSBjb21hbmRvIGUgdGl0dWxhciBhdXRlbnRpY2FkbyIKICAgICAgICBzaXMuY29yZS5lbnRyYWRhIC0+IHNpcy5jb3JlLmxlbWJyZXRlcyAiR2VyZW5jaWEgbGVtYnJldGVzIGdlbsOpcmljb3MiCiAgICAgICAgc2lzLmNvcmUuZW50cmFkYSAtPiBzaXMuY29yZS5pbmRpY2Fkb3JlcyAiUmVnaXN0cmEgZSBsaXN0YSBtZWRpw6fDtWVzIgogICAgICAgIHNpcy5jb3JlLmVudHJhZGEgLT4gc2lzLmNvcmUubGluaGFUZW1wbyAiQ29uc3VsdGEgYSBsaW5oYSBkbyB0ZW1wbyIKCiAgICAgICAgc2lzLmNvcmUuaGlzdG9yaWNvIC0+IHNpcy5jb3JlLmxlbWJyZXRlcyAiU29saWNpdGEgYWdlbmRhbWVudG8sIGF0dWFsaXphw6fDo28gb3UgY2FuY2VsYW1lbnRvIGRlIGxlbWJyZXRlcyIKICAgICAgICBzaXMuY29yZS5jb250YSAtPiBzaXMuZGIgIkzDqiBlIGdyYXZhIHNlc3PDtWVzIGUgYXVkaXRvcmlhIiAiU1FMIgogICAgICAgIHNpcy5jb3JlLmhpc3RvcmljbyAtPiBzaXMuZGIgIkzDqiBlIGdyYXZhIHJlZ2lzdHJvcyIgIlNRTCIKICAgICAgICBzaXMuY29yZS5pbmRpY2Fkb3JlcyAtPiBzaXMuZGIgIkzDqiBlIGdyYXZhIG1lZGnDp8O1ZXMiICJTUUwiCiAgICAgICAgc2lzLmNvcmUubGluaGFUZW1wbyAtPiBzaXMuZGIgIkNvbnN1bHRhIGRhZG9zIGNvbmZpcm1hZG9zIiAiU1FMIgogICAgICAgIHNpcy5jb3JlLmxlbWJyZXRlcyAtPiBzaXMuZGIgIkzDqiBlIGdyYXZhIGxlbWJyZXRlcyBnZW7DqXJpY29zIiAiU1FMIgogICAgICAgIHNpcy5jb3JlLmxlbWJyZXRlcyAtPiBzaXMuY29yZS5jb211bmljYWNhb1dvcmtlciAiU29saWNpdGEgYXR1YWxpemHDp8OjbyBkZSBsZW1icmV0ZXMiCiAgICAgICAgc2lzLmNvcmUuY29tdW5pY2FjYW9Xb3JrZXIgLT4gc2lzLndvcmtlciAiRW52aWEgc29saWNpdGHDp8O1ZXMgZGUgYXR1YWxpemHDp8OjbyIgIkhUVFAgLyBKU09OIgogICAgICAgIHNpcy5jb3JlIC0+IHNpcy53b3JrZXIuZW50cmFkYSAiRW52aWEgc29saWNpdGHDp8O1ZXMgZGUgYXR1YWxpemHDp8OjbyIgIkhUVFAgLyBKU09OIgogICAgICAgIHNpcy5jb3JlLmhpc3RvcmljbyAtPiBzaXMuY29yZS5hbmV4b3NBZGFwdGVyICJTb2xpY2l0YSBhY2Vzc28gdGVtcG9yw6FyaW8gZSB2ZXJpZmljYcOnw6NvIGRvIGFuZXhvIgoKICAgICAgICBzaXMuY29yZS5hbmV4b3NBZGFwdGVyIC0+IGFybWF6ZW5hbWVudG9FeHRlcm5vLm9iamV0b3MgIkVtaXRlIFVSTHMgdGVtcG9yw6FyaWFzIGUgaW5zcGVjaW9uYSBhcnF1aXZvcyBwcml2YWRvcyIgIkhUVFBTIC8gUzMiCgogICAgICAgIHNpcy53b3JrZXIuZW50cmFkYSAtPiBzaXMud29ya2VyLmFnZW5kYWRvciAiRW5jYW1pbmhhIHNvbGljaXRhw6fDtWVzIGRlIGF0dWFsaXphw6fDo28iCiAgICAgICAgc2lzLndvcmtlci5hZ2VuZGFkb3IgLT4gc2lzLmRiICJMw6ogZSBncmF2YSBhZ2VuZGFtZW50b3MiICJTUUwiCiAgICAgICAgc2lzLndvcmtlci5kaXNwYXJhZG9yIC0+IHNpcy5kYiAiQ29uc3VsdGEgYWdlbmRhbWVudG9zIGUgcmVnaXN0cmEgdGVudGF0aXZhcyIgIlNRTCIKICAgICAgICBzaXMud29ya2VyLmRpc3BhcmFkb3IgLT4gc2lzLndvcmtlci5hZGFwdE5vdGlmICJTb2xpY2l0YSBlbnRyZWdhIGVsZWfDrXZlbCIKICAgICAgICBzaXMud29ya2VyLmFkYXB0Tm90aWYgLT4gcHJvdmVkb3IgIkVudmlhIGF2aXNvIGdlbsOpcmljbyBjb20gY2hhdmUgZGUgaWRlbXBvdMOqbmNpYSIgIkhUVFBTIgoKICAgICAgICBzaXMuY29yZSAtPiBzaXMuYmFja3VwLmVudHJhZGEgIlNvbGljaXRhIHJlY3VwZXJhw6fDo28gZG8gYnVuZGxlIGRvIHRpdHVsYXIiICJIVFRQUyAvIEpTT04iCiAgICAgICAgc2lzLmJhY2t1cC5lbnRyYWRhIC0+IHNpcy5iYWNrdXAuZ2VyZW5jaWFkb3IgIlNvbGljaXRhIHJlc3RhdXJhw6fDo28gZGUgYnVuZGxlIgogICAgICAgIHNpcy5iYWNrdXAuYWdlbmRhZG9yIC0+IHNpcy5iYWNrdXAuZ2VyZW5jaWFkb3IgIkluaWNpYSBnZXJhw6fDo28gcGVyacOzZGljYSBkZSBidW5kbGVzIgogICAgICAgIHNpcy5iYWNrdXAuZ2VyZW5jaWFkb3IgLT4gc2lzLmRiICJMw6ogZSByZXN0YXVyYSByZWdpc3Ryb3MiICJTUUwiCiAgICAgICAgc2lzLmJhY2t1cC5nZXJlbmNpYWRvciAtPiBhcm1hemVuYW1lbnRvRXh0ZXJuby5vYmpldG9zICJMw6ogZSByZXN0YXVyYSBhbmV4b3MiICJIVFRQUyAvIFMzIgogICAgICAgIHNpcy5iYWNrdXAuZ2VyZW5jaWFkb3IgLT4gYXJtYXplbmFtZW50b0JhY2t1cC5yZXBvQmFja3VwICJHcmF2YSBlIHJlY3VwZXJhIGJ1bmRsZXMgY2lmcmFkb3MiICJIVFRQUyAvIFMzIgogICAgfQoKICAgIHZpZXdzIHsKCiAgICAgICAgcHJvcGVydGllcyB7CiAgICAgICAgInN0cnVjdHVyaXpyLmRlc2NyaXB0aW9uIiAiZmFsc2UiCiAgICAgICAgInN0cnVjdHVyaXpyLm1ldGFkYXRhIiAiZmFsc2UiCiAgICAgICAgfQoKICAgICAgICBzeXN0ZW1Db250ZXh0IHNpcyAiQzEtQ29udGV4dG8iICJDb250ZXh0byBkbyBzaXN0ZW1hIiB7CiAgICAgICAgICAgIHRpdGxlICJDb250ZXh0byIKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKCiAgICAgICAgY29udGFpbmVyIHNpcyAiQzItQ29udGFpbmVycyIgIkNvbnRhaW5lcnMgZG8gc2lzdGVtYSIgewogICAgICAgICAgICB0aXRsZSAiQ29udGFpbmVycyIKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGluY2x1ZGUgYXJtYXplbmFtZW50b0V4dGVybm8ub2JqZXRvcyBhcm1hemVuYW1lbnRvQmFja3VwLnJlcG9CYWNrdXAKICAgICAgICAgICAgZXhjbHVkZSBlbnRyZWdhVGl0dWxhcgogICAgICAgIH0KCiAgICAgCiAgICAgICAgY29tcG9uZW50IHNpcy5jb3JlICJDMy1Db3JlLVZpc2FvLUdlcmFsIiAiQ29tcG9uZW50ZXMgZGEgQ29yZSBBUEkiIHsKICAgICAgICAgICAgdGl0bGUgIkNvbXBvbmVudGVzIGRhIENvcmUgQVBJIgogICAgICAgICAgICBpbmNsdWRlIHNpcy5hcHAgc2lzLmNvcmUuZW50cmFkYSBzaXMuY29yZS5jb250YSBzaXMuY29yZS5yZWN1cGVyYWNhbyBzaXMuY29yZS5oaXN0b3JpY28gc2lzLmNvcmUubGVtYnJldGVzIHNpcy5jb3JlLmluZGljYWRvcmVzIHNpcy5jb3JlLmxpbmhhVGVtcG8gc2lzLmNvcmUuY29tdW5pY2FjYW9Xb3JrZXIgc2lzLmNvcmUuYW5leG9zQWRhcHRlciBzaXMuZGIgc2lzLndvcmtlciBzaXMuYmFja3VwIGFybWF6ZW5hbWVudG9FeHRlcm5vLm9iamV0b3MgYXJtYXplbmFtZW50b0JhY2t1cC5yZXBvQmFja3VwCiAgICAgICAgfQoKICAgICAgICBjb21wb25lbnQgc2lzLndvcmtlciAiQzMtV29ya2VyIiAiQ29tcG9uZW50ZXMgZG8gcHJvY2Vzc2Fkb3IgZGUgbGVtYnJldGVzIiB7CiAgICAgICAgICAgIHRpdGxlICJDb21wb25lbnRlcyBkbyBSZW1pbmRlciBXb3JrZXIiCiAgICAgICAgICAgIGluY2x1ZGUgc2lzLmNvcmUgc2lzLndvcmtlci5lbnRyYWRhIHNpcy53b3JrZXIuYWdlbmRhZG9yIHNpcy53b3JrZXIuZGlzcGFyYWRvciBzaXMud29ya2VyLmFkYXB0Tm90aWYgc2lzLmRiIHByb3ZlZG9yCiAgICAgICAgfQoKICAgICAgICBjb21wb25lbnQgc2lzLmJhY2t1cCAiQzMtQmFja3VwIiAiQ29tcG9uZW50ZXMgZG8gc2VydmnDp28gZGUgYmFja3VwIGUgcmVzdGF1cmHDp8OjbyIgewogICAgICAgICAgICB0aXRsZSAiQ29tcG9uZW50ZXMgZG8gc2VydmnDp28gZGUgYmFja3VwIGUgcmVzdGF1cmHDp8OjbyIKICAgICAgICAgICAgaW5jbHVkZSBzaXMuY29yZSBzaXMuYmFja3VwLmVudHJhZGEgc2lzLmJhY2t1cC5hZ2VuZGFkb3Igc2lzLmJhY2t1cC5nZXJlbmNpYWRvciBzaXMuZGIgYXJtYXplbmFtZW50b0V4dGVybm8ub2JqZXRvcyBhcm1hemVuYW1lbnRvQmFja3VwLnJlcG9CYWNrdXAKICAgICAgICB9CgogICAgICAgIGN1c3RvbSAiQzQtRXZlbnRvcy1BdmlzbyIgIkPDs2RpZ28g4oCUIFdvcmtlciBkZSBsZW1icmV0ZXMiICJFbnRyYWRhIEhUVFAsIGFnZW5kYW1lbnRvIGUgZGlzcGFybyBkZSBub3RpZmljYcOnw7VlcyIgewogICAgICAgICAgICBpbmNsdWRlIHdvcmtlckNvbnRyb2xsZXIgcmV2aXNlT2NjdXJyZW5jZXNIYW5kbGVyIHJldmlzZU9jY3VycmVuY2VzVXNlQ2FzZSBkb3NlU2NoZWR1bGUgc2NoZWR1bGVTb3VyY2VSZWFkZXIgIHByaXNtYVNjaGVkdWxlU291cmNlUmVhZGVyICAgIG5vdGlmaWNhdGlvbkRpc3BhdGNoZXIgZGlzcGF0Y2hEdWVOb3RpY2VVc2VDYXNlIG5vdGlmaWNhdGlvbkRlbGl2ZXJ5IGRlbGl2ZXJ5UmVwb3NpdG9yeSBlbGlnaWJpbGl0eVJlYWRlciBub3RpZmljYXRpb25Qcm92aWRlciBwcmlzbWFEZWxpdmVyeVJlcG9zaXRvcnkgcHJpc21hRWxpZ2liaWxpdHlSZWFkZXIgaHR0cE5vdGlmaWNhdGlvblByb3ZpZGVyCiAgICAgICAgfQoKICAgICAgICBjdXN0b20gIkM0LUJhY2t1cCIgIkPDs2RpZ28g4oCUIFNlcnZpw6dvIGRlIGJhY2t1cCBlIHJlc3RhdXJhw6fDo28iICJHZXJhw6fDo28gcGVyacOzZGljYSBlIHJlY3VwZXJhw6fDo28gZGUgYnVuZGxlcyBwb3IgdXN1w6FyaW8iIHsKICAgICAgICAgICAgaW5jbHVkZSBiYWNrdXBDb250cm9sbGVyIGJhY2t1cENyb24gY3JlYXRlQnVuZGxlVXNlQ2FzZSByZWNvdmVyQnVuZGxlVXNlQ2FzZSByZWNvcmRzU3RvcmUgYXR0YWNobWVudFN0b3JlIGJ1bmRsZVN0b3JlIHNxbEJhY2t1cFJlY29yZHMgczNCYWNrdXBBdHRhY2htZW50cyBzM0J1bmRsZVN0b3JlCiAgICAgICAgfQoKICAgICAgICBjdXN0b20gIkM0LUxlbWJyZXRlLURvc2UiICJDw7NkaWdvIOKAlCBMZW1icmV0ZXMgZ2Vuw6lyaWNvcyBlIGNvbXVuaWNhw6fDo28gY29tIG8gd29ya2VyIiAiQ3JpYcOnw6NvLCBhbHRlcmHDp8OjbyBlIGNhbmNlbGFtZW50byBkZSBsZW1icmV0ZXMgZ2Vuw6lyaWNvcyBwb3IgZXZlbnRvcyBIVFRQIiB7CiAgICAgICAgICAgIGluY2x1ZGUgcmVtaW5kZXJzQ29udHJvbGxlciBzY2hlZHVsZVJlbWluZGVyVXNlQ2FzZSByZXNjaGVkdWxlUmVtaW5kZXJVc2VDYXNlIGNhbmNlbFJlbWluZGVyVXNlQ2FzZSByZW1pbmRlciByZW1pbmRlclJlcG9zaXRvcnkgcHJpc21hUmVtaW5kZXJSZXBvc2l0b3J5IHJlbWluZGVyQ2hhbmdlZEV2ZW50IHdvcmtlckdhdGV3YXkgaHR0cFdvcmtlckdhdGV3YXkgd29ya2VyRXh0ZXJuYWwKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGZvbnRTaXplIDIyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMTE2OGJkCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRXh0ZXJuYWwiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzk5OTk5OQogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvbnRhaW5lciIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiTW9iaWxlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBNb2JpbGVEZXZpY2VQb3J0cmFpdAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBDeWxpbmRlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlN0b3JhZ2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEZvbGRlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvbXBvbmVudCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjODViYmYwCiAgICAgICAgICAgICAgICBjb2xvciAjMDAwMDAwCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiSW5mZXJpZG8iIHsKICAgICAgICAgICAgICAgIGJvcmRlciBkYXNoZWQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb2RpZ28iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFJvdW5kZWRCb3gKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2Y0ZjhmYwogICAgICAgICAgICAgICAgY29sb3IgIzFlM2E1ZgogICAgICAgICAgICAgICAgc3Ryb2tlICMzYzVhNzgKICAgICAgICAgICAgICAgIGZvbnRTaXplIDE4CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiUG9ydGEiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U4ZjFlNAogICAgICAgICAgICAgICAgc3Ryb2tlICM0ZjdhM2EKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFdmVudG8iIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2ZmZjRkZAogICAgICAgICAgICAgICAgc3Ryb2tlICNiMDdkMWEKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb3JyaWdpZG8iIHsKICAgICAgICAgICAgICAgIGJvcmRlciBkYXNoZWQKICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDMKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIkNvZGlnbyIgewogICAgICAgICAgICAgICAgc3R5bGUgc29saWQKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlYWxpemFjYW8iIHsKICAgICAgICAgICAgICAgIHN0eWxlIGRvdHRlZAogICAgICAgICAgICAgICAgY29sb3IgIzRmN2EzYQogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUmVsYXRpb25zaGlwIiB7CiAgICAgICAgICAgICAgICBzdHlsZSBkYXNoZWQKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIkFzc2luY3Jvbm8iIHsKICAgICAgICAgICAgICAgIHN0eWxlIGRvdHRlZAogICAgICAgICAgICAgICAgdGhpY2tuZXNzIDMKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIkluZmVyaWRvIiB7CiAgICAgICAgICAgICAgICBjb2xvciAjOTk5OTk5CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0="
+  },
+  "views" : {
+    "componentViews" : [ {
+      "containerId" : "9",
+      "description" : "Componentes da Core API",
+      "dimensions" : {
+        "height" : 4253,
+        "width" : 5046
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 855,
+        "y" : 365
+      }, {
+        "id" : "6",
+        "x" : 1830,
+        "y" : 370
+      }, {
+        "id" : "8",
+        "x" : 249,
+        "y" : 2226
+      }, {
+        "id" : "10",
+        "x" : 1035,
+        "y" : 2295
+      }, {
+        "id" : "11",
+        "x" : 2575,
+        "y" : 2075
+      }, {
+        "id" : "12",
+        "x" : 1875,
+        "y" : 1560
+      }, {
+        "id" : "13",
+        "x" : 1895,
+        "y" : 2790
+      }, {
+        "id" : "14",
+        "x" : 1900,
+        "y" : 3420
+      }, {
+        "id" : "15",
+        "x" : 2570,
+        "y" : 2555
+      }, {
+        "id" : "16",
+        "x" : 2575,
+        "y" : 1575
+      }, {
+        "id" : "17",
+        "x" : 2755,
+        "y" : 3400
+      }, {
+        "id" : "18",
+        "x" : 1140,
+        "y" : 1550
+      }, {
+        "id" : "19",
+        "x" : 3590,
+        "y" : 3380
+      }, {
+        "id" : "24",
+        "x" : 4345,
+        "y" : 2264
+      }, {
+        "id" : "25",
+        "x" : 1855,
+        "y" : 975
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C3-Core-Visao-Geral",
+      "name" : "Component View: PersonalHealth - Core API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "206"
+      }, {
+        "id" : "210"
+      }, {
+        "id" : "214"
+      }, {
+        "id" : "215"
+      }, {
+        "id" : "216"
+      }, {
+        "id" : "217"
+      }, {
+        "id" : "218"
+      }, {
+        "id" : "219"
+      }, {
+        "id" : "220"
+      }, {
+        "id" : "221"
+      }, {
+        "id" : "222"
+      }, {
+        "id" : "223"
+      }, {
+        "id" : "224"
+      }, {
+        "id" : "225"
+      }, {
+        "id" : "226"
+      }, {
+        "id" : "227"
+      }, {
+        "id" : "228"
+      }, {
+        "id" : "229"
+      }, {
+        "id" : "230"
+      }, {
+        "id" : "231"
+      }, {
+        "id" : "232"
+      }, {
+        "id" : "234"
+      }, {
+        "id" : "235"
+      } ],
+      "title" : "Componentes da Core API"
+    }, {
+      "containerId" : "19",
+      "description" : "Componentes do processador de lembretes",
+      "dimensions" : {
+        "height" : 1983,
+        "width" : 2511
+      },
+      "elements" : [ {
+        "id" : "2",
+        "x" : 1861,
+        "y" : 1222
+      }, {
+        "id" : "9",
+        "x" : 306,
+        "y" : 227
+      }, {
+        "id" : "20",
+        "x" : 300,
+        "y" : 747
+      }, {
+        "id" : "21",
+        "x" : 1090,
+        "y" : 747
+      }, {
+        "id" : "22",
+        "x" : 300,
+        "y" : 1176
+      }, {
+        "id" : "23",
+        "x" : 1076,
+        "y" : 1202
+      }, {
+        "id" : "24",
+        "x" : 1106,
+        "y" : 242
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C3-Worker",
+      "name" : "Component View: PersonalHealth - Processador de eventos e lembretes",
+      "order" : 4,
+      "relationships" : [ {
+        "id" : "207"
+      }, {
+        "id" : "233"
+      }, {
+        "id" : "236"
+      }, {
+        "id" : "237"
+      }, {
+        "id" : "238"
+      }, {
+        "id" : "239"
+      }, {
+        "id" : "240"
+      } ],
+      "title" : "Componentes do Reminder Worker"
+    }, {
+      "containerId" : "25",
+      "description" : "Componentes do serviço de backup e restauração",
+      "dimensions" : {
+        "height" : 2148,
+        "width" : 2685
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 1850,
+        "y" : 771
+      }, {
+        "id" : "6",
+        "x" : 1855,
+        "y" : 1395
+      }, {
+        "id" : "9",
+        "x" : 275,
+        "y" : 226
+      }, {
+        "id" : "24",
+        "x" : 1115,
+        "y" : 236
+      }, {
+        "id" : "26",
+        "x" : 300,
+        "y" : 862
+      }, {
+        "id" : "27",
+        "x" : 310,
+        "y" : 1366
+      }, {
+        "id" : "28",
+        "x" : 1095,
+        "y" : 1055
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C3-Backup",
+      "name" : "Component View: PersonalHealth - Serviço de backup e restauração",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "207"
+      }, {
+        "id" : "209"
+      }, {
+        "id" : "241"
+      }, {
+        "id" : "242"
+      }, {
+        "id" : "243"
+      }, {
+        "id" : "244"
+      }, {
+        "id" : "245"
+      }, {
+        "id" : "246"
+      } ],
+      "title" : "Componentes do serviço de backup e restauração"
+    } ],
+    "configuration" : {
+      "lastSavedView" : "C4-Lembrete-Dose",
+      "metadataSymbols" : "SquareBrackets",
+      "properties" : {
+        "structurizr.description" : "false",
+        "structurizr.metadata" : "false"
+      },
+      "styles" : {
+        "elements" : [ {
+          "background" : "#f4f8fc",
+          "color" : "#1e3a5f",
+          "fontSize" : 18,
+          "shape" : "RoundedBox",
+          "stroke" : "#3c5a78",
+          "tag" : "Codigo"
+        }, {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "color" : "#ffffff",
+          "tag" : "Container"
+        }, {
+          "border" : "Dashed",
+          "strokeWidth" : 3,
+          "tag" : "Corrigido"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "fontSize" : 22,
+          "tag" : "Element"
+        }, {
+          "background" : "#fff4dd",
+          "stroke" : "#b07d1a",
+          "tag" : "Evento"
+        }, {
+          "background" : "#999999",
+          "color" : "#ffffff",
+          "tag" : "External"
+        }, {
+          "border" : "Dashed",
+          "tag" : "Inferido"
+        }, {
+          "shape" : "MobileDevicePortrait",
+          "tag" : "Mobile"
+        }, {
+          "background" : "#08427b",
+          "color" : "#ffffff",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#e8f1e4",
+          "stroke" : "#4f7a3a",
+          "tag" : "Porta"
+        }, {
+          "background" : "#1168bd",
+          "color" : "#ffffff",
+          "tag" : "Software System"
+        }, {
+          "shape" : "Folder",
+          "tag" : "Storage"
+        } ],
+        "relationships" : [ {
+          "style" : "Dotted",
+          "tag" : "Assincrono",
+          "thickness" : 3
+        }, {
+          "style" : "Solid",
+          "tag" : "Codigo"
+        }, {
+          "color" : "#999999",
+          "tag" : "Inferido"
+        }, {
+          "color" : "#4f7a3a",
+          "style" : "Dotted",
+          "tag" : "Realizacao"
+        }, {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "description" : "Containers do sistema",
+      "dimensions" : {
+        "height" : 2304,
+        "width" : 3390
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 829,
+        "y" : 177
+      }, {
+        "id" : "2",
+        "x" : 199,
+        "y" : 1632
+      }, {
+        "id" : "4",
+        "x" : 1734,
+        "y" : 257
+      }, {
+        "id" : "6",
+        "x" : 2679,
+        "y" : 237
+      }, {
+        "id" : "8",
+        "x" : 884,
+        "y" : 915
+      }, {
+        "id" : "9",
+        "x" : 1749,
+        "y" : 997
+      }, {
+        "id" : "19",
+        "x" : 1264,
+        "y" : 1627
+      }, {
+        "id" : "24",
+        "x" : 2249,
+        "y" : 1652
+      }, {
+        "id" : "25",
+        "x" : 2689,
+        "y" : 997
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "C2-Containers",
+      "name" : "Container View: PersonalHealth",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "204"
+      }, {
+        "id" : "205"
+      }, {
+        "id" : "206"
+      }, {
+        "id" : "207"
+      }, {
+        "id" : "208"
+      }, {
+        "id" : "209"
+      }, {
+        "id" : "210"
+      }, {
+        "id" : "211"
+      }, {
+        "id" : "212"
+      }, {
+        "id" : "213"
+      }, {
+        "id" : "214",
+        "vertices" : [ {
+          "x" : 2934,
+          "y" : 1298
+        } ]
+      }, {
+        "id" : "215"
+      }, {
+        "id" : "216"
+      } ],
+      "softwareSystemId" : "7",
+      "title" : "Containers"
+    } ],
+    "customViews" : [ {
+      "description" : "Entrada HTTP, agendamento e disparo de notificações",
+      "dimensions" : {
+        "height" : 3285,
+        "width" : 3870
+      },
+      "elements" : [ {
+        "id" : "54",
+        "x" : 2534,
+        "y" : 532
+      }, {
+        "id" : "74",
+        "x" : 199,
+        "y" : 552
+      }, {
+        "id" : "79",
+        "x" : 968,
+        "y" : 549
+      }, {
+        "id" : "80",
+        "x" : 1754,
+        "y" : 542
+      }, {
+        "id" : "81",
+        "x" : 2544,
+        "y" : 177
+      }, {
+        "id" : "82",
+        "x" : 1054,
+        "y" : 1657
+      }, {
+        "id" : "83",
+        "x" : 1754,
+        "y" : 1647
+      }, {
+        "id" : "84",
+        "x" : 1764,
+        "y" : 1160
+      }, {
+        "id" : "85",
+        "x" : 2514,
+        "y" : 1642
+      }, {
+        "id" : "86",
+        "x" : 2099,
+        "y" : 2282
+      }, {
+        "id" : "87",
+        "x" : 1309,
+        "y" : 2287
+      }, {
+        "id" : "88",
+        "x" : 3219,
+        "y" : 187
+      }, {
+        "id" : "89",
+        "x" : 3149,
+        "y" : 1647
+      }, {
+        "id" : "90",
+        "x" : 2104,
+        "y" : 2757
+      }, {
+        "id" : "105",
+        "x" : 1304,
+        "y" : 2762
+      } ],
+      "key" : "C4-Eventos-Aviso",
+      "name" : "Custom View: Código — Worker de lembretes",
+      "order" : 6,
+      "relationships" : [ {
+        "id" : "135"
+      }, {
+        "id" : "136"
+      }, {
+        "id" : "137"
+      }, {
+        "id" : "138"
+      }, {
+        "id" : "139"
+      }, {
+        "id" : "140"
+      }, {
+        "id" : "175"
+      }, {
+        "id" : "191"
+      }, {
+        "id" : "192"
+      }, {
+        "id" : "193"
+      }, {
+        "id" : "194"
+      }, {
+        "id" : "195"
+      }, {
+        "id" : "196"
+      }, {
+        "id" : "197"
+      }, {
+        "id" : "198"
+      } ],
+      "title" : "Código — Worker de lembretes"
+    }, {
+      "description" : "Geração periódica e recuperação de bundles por usuário",
+      "dimensions" : {
+        "height" : 2230,
+        "width" : 3361
+      },
+      "elements" : [ {
+        "id" : "95",
+        "x" : 305,
+        "y" : 1090
+      }, {
+        "id" : "96",
+        "x" : 285,
+        "y" : 540
+      }, {
+        "id" : "97",
+        "x" : 1010,
+        "y" : 535
+      }, {
+        "id" : "98",
+        "x" : 1010,
+        "y" : 1095
+      }, {
+        "id" : "99",
+        "x" : 1951,
+        "y" : 822
+      }, {
+        "id" : "100",
+        "x" : 1935,
+        "y" : 1260
+      }, {
+        "id" : "101",
+        "x" : 1935,
+        "y" : 365
+      }, {
+        "id" : "102",
+        "x" : 2670,
+        "y" : 815
+      }, {
+        "id" : "103",
+        "x" : 2685,
+        "y" : 1255
+      }, {
+        "id" : "104",
+        "x" : 2670,
+        "y" : 365
+      } ],
+      "key" : "C4-Backup",
+      "name" : "Custom View: Código — Serviço de backup e restauração",
+      "order" : 7,
+      "relationships" : [ {
+        "id" : "180"
+      }, {
+        "id" : "181"
+      }, {
+        "id" : "182"
+      }, {
+        "id" : "183"
+      }, {
+        "id" : "184"
+      }, {
+        "id" : "185"
+      }, {
+        "id" : "186"
+      }, {
+        "id" : "187"
+      }, {
+        "id" : "188"
+      }, {
+        "id" : "189"
+      }, {
+        "id" : "190"
+      } ],
+      "title" : "Código — Serviço de backup e restauração"
+    }, {
+      "description" : "Criação, alteração e cancelamento de lembretes genéricos por eventos HTTP",
+      "dimensions" : {
+        "height" : 3139,
+        "width" : 4650
+      },
+      "elements" : [ {
+        "id" : "34",
+        "x" : 199,
+        "y" : 1424
+      }, {
+        "id" : "68",
+        "x" : 1059,
+        "y" : 1989
+      }, {
+        "id" : "69",
+        "x" : 1083,
+        "y" : 880
+      }, {
+        "id" : "70",
+        "x" : 1044,
+        "y" : 1444
+      }, {
+        "id" : "71",
+        "x" : 2359,
+        "y" : 177
+      }, {
+        "id" : "72",
+        "x" : 2374,
+        "y" : 905
+      }, {
+        "id" : "73",
+        "x" : 3004,
+        "y" : 905
+      }, {
+        "id" : "75",
+        "x" : 2344,
+        "y" : 1660
+      }, {
+        "id" : "76",
+        "x" : 2335,
+        "y" : 2616
+      }, {
+        "id" : "77",
+        "x" : 3999,
+        "y" : 2600
+      }, {
+        "id" : "78",
+        "x" : 3109,
+        "y" : 2610
+      } ],
+      "key" : "C4-Lembrete-Dose",
+      "name" : "Custom View: Código — Lembretes genéricos e comunicação com o worker",
+      "order" : 8,
+      "relationships" : [ {
+        "id" : "152"
+      }, {
+        "id" : "153"
+      }, {
+        "id" : "154"
+      }, {
+        "id" : "155"
+      }, {
+        "id" : "156"
+      }, {
+        "id" : "157"
+      }, {
+        "id" : "158"
+      }, {
+        "id" : "159"
+      }, {
+        "id" : "160"
+      }, {
+        "id" : "161"
+      }, {
+        "id" : "164"
+      }, {
+        "id" : "165"
+      }, {
+        "id" : "166"
+      }, {
+        "id" : "167"
+      }, {
+        "id" : "169"
+      }, {
+        "id" : "170"
+      }, {
+        "id" : "171"
+      }, {
+        "id" : "172"
+      }, {
+        "id" : "174"
+      } ],
+      "title" : "Código — Lembretes genéricos e comunicação com o worker"
+    } ],
+    "systemContextViews" : [ {
+      "description" : "Contexto do sistema",
+      "dimensions" : {
+        "height" : 1400,
+        "width" : 2380
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 199,
+        "y" : 363
+      }, {
+        "id" : "2",
+        "x" : 1729,
+        "y" : 177
+      }, {
+        "id" : "3",
+        "x" : 1729,
+        "y" : 527
+      }, {
+        "id" : "5",
+        "x" : 1729,
+        "y" : 877
+      }, {
+        "id" : "7",
+        "x" : 939,
+        "y" : 577
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "C1-Contexto",
+      "name" : "System Context View: PersonalHealth",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "199"
+      }, {
+        "id" : "200"
+      }, {
+        "id" : "201"
+      }, {
+        "id" : "202"
+      }, {
+        "id" : "203"
+      } ],
+      "softwareSystemId" : "7",
+      "title" : "Contexto"
+    } ]
+  }
+}

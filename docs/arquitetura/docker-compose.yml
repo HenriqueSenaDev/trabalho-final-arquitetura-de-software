@@ -1,0 +1,8 @@
+services:
+  structurizr:
+    image: structurizr/structurizr
+    command: local
+    user: "1000:1000"
+    network_mode: host
+    volumes:
+      - .:/usr/local/structurizr
