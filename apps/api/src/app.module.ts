@@ -1,23 +1,25 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { DatabaseModule } from './infrastructure/database/database.module';
-import { HttpModule } from './infrastructure/http/http.module';
-import { AccountsModule } from './modules/accounts/accounts.module';
-import { HealthRecordsModule } from './modules/health-records/health-records.module';
-import { IndicatorsModule } from './modules/indicators/indicators.module';
-import { RemindersModule } from './modules/reminders/reminders.module';
-import { TimelineModule } from './modules/timeline/timeline.module';
+import { CompartilhadoModule } from './compartilhado/compartilhado.module';
+import { EntradaHttpModule } from './entrada-http/entrada-http.module';
+import { AcessoContaModule } from './modulos/acesso-conta/acesso-conta.module';
+import { HistoricoModule } from './modulos/historico/historico.module';
+import { IndicadoresModule } from './modulos/indicadores/indicadores.module';
+import { LembretesModule } from './modulos/lembretes/lembretes.module';
+import { LinhaDoTempoModule } from './modulos/linha-do-tempo/linha-do-tempo.module';
 
+/**
+ * API de Saúde: monólito modular (ADR 01). Cada módulo do C3 é um módulo
+ * Nest com domínio, aplicação, portas e adaptadores próprios.
+ */
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    DatabaseModule,
-    HttpModule,
-    AccountsModule,
-    HealthRecordsModule,
-    IndicatorsModule,
-    RemindersModule,
-    TimelineModule,
+    CompartilhadoModule,
+    EntradaHttpModule,
+    AcessoContaModule,
+    HistoricoModule,
+    IndicadoresModule,
+    LembretesModule,
+    LinhaDoTempoModule,
   ],
 })
 export class AppModule {}

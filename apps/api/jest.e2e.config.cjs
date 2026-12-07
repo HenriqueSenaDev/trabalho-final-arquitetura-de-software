@@ -1,7 +1,7 @@
-/** Testes de ponta a ponta: exigem o PostgreSQL do docker compose de pé. */
+/** Fluxo principal de ponta a ponta: exige o PostgreSQL do docker compose. */
 module.exports = {
   testEnvironment: 'node',
-  testRegex: '.*\\.e2e-spec\\.ts$',
-  testTimeout: 60_000,
-  transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: 'tsconfig.json' }] },
+  roots: ['<rootDir>/test/e2e'],
+  testRegex: '\\.e2e-spec\\.ts$',
+  transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: 'tsconfig.check.json' }] },
 };

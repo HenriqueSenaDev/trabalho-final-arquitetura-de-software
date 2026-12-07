@@ -1,123 +1,175 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, ErrorText, Field } from '@/components/ui';
-import { colors } from '@/constants/colors';
-import { checkApiHealth, login, registerHolder } from '@/lib/api';
-import { ApiError } from '@/lib/http-client';
-import { session } from '@/lib/session';
+import { Botao, Campo, Chip, FaixaDeErro } from '@/components/ui';
+import { cores, espaco, raio, tipo } from '@/constants/tema';
+import { entrar, mensagemDaFalha } from '@/lib/api';
+import { sessao } from '@/lib/sessao';
 
-type ApiStatus =
-  | { state: 'loading' }
-  | { state: 'online' }
-  | { state: 'offline'; message: string };
+const CONTAS_DE_DEMONSTRACAO = [
+  { nome: 'Ana Souza', email: 'ana@personalhealth.dev', senha: 'senha-da-ana' },
+  { nome: 'Bruno Lima', email: 'bruno@personalhealth.dev', senha: 'senha-do-bruno' },
+];
 
-type Mode = 'login' | 'register';
-
-/** Passo 1 do fluxo: o titular entra (ou cria a conta) e a API abre a sessão do aparelho. */
-export default function HomeScreen() {
-  const router = useRouter();
-  const [status, setStatus] = useState<ApiStatus>({ state: 'loading' });
-  const [mode, setMode] = useState<Mode>('login');
-  const [fullName, setFullName] = useState('');
+/**
+ * Passo 1 do fluxo: o titular entra e a API devolve o token da sessão deste
+ * aparelho. Com a sessão iniciada, as rotas protegidas abrem as abas.
+ */
+export default function EntrarScreen() {
+  const margens = useSafeAreaInsets();
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [senha, setSenha] = useState('');
+  const [senhaVisivel, setSenhaVisivel] = useState(false);
+  const [ocupado, setOcupado] = useState(false);
+  const [erro, setErro] = useState('');
 
-  useEffect(() => {
-    checkApiHealth()
-      .then(() => setStatus({ state: 'online' }))
-      .catch((failure: unknown) =>
-        setStatus({
-          state: 'offline',
-          message: failure instanceof ApiError ? failure.message : 'Falha inesperada.',
-        }),
-      );
-  }, []);
+  const preenchido = email.trim() !== '' && senha !== '';
 
-  async function submit() {
-    setBusy(true);
-    setError('');
+  async function aoEntrar() {
+    if (!preenchido) return;
+    setOcupado(true);
+    setErro('');
     try {
-      if (mode === 'register') {
-        await registerHolder({ fullName, email: email.trim(), password });
-      }
-      session.start(await login(email.trim(), password));
-      router.replace('/timeline');
-    } catch (failure) {
-      setError(failure instanceof ApiError ? failure.message : 'Falha inesperada.');
-    } finally {
-      setBusy(false);
+      sessao.iniciar(await entrar(email.trim(), senha));
+    } catch (falha) {
+      setErro(mensagemDaFalha(falha));
+      setOcupado(false);
     }
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>PersonalHealth</Text>
-      <Text style={styles.subtitle}>Seu histórico de saúde em um só lugar.</Text>
-
-      <View style={styles.card}>
-        {status.state === 'loading' && <ActivityIndicator color={colors.brand} />}
-        {status.state === 'online' && (
-          <Text style={[styles.status, { color: colors.success }]}>API de Saúde online</Text>
-        )}
-        {status.state === 'offline' && (
-          <Text style={[styles.status, { color: colors.danger }]}>{status.message}</Text>
-        )}
-      </View>
-
-      {mode === 'register' && <Field label="Nome completo" value={fullName} onChangeText={setFullName} />}
-      <Field
-        label="E-mail"
-        value={email}
-        onChangeText={setEmail}
-        autoCapitalize="none"
-        keyboardType="email-address"
-      />
-      <Field label="Senha" value={password} onChangeText={setPassword} secureTextEntry />
-      <ErrorText>{error}</ErrorText>
-      <Button title={mode === 'login' ? 'Entrar' : 'Criar conta'} onPress={submit} busy={busy} />
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => setMode(mode === 'login' ? 'register' : 'login')}
-        hitSlop={10}
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor: cores.primariaProfunda }}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <StatusBar style="light" />
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        bounces={false}
       >
-        <Text style={styles.link}>
-          {mode === 'login' ? 'Ainda não tem conta? Criar conta' : 'Já tem conta? Entrar'}
-        </Text>
-      </Pressable>
-    </ScrollView>
+        <View style={[estilos.marca, { paddingTop: margens.top + 40 }]}>
+          <View style={estilos.simbolo}>
+            <Ionicons name="add" size={34} color={cores.primariaProfunda} />
+          </View>
+          <Text style={[tipo.destaque, { color: cores.sobrePrimaria }]}>PersonalHealth</Text>
+          <Text style={[tipo.corpo, { color: cores.primariaClara, maxWidth: 320 }]}>
+            Suas consultas, retornos e avisos de saúde num só lugar.
+          </Text>
+        </View>
+
+        <View style={[estilos.painel, { paddingBottom: margens.bottom + 24 }]}>
+          <View style={estilos.formulario}>
+            <Text style={[tipo.titulo2, { color: cores.tinta }]}>Entrar</Text>
+            <Campo
+              rotulo="E-mail"
+              icone="mail-outline"
+              value={email}
+              onChangeText={setEmail}
+              autoCapitalize="none"
+              autoComplete="email"
+              keyboardType="email-address"
+              textContentType="emailAddress"
+              returnKeyType="next"
+              placeholder="voce@exemplo.com"
+            />
+            <Campo
+              rotulo="Senha"
+              icone="lock-closed-outline"
+              value={senha}
+              onChangeText={setSenha}
+              secureTextEntry={!senhaVisivel}
+              autoComplete="current-password"
+              textContentType="password"
+              returnKeyType="go"
+              onSubmitEditing={aoEntrar}
+              direita={
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={senhaVisivel ? 'Esconder senha' : 'Mostrar senha'}
+                  onPress={() => setSenhaVisivel((visivel) => !visivel)}
+                  hitSlop={10}
+                >
+                  <Ionicons
+                    name={senhaVisivel ? 'eye-off-outline' : 'eye-outline'}
+                    size={22}
+                    color={cores.suave}
+                  />
+                </Pressable>
+              }
+            />
+            <FaixaDeErro mensagem={erro} />
+            <Botao
+              titulo="Entrar"
+              onPress={aoEntrar}
+              ocupado={ocupado}
+              desabilitado={!preenchido}
+            />
+
+            <View style={estilos.demonstracao}>
+              <Text style={[tipo.apoio, { color: cores.suave }]}>
+                Contas de demonstração (toque para preencher)
+              </Text>
+              <View style={estilos.contas}>
+                {CONTAS_DE_DEMONSTRACAO.map((conta) => (
+                  <Chip
+                    key={conta.email}
+                    rotulo={conta.nome}
+                    escolhido={email === conta.email}
+                    onPress={() => {
+                      setEmail(conta.email);
+                      setSenha(conta.senha);
+                      setErro('');
+                    }}
+                  />
+                ))}
+              </View>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    padding: 24,
+const estilos = StyleSheet.create({
+  marca: {
+    paddingHorizontal: 28,
+    paddingBottom: 40,
     gap: 12,
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+  },
+  simbolo: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    backgroundColor: cores.aviso,
+    alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: 12,
   },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: colors.text,
+  painel: {
+    flexGrow: 1,
+    backgroundColor: cores.fundo,
+    borderTopLeftRadius: raio.folha,
+    borderTopRightRadius: raio.folha,
+    paddingTop: 28,
+    paddingHorizontal: espaco.tela,
   },
-  subtitle: {
-    fontSize: 16,
-    color: colors.muted,
-  },
-  card: {
-    marginTop: 4,
-    marginBottom: 8,
-    padding: 16,
-    borderRadius: 12,
-    backgroundColor: colors.card,
-  },
-  status: {
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  link: { color: colors.brand, fontSize: 15, fontWeight: '600', textAlign: 'center' },
+  formulario: { gap: 18, width: '100%', maxWidth: 480, alignSelf: 'center' },
+  demonstracao: { gap: 10, marginTop: 8 },
+  contas: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

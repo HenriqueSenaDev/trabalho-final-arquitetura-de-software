@@ -1,141 +1,163 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-import { request } from './http-client';
-import { AppSession } from './session';
+import { ApiError, Opcoes, request } from './http-client';
+import { sessao, SessaoDoAplicativo } from './sessao';
 
-export type HealthRecordKind = 'CONSULTATION' | 'EXAM' | 'VACCINE' | 'PRESCRIPTION' | 'OTHER';
+export type TipoDeItem = 'CONSULTA' | 'RETORNO';
 
-export interface ConsultationReminder {
-  remindAt: string;
-  status: 'SCHEDULED' | 'CANCELLED' | 'DONE';
-  version: number;
-}
-
-export interface HealthRecord {
+export interface ItemDaLinhaDoTempo {
+  tipo: TipoDeItem;
   id: string;
-  kind: HealthRecordKind;
-  title: string;
-  description: string | null;
-  occurredAt: string;
-  professional: string | null;
-  location: string | null;
-  followUpAt: string | null;
-  createdAt: string;
-  reminder?: ConsultationReminder | null;
+  data: string;
+  titulo: string;
+  /** Local, na consulta; profissional, no retorno. */
+  detalhe: string | null;
 }
 
-export interface Reminder {
-  id: string;
-  title: string;
-  notes: string | null;
-  remindAt: string;
-  status: 'SCHEDULED' | 'CANCELLED' | 'DONE';
-  version: number;
-}
-
-export type TimelineItemType = HealthRecordKind | 'FOLLOW_UP';
-
-export interface TimelineItem {
-  type: TimelineItemType;
-  id: string;
-  date: string;
-  title: string;
-  detail: string | null;
-}
-
-export interface TimelinePage {
-  upcoming: TimelineItem[];
-  past: { month: string; items: TimelineItem[] }[];
+export interface PaginaLinhaDoTempo {
+  proximos: ItemDaLinhaDoTempo[];
+  passados: { mes: string; itens: ItemDaLinhaDoTempo[] }[];
   cursor: string | null;
 }
 
-export interface NewConsultation {
+export type Lembrete = { antecedenciaMinutos: number };
+
+export interface NovaConsulta {
   /** Gerado no aparelho: repetir o envio não duplica a consulta. */
   id: string;
-  occurredAt: string;
-  title: string;
-  professional?: string;
-  location?: string;
-  followUpAt?: string;
-  reminder?: { minutesBefore: number };
+  dataHora: string;
+  especialidade: string;
+  profissional?: string;
+  local?: string;
+  motivo?: string;
+  anotacoes?: string;
+  retornoEm?: string;
+  lembrete?: Lembrete;
 }
-
-/** Campo ausente fica como está; `reminder: null` cancela o aviso. */
-export interface RecordChanges {
-  occurredAt?: string;
-  reminder?: { minutesBefore: number } | null;
-}
-
-const auth = (token: string) => ({ Authorization: `Bearer ${token}` });
-const json = (method: string, body: unknown, token?: string): RequestInit => ({
-  method,
-  body: JSON.stringify(body),
-  headers: token ? auth(token) : undefined,
-});
 
 /**
- * Na prova de conceito o token de entrega identifica esta execução do app.
- * Com expo-notifications ele passa a ser o push token do aparelho, sem
- * mudança na API.
+ * Correção parcial: campo ausente fica como está, `null` apaga um campo
+ * opcional. Em `lembrete`, ausente mantém o aviso (numa remarcação, com a
+ * mesma antecedência), `null` cancela e um objeto reagenda.
  */
-const deliveryToken = `dev-${Platform.OS}-${Constants.sessionId}`;
-
-export function checkApiHealth(): Promise<{ status: string; database: string }> {
-  return request('/health');
+export interface AlteracaoDeConsulta {
+  dataHora?: string;
+  especialidade?: string;
+  profissional?: string | null;
+  local?: string | null;
+  motivo?: string | null;
+  anotacoes?: string | null;
+  retornoEm?: string | null;
+  lembrete?: Lembrete | null;
 }
 
-export function registerHolder(input: { fullName: string; email: string; password: string }) {
-  return request<{ id: string }>('/holders', json('POST', input));
+export interface AvisoDaConsulta {
+  instante: string;
+  estado: 'PENDENTE' | 'ENVIADO' | 'CANCELADO' | 'FALHOU';
+  versao: number;
 }
 
-export function login(email: string, password: string): Promise<AppSession> {
-  return request('/sessions', json('POST', { email, password, device: Platform.OS, deliveryToken }));
+export interface DetalheDaConsulta {
+  id: string;
+  dataHora: string;
+  especialidade: string;
+  profissional: string | null;
+  local: string | null;
+  motivo: string | null;
+  anotacoes: string | null;
+  retornoEm: string | null;
+  registradaEm: string;
+  aviso: AvisoDaConsulta | null;
 }
 
-/** Revoga a sessão no servidor: o token deixa de valer e o aparelho para de receber avisos. */
-export function logout(current: AppSession): Promise<void> {
-  return request(`/sessions/${current.sessionId}`, { method: 'DELETE', headers: auth(current.token) });
+export interface ResultadoDaConsulta {
+  id: string;
+  avisoAgendadoPara: string | null;
 }
 
-export function getTimeline(current: AppSession, cursor?: string): Promise<TimelinePage> {
-  const params = new URLSearchParams({ tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
-  if (cursor) params.set('cursor', cursor);
-  return request(`/holders/${current.holder.id}/timeline?${params.toString()}`, {
-    headers: auth(current.token),
+/**
+ * Na prova de conceito o token de entrega é o identificador desta execução
+ * do app. Com expo-notifications ele passa a ser o push token do aparelho,
+ * sem mudança na API.
+ */
+const tokenDeEntrega = `dev-${Platform.OS}-${Constants.sessionId}`;
+
+/**
+ * Chamada em nome do titular. Um 401 encerra a sessão local, e as rotas
+ * protegidas levam de volta à tela Entrar.
+ */
+async function autenticado<T>(caminho: string, opcoes: Omit<Opcoes, 'token'> = {}): Promise<T> {
+  const atual = sessao.atual();
+  if (!atual) {
+    throw new ApiError('Sua sessão terminou. Entre de novo.', 401);
+  }
+  try {
+    return await request<T>(caminho, { ...opcoes, token: atual.token });
+  } catch (falha) {
+    if (falha instanceof ApiError && falha.status === 401 && sessao.atual() === atual) {
+      sessao.encerrar();
+    }
+    throw falha;
+  }
+}
+
+export function entrar(email: string, senha: string): Promise<SessaoDoAplicativo> {
+  return request('/sessoes', {
+    metodo: 'POST',
+    corpo: { email, senha, dispositivo: Platform.OS, tokenEntrega: tokenDeEntrega },
   });
 }
 
-export function createConsultation(current: AppSession, input: NewConsultation): Promise<HealthRecord> {
-  return request(
-    `/holders/${current.holder.id}/records`,
-    json('POST', { kind: 'CONSULTATION', ...input }, current.token),
-  );
+/**
+ * Sai deste aparelho: encerra a sessão local na hora e revoga a do servidor,
+ * para o token deixar de valer e o aparelho parar de receber avisos.
+ */
+export async function sair(): Promise<void> {
+  const atual = sessao.atual();
+  sessao.encerrar();
+  if (atual) {
+    await request(`/sessoes/${atual.sessaoId}`, { metodo: 'DELETE', token: atual.token }).catch(
+      () => undefined,
+    );
+  }
 }
 
-export function getHealthRecord(current: AppSession, recordId: string): Promise<HealthRecord> {
-  return request(`/holders/${current.holder.id}/records/${recordId}`, { headers: auth(current.token) });
+export function registrarConsulta(consulta: NovaConsulta): Promise<ResultadoDaConsulta> {
+  return autenticado('/consultas', { metodo: 'POST', corpo: consulta });
 }
 
-export function updateHealthRecord(
-  current: AppSession,
-  recordId: string,
-  changes: RecordChanges,
-): Promise<HealthRecord> {
-  return request(`/holders/${current.holder.id}/records/${recordId}`, json('PATCH', changes, current.token));
+export function detalharConsulta(id: string): Promise<DetalheDaConsulta> {
+  return autenticado(`/consultas/${id}`);
 }
 
-export function deleteHealthRecord(current: AppSession, recordId: string): Promise<void> {
-  return request(`/holders/${current.holder.id}/records/${recordId}`, {
-    method: 'DELETE',
-    headers: auth(current.token),
-  });
+export function alterarConsulta(
+  id: string,
+  alteracao: AlteracaoDeConsulta,
+): Promise<ResultadoDaConsulta> {
+  return autenticado(`/consultas/${id}`, { metodo: 'PATCH', corpo: alteracao });
 }
 
-export function listHealthRecords(current: AppSession): Promise<HealthRecord[]> {
-  return request(`/holders/${current.holder.id}/records`, { headers: auth(current.token) });
+export function excluirConsulta(id: string): Promise<void> {
+  return autenticado(`/consultas/${id}`, { metodo: 'DELETE' });
 }
 
-export function listReminders(current: AppSession): Promise<Reminder[]> {
-  return request(`/holders/${current.holder.id}/reminders`, { headers: auth(current.token) });
+/**
+ * Linha do tempo do titular. "Próximos" vem só na primeira página; o
+ * `cursor` continua o passado. `tipos` filtra (a tela Consultas pede só
+ * `CONSULTA`).
+ */
+export function carregarLinhaDoTempo(
+  filtro: { tipos?: TipoDeItem[]; cursor?: string | null } = {},
+): Promise<PaginaLinhaDoTempo> {
+  const fuso = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const parametros = new URLSearchParams({ fuso });
+  if (filtro.tipos?.length) parametros.set('tipos', filtro.tipos.join(','));
+  if (filtro.cursor) parametros.set('cursor', filtro.cursor);
+  return autenticado(`/linha-do-tempo?${parametros.toString()}`);
+}
+
+/** Mensagem para mostrar ao titular, qualquer que seja a falha. */
+export function mensagemDaFalha(falha: unknown): string {
+  return falha instanceof ApiError ? falha.message : 'Algo deu errado. Tente de novo.';
 }

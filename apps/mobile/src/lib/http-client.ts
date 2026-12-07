@@ -1,5 +1,5 @@
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL ?? 'http://localhost:3000';
-const TIMEOUT_MS = 15_000;
+const TEMPO_LIMITE_MS = 15_000;
 
 export class ApiError extends Error {
   constructor(
@@ -11,46 +11,52 @@ export class ApiError extends Error {
   }
 }
 
+export interface Opcoes {
+  metodo?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  corpo?: unknown;
+  token?: string;
+}
+
 /**
  * Cliente HTTPS da API de Saúde. O aplicativo só confirma uma operação
  * depois da resposta do servidor e avisa quando a conexão a impede.
  */
-export async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  let response: Response;
+export async function request<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
+  const controle = new AbortController();
+  const limite = setTimeout(() => controle.abort(), TEMPO_LIMITE_MS);
+  let resposta: Response;
   try {
-    response = await fetch(`${BASE_URL}${path}`, {
-      ...init,
-      headers: { 'Content-Type': 'application/json', ...init?.headers },
-      signal: controller.signal,
+    resposta = await fetch(`${BASE_URL}${caminho}`, {
+      method: opcoes.metodo ?? 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(opcoes.token ? { Authorization: `Bearer ${opcoes.token}` } : {}),
+      },
+      body: opcoes.corpo === undefined ? undefined : JSON.stringify(opcoes.corpo),
+      signal: controle.signal,
     });
   } catch {
     throw new ApiError(
-      'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.',
+      'Não foi possível falar com o servidor. Verifique sua conexão e tente de novo.',
       0,
     );
   } finally {
-    clearTimeout(timeout);
+    clearTimeout(limite);
   }
 
-  if (response.status === 204) {
+  if (resposta.status === 204) {
     return undefined as T;
   }
-  const body: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
-    throw new ApiError(errorMessage(body), response.status);
+  const corpo: unknown = await resposta.json().catch(() => null);
+  if (!resposta.ok) {
+    throw new ApiError(mensagemDeErro(corpo), resposta.status);
   }
-  return body as T;
+  return corpo as T;
 }
 
-/** A API manda uma mensagem ou, nos erros de formato, uma por campo. */
-function errorMessage(body: unknown): string {
-  const message =
-    typeof body === 'object' && body !== null && 'message' in body
-      ? (body as { message: unknown }).message
-      : null;
-  if (Array.isArray(message)) return message.join('\n');
-  if (typeof message === 'string') return message;
-  return 'Algo deu errado. Tente novamente.';
+function mensagemDeErro(corpo: unknown): string {
+  const mensagem = (corpo as { message?: unknown } | null)?.message;
+  if (Array.isArray(mensagem)) return mensagem.join('\n');
+  if (typeof mensagem === 'string') return mensagem;
+  return 'Algo deu errado. Tente de novo.';
 }
