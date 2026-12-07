@@ -2,7 +2,7 @@
 
 Histórico e monitoramento de saúde (Arquitetura de Software 2026.2, Equipe 7).
 
-O código segue **somente os diagramas C4** do `workspace.dsl` (Structurizr): cada contêiner do C2 é um pacote, cada grupo de classes do C4 é uma pasta e cada classe tem o nome que está no diagrama. Para explicar uma parte do código, abra o diagrama e a pasta de mesmo nome.
+O código segue **somente os diagramas C4** do [`docs/arquitetura/workspace.dsl`](docs/arquitetura/workspace.dsl) (Structurizr; as imagens de cada vista estão em [`docs/arquitetura/diagramas`](docs/arquitetura/diagramas)): cada contêiner do C2 é um pacote, cada grupo de classes do C4 é uma pasta e cada classe tem o nome que está no diagrama. Para explicar uma parte do código, abra o diagrama e a pasta de mesmo nome.
 
 ## Contêineres (C2)
 
@@ -13,10 +13,11 @@ O código segue **somente os diagramas C4** do `workspace.dsl` (Structurizr): ca
 | Processador de eventos e lembretes | `apps/worker` | Node.js (TypeScript) |
 | Banco relacional | `packages/database` | PostgreSQL 17 + Prisma |
 | Armazenamento de anexos | serviço `attachments-storage` | MinIO (compatível com S3) |
-| Serviço de backup e restauração | ainda não existe | a Core API já tem a porta e o adaptador HTTP |
+| Serviço de backup e restauração | `apps/backup` | Node.js (TypeScript): cron + API HTTP |
+| Repositório de backup | serviço `backup-storage` | MinIO separado (compatível com S3) |
 | Provedor de notificações | externo | adaptador `http` (ou `console` em desenvolvimento) |
 
-`packages/contracts` guarda o `ReminderChangedEvent`, o único contrato entre a Core API e o worker.
+`packages/contracts` guarda os contratos entre contêineres: o `ReminderChangedEvent` (Core API → worker) e o `RestoreBundleRequest`/`RestoreBundleResponse` (Core API → serviço de backup).
 
 ## Core API: grupo do diagrama → pasta
 
@@ -62,6 +63,22 @@ apps/worker/src/
 └── main.ts                  composição
 ```
 
+## Serviço de backup e restauração: grupo do diagrama → pasta
+
+```text
+apps/backup/src/
+├── entrada-http/   Entrada HTTP de recuperação: BackupRecoveryController (POST /recoveries)
+├── agendador/      Agendador de backups: BackupCron
+├── gerenciador/    Gerenciador de bundles: CreateBundleUseCase, RecoverBundleUseCase e as portas
+│                   BackupRecordsStore, BackupAttachmentStore, BackupBundleStore
+├── adaptadores/    SqlBackupRecordsStore, S3BackupAttachmentStore, S3BundleStore (+ cifragem AES-256-GCM)
+└── main.ts         composição
+```
+
+- **Geração (cron):** a cada `BACKUP_INTERVAL_MINUTES`, o `BackupCron` aciona o `CreateBundleUseCase` para cada titular. Ele lê os registros (consultas, exames e anexos, tratamentos, medições) numa leitura coerente, copia o conteúdo dos anexos do bucket operacional e grava o bundle cifrado em `holders/<holderId>/bundles/<bundleId>/` no repositório de backup. O id do bundle é o instante da geração (`20261206T221500123Z`).
+- **Recuperação:** `POST /recovery/bundles/:bundleId/restore` na Core API → `HttpBackupGateway` → `POST /recoveries` no serviço de backup, com o segredo `BACKUP_SERVICE_TOKEN`. O `RecoverBundleUseCase` confere a integridade de todos os anexos antes de mexer em qualquer coisa, restaura os anexos e depois troca os registros do titular numa transação.
+- Sessões, auditoria, lembretes e agendamentos são operacionais e não entram no bundle. Os registros voltam com os mesmos ids, então os lembretes existentes continuam ligados às suas origens.
+
 ## Fluxo de um aviso
 
 1. O app chama `POST /health-records` com `reminder.minutesBefore`. `CreateHealthRecordUseCase` grava a consulta e chama `ScheduleReminderUseCase`.
@@ -74,9 +91,9 @@ apps/worker/src/
 
 **Comunicação direta:** o lembrete é gravado antes de o evento sair. Se o worker estiver fora do ar, a operação do titular segue e a Core API registra um aviso no log; ao iniciar, o worker reconcilia todos os lembretes ativos e refaz a agenda que faltar.
 
-## O que foi acrescentado aos diagramas
+## O que o código tem além dos diagramas
 
-Tudo o que o código precisou e o diagrama não tinha entrou no `workspace.dsl` com a tag `Corrigido`, a mesma convenção da revisão:
+O `workspace.dsl` atual **não** tem estas classes. Elas existem no código porque as telas ou os fluxos precisaram delas, e devem entrar no DSL com a tag `Corrigido` (ou sair do código) quando o modelo for revisado:
 
 - `GetHealthRecordUseCase`, `UpdateHealthRecordUseCase` e `DeleteHealthRecordUseCase`, para a gerência de consultas do app (detalhe, editar, excluir). `HealthRecord.revise(command)` e os métodos `update`, `delete` e `findByHolderAndAttachmentId` no repositório.
 - `ListRemindersUseCase`, para o detalhe da consulta mostrar o aviso.
@@ -84,6 +101,8 @@ Tudo o que o código precisou e o diagrama não tinha entrou no `workspace.dsl` 
 - `TreatmentRepository.findByHolderAndId`, sem o qual "alterar tratamento" não tem como carregar o agregado.
 - `title` e `detail` no `TimelineItem`, para a linha do tempo ter o que mostrar.
 - `ConsoleNotificationProvider`, para desenvolver sem provedor externo.
+- No Histórico, `SaveTreatmentUseCase` e `DeleteHealthRecordUseCase` também chamam `CancelReminderUseCase` (o C3 prevê "agendamento, atualização ou cancelamento"; o C4 só desenha a seta para `ScheduleReminderUseCase`).
+- No serviço de backup: `BackupRecordsStore.holders()` (o cron precisa saber para quem gerar bundles) e o segredo compartilhado na entrada HTTP.
 
 ## Como rodar
 
@@ -93,12 +112,13 @@ Requisitos: Node.js 20+, pnpm e Docker.
 pnpm install
 cp .env.example .env
 cp apps/mobile/.env.example apps/mobile/.env   # EXPO_PUBLIC_BASE_URL = endereço da API visto pelo aparelho
-docker compose up -d                           # Postgres e MinIO
+docker compose up -d                           # Postgres, MinIO dos anexos e MinIO do backup
 pnpm db:deploy
 pnpm db:seed                                   # contas e dados de demonstração
 
 pnpm dev:worker    # Processador de eventos e lembretes em http://localhost:3100
 pnpm dev:api       # Core API em http://localhost:3000
+pnpm dev:backup    # Serviço de backup em http://localhost:3200 (antes, preencha BACKUP_ENCRYPTION_KEY no .env: openssl rand -base64 32)
 pnpm dev:mobile    # Aplicativo (Expo)
 ```
 
@@ -109,7 +129,7 @@ Contas de demonstração: `ana@personalhealth.dev` / `senha-da-ana` (com consult
 ### Testes
 
 ```bash
-pnpm test        # API: unidade + regras de arquitetura (jest). Worker: unidade (node:test)
+pnpm test        # API: unidade + regras de arquitetura (jest). Worker e backup: unidade (node:test)
 pnpm typecheck
 ```
 
@@ -130,7 +150,7 @@ pnpm typecheck
 | POST · GET | `/indicators` | `RecordIndicatorUseCase`, `ListIndicatorsUseCase` (`type`, `from`, `to`) |
 | POST · GET | `/reminders` | `ScheduleReminderUseCase` (lembrete avulso), `ListRemindersUseCase` (`originId`) |
 | PATCH | `/reminders/:id/reschedule`, `/reminders/:id/cancel` | `RescheduleReminderUseCase`, `CancelReminderUseCase` |
-| POST | `/recovery/bundles/:bundleId/restore` | `RestoreBundleUseCase`: responde 503 enquanto não houver `BACKUP_SERVICE_URL` |
+| POST | `/recovery/bundles/:bundleId/restore` | `RestoreBundleUseCase`: restaura o bundle do próprio titular (404 se não existe; 503 se o serviço de backup não responde) |
 
 Erros: 400 formato (uma mensagem por campo), 401 sem sessão válida (a tentativa fica no `audit_trail`), 404 inexistente ou de outro titular (mesma resposta), 422 regra violada, 503 serviço externo indisponível.
 

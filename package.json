@@ -9,6 +9,7 @@
     "test": "pnpm -r test",
     "dev:api": "pnpm -F api dev",
     "dev:worker": "pnpm -F worker dev",
+    "dev:backup": "pnpm -F backup dev",
     "dev:mobile": "pnpm -F mobile dev",
     "db:generate": "pnpm -F @personal-health/database db:generate",
     "db:migrate": "pnpm -F @personal-health/database db:migrate",
