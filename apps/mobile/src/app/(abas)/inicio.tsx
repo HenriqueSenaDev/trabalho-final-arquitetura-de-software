@@ -32,7 +32,7 @@ import {
   nomeDoMes,
   quando,
 } from '@/lib/datas';
-import { juntarPaginas, montarLinha, RegistroDaLinha } from '@/lib/linha-do-tempo';
+import { destinoDoRegistro, juntarPaginas, montarLinha, RegistroDaLinha } from '@/lib/linha-do-tempo';
 import { useSessao } from '@/lib/sessao';
 
 type Filtro = (typeof filtrosDaLinha)[number];
@@ -84,6 +84,23 @@ export default function InicioScreen() {
 
   const abrirConsulta = (id: string) =>
     router.push({ pathname: '/consulta/[id]', params: { id } });
+
+  /** Cada acontecimento da linha do tempo abre a tela do seu registro. */
+  function abrirRegistro(registro: RegistroDaLinha) {
+    switch (destinoDoRegistro(registro.tipo)) {
+      case 'consulta':
+        return abrirConsulta(registro.id);
+      case 'exame':
+        return router.push({ pathname: '/exame/[id]', params: { id: registro.id } });
+      case 'tratamento':
+        return router.push({
+          pathname: '/tratamento/[id]',
+          params: { id: registro.id, titulo: registro.titulo, detalhe: registro.detalhe ?? '', data: registro.data },
+        });
+      case 'medicoes':
+        return router.push('/medicoes');
+    }
+  }
 
   const linha = pagina ? montarLinha(pagina, filtro?.tipos ?? null, agora) : null;
   const vazia = linha && linha.proximos.length === 0 && linha.meses.length === 0;
@@ -183,7 +200,7 @@ export default function InicioScreen() {
               linha={linha}
               agora={agora}
               temMais={!!pagina?.cursor}
-              aoAbrir={(registro) => abrirConsulta(registro.id)}
+              aoAbrir={abrirRegistro}
             />
           )
         )}
