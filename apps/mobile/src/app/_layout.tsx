@@ -13,10 +13,14 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 /**
  * Navegação do aplicativo:
  *
- *   Entrar ──► abas: Início (linha do tempo) | Consultas (gerência)
- *                      │                         │
- *                      └──── Consulta (detalhe) ◄┘──► Editar consulta
- *                                                └──► Nova consulta
+ *   Entrar ──► abas: Início (linha do tempo) | Consultas (gerência) | Registros
+ *                      │                         │                     │
+ *                      ├──── Consulta (detalhe) ◄┘──► Editar consulta   ├──► Novo exame
+ *                      │                         └──► Nova consulta    ├──► Novo tratamento
+ *                      ├──── Exame (detalhe e anexos)                  ├──► Nova medição
+ *                      ├──── Tratamento ──► Revisar | Encerrar         ├──► Medições (evolução)
+ *                      └──── Medições                                  ├──► Lembretes ──► Novo lembrete
+ *                                                                      └──► Recuperar dados
  *
  * As rotas protegidas só existem com sessão: entrar leva às abas, e sair
  * (ou um 401 da API) leva de volta à tela Entrar.
