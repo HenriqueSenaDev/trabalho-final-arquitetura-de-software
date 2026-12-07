@@ -140,7 +140,7 @@ const env = (name: string, fallback = '') => process.env[name] ?? fallback;
     useCase(ListTimelineUseCase, [TimelineQuery]),
 
     // Recuperação de dados
-    { provide: BackupGateway, useFactory: () => new HttpBackupGateway(env('BACKUP_SERVICE_URL')) },
+    { provide: BackupGateway, useFactory: () => new HttpBackupGateway(env('BACKUP_SERVICE_URL'), env('BACKUP_SERVICE_TOKEN')) },
     useCase(RestoreBundleUseCase, [BackupGateway]),
   ],
 })

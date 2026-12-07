@@ -9,7 +9,7 @@ export class RecoveryController {
   constructor(private readonly restoreBundle: RestoreBundleUseCase) {}
 
   @Post('bundles/:bundleId/restore')
-  @HttpCode(HttpStatus.ACCEPTED)
+  @HttpCode(HttpStatus.OK)
   restore(@Holder() context: HolderContext, @Param('bundleId') bundleId: string) {
     return this.restoreBundle.execute({ holderId: context.holderId, bundleId });
   }
