@@ -56,6 +56,8 @@ export default function RootLayout() {
             />
             <Stack.Screen name="consulta/[id]/index" options={{ title: '' }} />
             <Stack.Screen name="consulta/[id]/editar" options={{ title: 'Editar consulta' }} />
+            <Stack.Screen name="exame/novo" options={{ title: 'Novo exame', presentation: 'modal' }} />
+            <Stack.Screen name="exame/[id]" options={{ title: '' }} />
           </Stack.Protected>
         </Stack>
         <MostradorDeRecados />
