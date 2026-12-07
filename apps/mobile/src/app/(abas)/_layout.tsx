@@ -6,7 +6,7 @@ import { cores, fontes } from '@/constants/tema';
 
 export const unstable_settings = { initialRouteName: 'inicio' };
 
-/** Duas abas: a linha do tempo (Início) e a gerência das consultas. */
+/** Três abas: a linha do tempo (Início), a gerência das consultas e os demais registros. */
 export default function AbasLayout() {
   const margens = useSafeAreaInsets();
   return (
@@ -40,6 +40,15 @@ export default function AbasLayout() {
           title: 'Consultas',
           tabBarIcon: ({ color, focused, size }) => (
             <Ionicons name={focused ? 'calendar' : 'calendar-outline'} color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="registros"
+        options={{
+          title: 'Registros',
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons name={focused ? 'folder-open' : 'folder-open-outline'} color={color} size={size} />
           ),
         }}
       />

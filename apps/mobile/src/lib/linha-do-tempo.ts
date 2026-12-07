@@ -15,9 +15,22 @@ export interface LinhaMontada {
   meses: { mes: string; itens: RegistroDaLinha[] }[];
 }
 
-/** Só consulta e retorno têm tela de detalhe no app. */
-export function abreConsulta(tipo: TipoDeRegistro): boolean {
-  return tipo === 'CONSULTA' || tipo === 'RETORNO';
+/** Tela que cada tipo de registro abre: consulta e retorno, exame, tratamento ou a evolução das medições. */
+export type DestinoDoRegistro = 'consulta' | 'exame' | 'tratamento' | 'medicoes';
+
+export function destinoDoRegistro(tipo: TipoDeRegistro): DestinoDoRegistro {
+  switch (tipo) {
+    case 'CONSULTA':
+    case 'RETORNO':
+      return 'consulta';
+    case 'EXAME':
+      return 'exame';
+    case 'INICIO_TRATAMENTO':
+    case 'FIM_TRATAMENTO':
+      return 'tratamento';
+    case 'MEDICAO':
+      return 'medicoes';
+  }
 }
 
 /** Monta o eixo da linha do tempo a partir das páginas carregadas e aplica o filtro de tipos. */

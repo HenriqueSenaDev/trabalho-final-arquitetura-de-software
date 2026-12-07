@@ -15,10 +15,14 @@ mostrarAvisosComOAppAberto();
 /**
  * Navegação do aplicativo:
  *
- *   Entrar ──► abas: Início (linha do tempo) | Consultas (gerência)
- *                      │                         │
- *                      └──── Consulta (detalhe) ◄┘──► Editar consulta
- *                                                └──► Nova consulta
+ *   Entrar ──► abas: Início (linha do tempo) | Consultas (gerência) | Registros
+ *                      │                         │                     │
+ *                      ├──── Consulta (detalhe) ◄┘──► Editar consulta   ├──► Novo exame
+ *                      │                         └──► Nova consulta    ├──► Novo tratamento
+ *                      ├──── Exame (detalhe e anexos)                  ├──► Nova medição
+ *                      ├──── Tratamento ──► Revisar | Encerrar         ├──► Medições (evolução)
+ *                      └──── Medições                                  ├──► Lembretes ──► Novo lembrete
+ *                                                                      └──► Recuperar dados
  *
  * As rotas protegidas só existem com sessão: entrar leva às abas, e sair
  * (ou um 401 da API) leva de volta à tela Entrar.
@@ -58,6 +62,13 @@ export default function RootLayout() {
             />
             <Stack.Screen name="consulta/[id]/index" options={{ title: '' }} />
             <Stack.Screen name="consulta/[id]/editar" options={{ title: 'Editar consulta' }} />
+            <Stack.Screen name="exame/novo" options={{ title: 'Novo exame', presentation: 'modal' }} />
+            <Stack.Screen name="exame/[id]" options={{ title: '' }} />
+            <Stack.Screen name="tratamento/novo" options={{ title: 'Novo tratamento', presentation: 'modal' }} />
+            <Stack.Screen name="tratamento/[id]/index" options={{ title: '' }} />
+            <Stack.Screen name="tratamento/[id]/revisar" options={{ title: 'Revisar tratamento' }} />
+            <Stack.Screen name="medicoes/index" options={{ title: 'Medições' }} />
+            <Stack.Screen name="medicoes/nova" options={{ title: 'Nova medição', presentation: 'modal' }} />
           </Stack.Protected>
         </Stack>
         <MostradorDeRecados />
