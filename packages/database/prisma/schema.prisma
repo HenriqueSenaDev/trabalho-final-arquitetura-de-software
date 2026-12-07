@@ -1,8 +1,6 @@
-// Banco relacional do PersonalHealth (contêiner "Banco relacional" do C4 nível 2).
-//
-// ADR 01: cada módulo do monólito é dono das suas tabelas, mesmo que todas
-// morem no mesmo banco. Por isso não há chave estrangeira entre tabelas de
-// módulos diferentes: um módulo só conhece o outro pelo identificador.
+// Banco relacional do PersonalHealth (contêiner "Banco relacional" do C2).
+// Os modelos seguem as classes dos diagramas C4: cada bloco indica o grupo
+// do diagrama que lê e grava a tabela.
 
 generator client {
   provider = "prisma-client-js"
@@ -14,118 +12,202 @@ datasource db {
 }
 
 // ---------------------------------------------------------------------------
-// Módulo Acesso à Conta
+// Acesso à Conta · Persistência de sessões
 // ---------------------------------------------------------------------------
 
-model Titular {
-  id        String   @id @db.Uuid
-  nome      String
-  email     String   @unique
-  senhaHash String   @map("senha_hash")
-  criadoEm  DateTime @default(now()) @map("criado_em")
+model Holder {
+  id           String   @id @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
 
-  sessoes Sessao[]
+  sessions Session[]
 
-  @@map("titulares")
+  @@map("holders")
 }
 
-// Uma sessão por aparelho. Revogar a sessão também desassocia o destino de
-// notificações daquele aparelho (ADR 04).
-model Sessao {
-  id           String    @id @db.Uuid
-  titularId    String    @map("titular_id") @db.Uuid
-  tokenHash    String    @unique @map("token_hash")
-  dispositivo  String
-  tokenEntrega String?   @map("token_entrega")
-  criadaEm     DateTime  @default(now()) @map("criada_em")
-  revogadaEm   DateTime? @map("revogada_em")
+// Uma sessão por aparelho. O deviceId também é o destino dos avisos daquele
+// aparelho: revogar a sessão revoga o destino.
+model Session {
+  id        String    @id @db.Uuid
+  holderId  String    @map("holder_id") @db.Uuid
+  deviceId  String    @map("device_id")
+  tokenHash String    @unique @map("token_hash")
+  createdAt DateTime  @default(now()) @map("created_at")
+  revokedAt DateTime? @map("revoked_at")
 
-  titular Titular @relation(fields: [titularId], references: [id])
+  holder Holder @relation(fields: [holderId], references: [id])
 
-  @@index([titularId])
-  @@map("sessoes")
+  @@index([holderId, deviceId])
+  @@map("sessions")
 }
 
-// ---------------------------------------------------------------------------
-// Módulo Histórico
-// ---------------------------------------------------------------------------
+// AuditTrail.recordDenied(route, at): só a rota e o instante, sem conteúdo clínico.
+model AuditEntry {
+  id    String   @id @db.Uuid
+  route String
+  at    DateTime
 
-model Consulta {
-  id            String    @id @db.Uuid
-  titularId     String    @map("titular_id") @db.Uuid
-  dataHora      DateTime  @map("data_hora") // data do acontecimento
-  especialidade String
-  profissional  String?
-  local         String?
-  motivo        String?
-  anotacoes     String?
-  retornoEm     DateTime? @map("retorno_em")
-  registradaEm  DateTime  @map("registrada_em") // data de registro (campo distinto)
-
-  @@index([titularId, dataHora, id])
-  @@map("consultas")
+  @@map("audit_trail")
 }
 
 // ---------------------------------------------------------------------------
-// Módulo Lembretes (agendamento durável, ADR 03)
+// Histórico · Adaptador de persistência
 // ---------------------------------------------------------------------------
 
-enum EstadoAgendamento {
-  PENDENTE
-  ENVIADO
-  CANCELADO
-  FALHOU
+enum HealthRecordKind {
+  CONSULTATION
+  EXAM
 
-  @@map("estado_agendamento")
+  @@map("health_record_kind")
 }
 
-model Agendamento {
-  id           String            @id @db.Uuid
-  titularId    String            @map("titular_id") @db.Uuid
-  origemTipo   String            @map("origem_tipo") // CONSULTA (ou ocorrência de dose, fora deste fluxo)
-  origemId     String            @map("origem_id") @db.Uuid
-  instante     DateTime
-  estado       EstadoAgendamento @default(PENDENTE)
-  versao       Int               @default(1) // reagendar ou cancelar invalida a versão anterior
-  tentativas   Int               @default(0)
-  reservadoAte DateTime?         @map("reservado_ate") // reserva do processador / espera até a próxima tentativa
-  reserva      String?           @db.Uuid // qual reserva do processador detém o agendamento; só ela pode escrever
-  ultimoErro   String?           @map("ultimo_erro")
-  enviadoEm    DateTime?         @map("enviado_em")
-  criadoEm     DateTime          @default(now()) @map("criado_em")
-  atualizadoEm DateTime          @updatedAt @map("atualizado_em")
+// HealthRecord + ConsultationDetails (specialty, return_at) na mesma linha.
+model HealthRecord {
+  id           String           @id @db.Uuid
+  holderId     String           @map("holder_id") @db.Uuid
+  kind         HealthRecordKind
+  title        String
+  occurredAt   DateTime         @map("occurred_at")
+  createdAt    DateTime         @map("created_at")
+  version      Int
+  professional String?
+  location     String?
+  notes        String?
+  specialty    String?
+  returnAt     DateTime?        @map("return_at")
 
-  @@unique([origemTipo, origemId])
-  @@index([estado, instante])
-  @@map("agendamentos")
+  attachments Attachment[]
+
+  @@index([holderId, occurredAt])
+  @@map("health_records")
 }
 
-model EventoOutbox {
-  id           String    @id @db.Uuid
-  tipo         String
-  origemId     String    @map("origem_id") @db.Uuid
-  titularId    String    @map("titular_id") @db.Uuid
-  versao       Int
-  criadoEm     DateTime  @default(now()) @map("criado_em") @db.Timestamptz
-  processadoEm DateTime? @map("processado_em") @db.Timestamptz
+model Attachment {
+  id         String   @id @db.Uuid
+  recordId   String   @map("record_id") @db.Uuid
+  storageKey String   @unique @map("storage_key")
+  fileName   String   @map("file_name")
+  mimeType   String   @map("mime_type")
+  sizeBytes  Int      @map("size_bytes")
+  createdAt  DateTime @map("created_at")
 
-  @@unique([tipo, origemId, versao])
-  @@map("eventos_outbox")
+  record HealthRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
+
+  @@map("attachments")
+}
+
+model Treatment {
+  id              String    @id @db.Uuid
+  holderId        String    @map("holder_id") @db.Uuid
+  name            String
+  dosage          String?
+  intervalMinutes Int       @map("interval_minutes")
+  startsAt        DateTime  @map("starts_at")
+  endsAt          DateTime? @map("ends_at")
+  version         Int
+  createdAt       DateTime  @map("created_at")
+
+  @@index([holderId, startsAt])
+  @@map("treatments")
 }
 
 // ---------------------------------------------------------------------------
-// Trilha de auditoria (ADR 04): identidade, ação, resultado e instante,
-// sem copiar conteúdo clínico.
+// Indicadores · Adaptador de persistência
 // ---------------------------------------------------------------------------
 
-model RegistroAuditoria {
-  id         String   @id @default(uuid()) @db.Uuid
-  identidade String?  @db.Uuid
-  acao       String
-  resultado  String
-  referencia String?
-  instante   DateTime @default(now())
+model Indicator {
+  id         String   @id @db.Uuid
+  holderId   String   @map("holder_id") @db.Uuid
+  type       String   @db.VarChar(60)
+  value      Decimal  @db.Decimal(10, 2)
+  unit       String   @db.VarChar(20)
+  measuredAt DateTime @map("measured_at")
+  createdAt  DateTime @map("created_at")
 
-  @@index([identidade, instante])
-  @@map("auditoria")
+  @@index([holderId, type, measuredAt])
+  @@map("indicators")
+}
+
+// ---------------------------------------------------------------------------
+// Lembretes · Persistência de lembretes
+// ---------------------------------------------------------------------------
+
+enum ReminderKind {
+  CONSULTATION
+  TREATMENT
+  GENERIC
+
+  @@map("reminder_kind")
+}
+
+enum ReminderFrequency {
+  SINGLE
+  PERIODIC
+
+  @@map("reminder_frequency")
+}
+
+enum ReminderStatus {
+  ACTIVE
+  CANCELLED
+
+  @@map("reminder_status")
+}
+
+// Lembrete genérico: único (SINGLE) ou periódico (PERIODIC). Cada alteração
+// incrementa a versão; o worker só entrega avisos da versão vigente.
+model Reminder {
+  id              String            @id @db.Uuid
+  holderId        String            @map("holder_id") @db.Uuid
+  originId        String?           @map("origin_id") @db.Uuid
+  kind            ReminderKind
+  title           String
+  frequency       ReminderFrequency
+  startsAt        DateTime          @map("starts_at")
+  intervalMinutes Int?              @map("interval_minutes")
+  endsAt          DateTime?         @map("ends_at")
+  status          ReminderStatus
+  version         Int
+  createdAt       DateTime          @map("created_at")
+  updatedAt       DateTime          @map("updated_at")
+
+  @@unique([holderId, originId])
+  @@map("reminders")
+}
+
+// ---------------------------------------------------------------------------
+// Worker · Persistência do worker
+// ---------------------------------------------------------------------------
+
+enum ScheduledNotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  CANCELLED
+
+  @@map("scheduled_notification_status")
+}
+
+// ScheduledNotification: um envio agendado de uma versão do lembrete. A
+// reserva (reserved_until) impede que duas réplicas peguem o mesmo envio.
+model ScheduledNotification {
+  id            String                      @id @db.Uuid
+  reminderId    String                      @map("reminder_id") @db.Uuid
+  holderId      String                      @map("holder_id") @db.Uuid
+  kind          ReminderKind
+  scheduledFor  DateTime                    @map("scheduled_for")
+  version       Int
+  status        ScheduledNotificationStatus
+  destinations  String[]
+  attempts      Int                         @default(0)
+  lastError     String?                     @map("last_error")
+  reservedUntil DateTime?                   @map("reserved_until")
+  sentAt        DateTime?                   @map("sent_at")
+  createdAt     DateTime                    @map("created_at")
+
+  @@unique([reminderId, version, scheduledFor])
+  @@index([status, scheduledFor])
+  @@map("scheduled_notifications")
 }

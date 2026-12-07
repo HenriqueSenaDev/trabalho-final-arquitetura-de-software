@@ -54,7 +54,7 @@ export function ItemDaTrilha({
   aoAbrir?: (registro: RegistroDaLinha) => void;
 }) {
   const { nome, cor } = tiposDeRegistro[registro.tipo];
-  const abrivel = !registro.exemplo && !!aoAbrir;
+  const abrivel = !!aoAbrir;
   const descricao = `${nome}, ${registro.titulo}, ${diaDoMes(registro.data)} de ${mesCurto(registro.data)} às ${formatarHora(registro.data)}`;
 
   return (
@@ -72,26 +72,16 @@ export function ItemDaTrilha({
       <Trilho
         inicio={inicio}
         fim={fim}
-        no={
-          <View
-            style={[
-              estilos.no,
-              registro.exemplo
-                ? { borderColor: cor, backgroundColor: cores.fundo }
-                : { borderColor: cores.fundo, backgroundColor: cor },
-            ]}
-          />
-        }
+        no={<View style={[estilos.no, { borderColor: cores.fundo, backgroundColor: cor }]} />}
       />
       <Pressable
         accessibilityRole={abrivel ? 'button' : undefined}
-        accessibilityLabel={registro.exemplo ? `${descricao}. Registro de exemplo.` : descricao}
+        accessibilityLabel={descricao}
         disabled={!abrivel}
         onPress={() => aoAbrir?.(registro)}
         style={({ pressed }) => [
           estilos.conteudo,
-          registro.exemplo ? estilos.conteudoDeExemplo : estilos.conteudoReal,
-          pressed && { backgroundColor: cores.superficieSuave },
+          pressed && abrivel && { backgroundColor: cores.superficieSuave },
         ]}
       >
         <View style={{ flex: 1, gap: 2 }}>
@@ -105,11 +95,7 @@ export function ItemDaTrilha({
             </Text>
           ) : null}
         </View>
-        {registro.exemplo ? (
-          <Text style={[tipo.legenda, estilos.exemplo]}>Exemplo</Text>
-        ) : abrivel ? (
-          <Ionicons name="chevron-forward" size={20} color={cores.suave} />
-        ) : null}
+        {abrivel && <Ionicons name="chevron-forward" size={20} color={cores.suave} />}
       </Pressable>
     </View>
   );
@@ -178,21 +164,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     borderRadius: raio.cartao,
-  },
-  conteudoReal: { backgroundColor: cores.superficie },
-  conteudoDeExemplo: {
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: cores.trilho,
-  },
-  exemplo: {
-    alignSelf: 'flex-start',
-    color: cores.suave,
-    backgroundColor: translucida(cores.trilho, 0.4),
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: raio.pilula,
-    overflow: 'hidden',
+    backgroundColor: cores.superficie,
   },
   conteudoDeHoje: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 4 },
   reguaDeHoje: { flex: 1, height: 2, backgroundColor: translucida(cores.primaria, 0.35) },

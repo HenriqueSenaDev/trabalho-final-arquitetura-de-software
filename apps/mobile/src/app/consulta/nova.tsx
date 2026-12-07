@@ -1,11 +1,10 @@
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
 import { Platform } from 'react-native';
 
 import { FormularioConsulta } from '@/components/formulario-consulta';
 import { registrarConsulta } from '@/lib/api';
-import { diaEHora, novoIdentificador } from '@/lib/datas';
+import { diaEHora } from '@/lib/datas';
 import { recado } from '@/lib/recado';
 
 /**
@@ -15,9 +14,6 @@ import { recado } from '@/lib/recado';
  */
 export default function NovaConsultaScreen() {
   const router = useRouter();
-  // Um id por formulário: tocar em "Registrar" de novo depois de uma falha
-  // de conexão não duplica a consulta nem o aviso.
-  const [id] = useState(novoIdentificador);
 
   return (
     <>
@@ -26,15 +22,13 @@ export default function NovaConsultaScreen() {
         rotuloDoBotao="Registrar consulta"
         aoEnviar={async (valores) => {
           const { avisoAgendadoPara } = await registrarConsulta({
-            id,
             especialidade: valores.especialidade,
             dataHora: valores.dataHora,
             profissional: valores.profissional ?? undefined,
             local: valores.local ?? undefined,
-            motivo: valores.motivo ?? undefined,
             anotacoes: valores.anotacoes ?? undefined,
             retornoEm: valores.retornoEm ?? undefined,
-            lembrete: valores.aviso === null ? undefined : { antecedenciaMinutos: valores.aviso },
+            avisoMinutosAntes: valores.aviso ?? undefined,
           });
           recado.mostrar(
             'Consulta registrada',

@@ -2,8 +2,8 @@ import { Platform, TextStyle } from 'react-native';
 
 /**
  * Tokens visuais do aplicativo. Verde-cirúrgico como cor de ação, fundo
- * sálvia bem claro e uma cor por tipo de registro, usada na linha do tempo
- * e nas etiquetas.
+ * sálvia bem claro e uma cor por tipo de acontecimento, usada na linha do
+ * tempo e nas etiquetas.
  */
 export const cores = {
   fundo: '#EDF2F0',
@@ -28,15 +28,32 @@ export const cores = {
   sucesso: '#1F7A4D',
 } as const;
 
-export type TipoDeRegistro = 'CONSULTA' | 'RETORNO' | 'EXAME' | 'VACINA' | 'MEDICAO';
+/** Tipos de acontecimento da linha do tempo, como a Core API devolve (em português no app). */
+export type TipoDeRegistro =
+  | 'CONSULTA'
+  | 'RETORNO'
+  | 'EXAME'
+  | 'INICIO_TRATAMENTO'
+  | 'FIM_TRATAMENTO'
+  | 'MEDICAO';
 
-export const tiposDeRegistro: Record<TipoDeRegistro, { nome: string; plural: string; cor: string }> = {
-  CONSULTA: { nome: 'Consulta', plural: 'Consultas', cor: '#0B6E69' },
-  RETORNO: { nome: 'Retorno', plural: 'Retornos', cor: '#5458D0' },
-  EXAME: { nome: 'Exame', plural: 'Exames', cor: '#B4436C' },
-  VACINA: { nome: 'Vacina', plural: 'Vacinas', cor: '#2470B0' },
-  MEDICAO: { nome: 'Medição', plural: 'Medições', cor: '#A86400' },
+export const tiposDeRegistro: Record<TipoDeRegistro, { nome: string; cor: string }> = {
+  CONSULTA: { nome: 'Consulta', cor: '#0B6E69' },
+  RETORNO: { nome: 'Retorno', cor: '#5458D0' },
+  EXAME: { nome: 'Exame', cor: '#B4436C' },
+  INICIO_TRATAMENTO: { nome: 'Início do tratamento', cor: '#2470B0' },
+  FIM_TRATAMENTO: { nome: 'Fim do tratamento', cor: '#2470B0' },
+  MEDICAO: { nome: 'Medição', cor: '#A86400' },
 };
+
+/** Filtros da linha do tempo: tratamento junta início e fim. */
+export const filtrosDaLinha: { rotulo: string; tipos: TipoDeRegistro[]; cor: string }[] = [
+  { rotulo: 'Consultas', tipos: ['CONSULTA'], cor: tiposDeRegistro.CONSULTA.cor },
+  { rotulo: 'Retornos', tipos: ['RETORNO'], cor: tiposDeRegistro.RETORNO.cor },
+  { rotulo: 'Exames', tipos: ['EXAME'], cor: tiposDeRegistro.EXAME.cor },
+  { rotulo: 'Tratamentos', tipos: ['INICIO_TRATAMENTO', 'FIM_TRATAMENTO'], cor: tiposDeRegistro.INICIO_TRATAMENTO.cor },
+  { rotulo: 'Medições', tipos: ['MEDICAO'], cor: tiposDeRegistro.MEDICAO.cor },
+];
 
 /** Cor com transparência (#RRGGBB + alfa em hexadecimal). */
 export function translucida(cor: string, alfa: number): string {
