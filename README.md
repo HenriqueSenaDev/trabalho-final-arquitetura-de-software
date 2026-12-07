@@ -70,6 +70,8 @@ apps/worker/src/
 4. O `NotificationDispatcher` roda a cada ciclo. `DispatchDueNoticeUseCase` reserva os vencidos (`FOR UPDATE SKIP LOCKED`), revalida estado, versão e aparelho ativo pelo `EligibilityReader` e envia um aviso genérico, sem conteúdo clínico, com chave de idempotência por agendamento.
 5. Remarcar, mudar o aviso, cancelar ou excluir gera uma versão nova do lembrete. O worker cancela a agenda da versão anterior, e o disparador não entrega aviso de versão substituída.
 
+**Aviso no aparelho:** ao entrar, o app pede permissão de notificação e usa o push token do aparelho (`expo-notifications`) como `deviceId` da sessão. Com `NOTIFICATION_PROVIDER=http`, o `HttpNotificationProvider` envia o aviso genérico ao serviço de push da Expo para cada aparelho com sessão ativa, com a chave de idempotência do agendamento. Sair do aparelho revoga a sessão e, com ela, o destino. No navegador, sem permissão ou no Expo Go para Android (que não recebe push remoto desde o SDK 53; use um development build), o app entra com um identificador local e não recebe avisos.
+
 **Comunicação direta:** o lembrete é gravado antes de o evento sair. Se o worker estiver fora do ar, a operação do titular segue e a Core API registra um aviso no log; ao iniciar, o worker reconcilia todos os lembretes ativos e refaz a agenda que faltar.
 
 ## O que foi acrescentado aos diagramas
@@ -139,5 +141,4 @@ Duas abas: **Início** (próxima consulta e linha do tempo com todos os tipos) e
 ## O que ainda falta
 
 - **Serviço de backup e restauração:** só o lado da Core API existe (`RecoveryController` → `HttpBackupGateway`). O contêiner de backup do C2/C3 não foi feito.
-- **Push até o celular:** o `deviceId` é o destino dos avisos. Para chegar ao aparelho, o app precisa obter o push token com `expo-notifications` e usá-lo como `deviceId`, e o worker precisa de um adaptador para o provedor de push.
 - **Agenda periódica sem término:** o worker calcula até 60 dias à frente. Ela é recalculada a cada alteração e a cada vez que o worker inicia.
