@@ -134,7 +134,15 @@ Erros: 400 formato (uma mensagem por campo), 401 sem sessão válida (a tentativ
 
 ## Aplicativo cliente
 
-Duas abas: **Início** (próxima consulta e linha do tempo com todos os tipos) e **Consultas** (lista, busca, registro, edição e exclusão). Todas as chamadas à Core API ficam em `apps/mobile/src/lib/api.ts`, que traduz os nomes da API (inglês, como nos diagramas) para os tipos das telas.
+Três abas: **Início** (próxima consulta e linha do tempo com todos os tipos), **Consultas** (lista, busca, registro, edição e exclusão) e **Registros**:
+
+- **Exame:** registra o exame com até 10 arquivos (PDF, JPEG ou PNG, 20 MB cada). Cada arquivo vai direto ao armazenamento de anexos pela URL temporária de `POST /health-records/uploads`, e `POST /health-records/exams` confere e grava. No detalhe, cada anexo abre por uma URL temporária de leitura.
+- **Tratamento:** registra, revisa (`PUT`, o tratamento inteiro) e encerra; os avisos de dose saem pelo worker.
+- **Medições:** registra e mostra a evolução por tipo e período (`GET /indicators?from=`).
+- **Lembretes:** lista todos os avisos; os avulsos se criam, reagendam e cancelam ali.
+- **Recuperar dados:** pede a restauração de um ponto de recuperação (`POST /recovery/bundles/:id/restore`).
+
+Na linha do tempo, consulta e retorno abrem a consulta, exame abre o exame, tratamento abre as ações de revisar e encerrar, e medição abre a evolução. Todas as chamadas à Core API ficam em `apps/mobile/src/lib/api.ts`, que traduz os nomes da API (inglês, como nos diagramas) para os tipos das telas.
 
 ## O que ainda falta
 
