@@ -6,9 +6,11 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { MostradorDeRecados } from '@/components/recado';
 import { arquivosDeFonte, cores, fontes } from '@/constants/tema';
+import { mostrarAvisosComOAppAberto } from '@/lib/destino-dos-avisos';
 import { useSessao } from '@/lib/sessao';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
+mostrarAvisosComOAppAberto();
 
 /**
  * Navegação do aplicativo:
