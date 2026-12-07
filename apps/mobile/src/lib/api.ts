@@ -1,8 +1,6 @@
-import Constants from 'expo-constants';
-import { Platform } from 'react-native';
-
 import { TipoDeRegistro } from '@/constants/tema';
 
+import { destinoDosAvisos } from './destino-dos-avisos';
 import { ApiError, Opcoes, request } from './http-client';
 import { sessao, SessaoDoAplicativo } from './sessao';
 
@@ -137,13 +135,6 @@ const PARA_A_API = Object.fromEntries(
 ) as Record<TipoDeRegistro, TimelineKind>;
 
 /**
- * O identificador do aparelho é o destino dos avisos. Na prova de conceito é
- * o desta execução do app; com expo-notifications passa a ser o push token,
- * sem mudança na API.
- */
-const deviceId = `dev-${Platform.OS}-${Constants.sessionId}`;
-
-/**
  * Chamada em nome do titular. Um 401 encerra a sessão local, e as rotas
  * protegidas levam de volta à tela Entrar.
  */
@@ -166,8 +157,13 @@ async function autenticado<T>(caminho: string, opcoes: Omit<Opcoes, 'token'> = {
 // Acesso à Conta: HoldersController
 // ---------------------------------------------------------------------------
 
-/** recover(proof, deviceId): a prova é e-mail e senha (RecoveryChannel da prova de conceito). */
+/**
+ * recover(proof, deviceId): a prova é e-mail e senha (RecoveryChannel da
+ * prova de conceito). O deviceId é o push token do aparelho, o destino dos
+ * avisos.
+ */
 export async function entrar(email: string, senha: string): Promise<SessaoDoAplicativo> {
+  const deviceId = await destinoDosAvisos();
   const resposta = await request<Session>('/holders/recover', {
     metodo: 'POST',
     corpo: { proof: { email, secret: senha }, deviceId },

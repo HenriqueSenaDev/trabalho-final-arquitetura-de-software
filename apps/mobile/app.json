@@ -15,7 +15,11 @@
     "web": {
       "output": "static"
     },
-    "plugins": ["expo-router", "expo-font"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-notifications"
+    ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
